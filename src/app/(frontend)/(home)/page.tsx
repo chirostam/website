@@ -65,7 +65,7 @@ export default async function HomePage() {
           <Heading>Tijdens dit Chirojaar</Heading>
           <Text>
             Dit zijn alleen publieke activiteiten, activiteiten voor leden staan op{' '}
-            <Link href="https://inschrijven.chirostam.com">het ledenportaal</Link>.
+            <Link href="https://inschrijven.chirostam.com" target='_blank'>het Ledenportaal</Link>.
           </Text>
         </Column>
 
