@@ -59,158 +59,157 @@ export type SupportedTimezones =
   | 'Pacific/Guam'
   | 'Pacific/Noumea'
   | 'Pacific/Auckland'
-  | 'Pacific/Fiji'
+  | 'Pacific/Fiji';
 
 export interface Config {
   auth: {
-    users: UserAuthOperations
-  }
-  blocks: {}
+    users: UserAuthOperations;
+  };
+  blocks: {};
   collections: {
-    users: User
-    media: Media
-    posts: Post
-    programs: Program
-    groups: Group
-    'payload-kv': PayloadKv
-    'payload-locked-documents': PayloadLockedDocument
-    'payload-preferences': PayloadPreference
-    'payload-migrations': PayloadMigration
-  }
-  collectionsJoins: {}
+    users: User;
+    media: Media;
+    posts: Post;
+    programs: Program;
+    groups: Group;
+    'payload-kv': PayloadKv;
+    'payload-locked-documents': PayloadLockedDocument;
+    'payload-preferences': PayloadPreference;
+    'payload-migrations': PayloadMigration;
+  };
+  collectionsJoins: {};
   collectionsSelect: {
-    users: UsersSelect<false> | UsersSelect<true>
-    media: MediaSelect<false> | MediaSelect<true>
-    posts: PostsSelect<false> | PostsSelect<true>
-    programs: ProgramsSelect<false> | ProgramsSelect<true>
-    groups: GroupsSelect<false> | GroupsSelect<true>
-    'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>
-    'payload-locked-documents':
-      PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>
-    'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>
-    'payload-migrations': PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>
-  }
+    users: UsersSelect<false> | UsersSelect<true>;
+    media: MediaSelect<false> | MediaSelect<true>;
+    posts: PostsSelect<false> | PostsSelect<true>;
+    programs: ProgramsSelect<false> | ProgramsSelect<true>;
+    groups: GroupsSelect<false> | GroupsSelect<true>;
+    'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
+    'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
+    'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
+    'payload-migrations': PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
+  };
   db: {
-    defaultIDType: string
-  }
-  fallbackLocale: null
+    defaultIDType: string;
+  };
+  fallbackLocale: null;
   globals: {
-    siteSettings: SiteSetting
-    privacyPolicy: PrivacyPolicy
-    homePage: HomePage
-    informationPage: InformationPage
-    registerPage: RegisterPage
-    ourTeamPage: OurTeamPage
-  }
+    siteSettings: SiteSetting;
+    privacyPolicy: PrivacyPolicy;
+    homePage: HomePage;
+    informationPage: InformationPage;
+    registerPage: RegisterPage;
+    ourTeamPage: OurTeamPage;
+  };
   globalsSelect: {
-    siteSettings: SiteSettingsSelect<false> | SiteSettingsSelect<true>
-    privacyPolicy: PrivacyPolicySelect<false> | PrivacyPolicySelect<true>
-    homePage: HomePageSelect<false> | HomePageSelect<true>
-    informationPage: InformationPageSelect<false> | InformationPageSelect<true>
-    registerPage: RegisterPageSelect<false> | RegisterPageSelect<true>
-    ourTeamPage: OurTeamPageSelect<false> | OurTeamPageSelect<true>
-  }
-  locale: null
+    siteSettings: SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    privacyPolicy: PrivacyPolicySelect<false> | PrivacyPolicySelect<true>;
+    homePage: HomePageSelect<false> | HomePageSelect<true>;
+    informationPage: InformationPageSelect<false> | InformationPageSelect<true>;
+    registerPage: RegisterPageSelect<false> | RegisterPageSelect<true>;
+    ourTeamPage: OurTeamPageSelect<false> | OurTeamPageSelect<true>;
+  };
+  locale: null;
   widgets: {
-    collections: CollectionsWidget
-  }
-  user: User
+    collections: CollectionsWidget;
+  };
+  user: User;
   jobs: {
-    tasks: unknown
-    workflows: unknown
-  }
+    tasks: unknown;
+    workflows: unknown;
+  };
 }
 export interface UserAuthOperations {
   forgotPassword: {
-    email: string
-    password: string
-  }
+    email: string;
+    password: string;
+  };
   login: {
-    email: string
-    password: string
-  }
+    email: string;
+    password: string;
+  };
   registerFirstUser: {
-    email: string
-    password: string
-  }
+    email: string;
+    password: string;
+  };
   unlock: {
-    email: string
-    password: string
-  }
+    email: string;
+    password: string;
+  };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
-  id: string
-  role?: ('Admin' | 'Stamblad Verantwoordelijke' | 'Website Verantwoordelijke')[] | null
-  updatedAt: string
-  createdAt: string
-  email: string
-  resetPasswordToken?: string | null
-  resetPasswordExpiration?: string | null
-  salt?: string | null
-  hash?: string | null
-  resetPasswordRequestedAt?: string | null
-  loginAttempts?: number | null
-  lockUntil?: string | null
+  id: string;
+  role?: ('Admin' | 'Stamblad Verantwoordelijke' | 'Website Verantwoordelijke')[] | null;
+  updatedAt: string;
+  createdAt: string;
+  email: string;
+  resetPasswordToken?: string | null;
+  resetPasswordExpiration?: string | null;
+  salt?: string | null;
+  hash?: string | null;
+  resetPasswordRequestedAt?: string | null;
+  loginAttempts?: number | null;
+  lockUntil?: string | null;
   sessions?:
     | {
-        id: string
-        createdAt?: string | null
-        expiresAt: string
+        id: string;
+        createdAt?: string | null;
+        expiresAt: string;
       }[]
-    | null
-  password?: string | null
-  collection: 'users'
+    | null;
+  password?: string | null;
+  collection: 'users';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
  */
 export interface Media {
-  id: string
-  alt: string
-  updatedAt: string
-  createdAt: string
-  url?: string | null
-  thumbnailURL?: string | null
-  filename?: string | null
-  mimeType?: string | null
-  filesize?: number | null
-  width?: number | null
-  height?: number | null
-  focalX?: number | null
-  focalY?: number | null
+  id: string;
+  alt: string;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "posts".
  */
 export interface Post {
-  id: string
-  title: string
-  slug: string
-  date: string
-  image: string | Media
+  id: string;
+  title: string;
+  slug: string;
+  date: string;
+  image: string | Media;
   content: {
     root: {
-      type: string
+      type: string;
       children: {
-        type: any
-        version: number
-        [k: string]: unknown
-      }[]
-      direction: ('ltr' | 'rtl') | null
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | ''
-      indent: number
-      version: number
-    }
-    [k: string]: unknown
-  }
-  updatedAt: string
-  createdAt: string
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * Alleen de 2 laatste (bepaald via de datum van de periode's) Stambladen worden op de pagina getoond
@@ -219,10 +218,10 @@ export interface Post {
  * via the `definition` "programs".
  */
 export interface Program {
-  id: string
-  title: string
-  slug: string
-  sortKey?: string | null
+  id: string;
+  title: string;
+  slug: string;
+  sortKey?: string | null;
   /**
    * Over welke periode(s) gaat dit Stamblad?
    */
@@ -239,355 +238,355 @@ export interface Program {
       | 'september'
       | 'oktober'
       | 'november'
-      | 'december'
-    year: '2024' | '2025' | '2026' | '2027' | '2028' | '2029' | '2030'
-    id?: string | null
-  }[]
+      | 'december';
+    year: '2024' | '2025' | '2026' | '2027' | '2028' | '2029' | '2030';
+    id?: string | null;
+  }[];
   important?: {
     description?: {
       root: {
-        type: string
+        type: string;
         children: {
-          type: any
-          version: number
-          [k: string]: unknown
-        }[]
-        direction: ('ltr' | 'rtl') | null
-        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | ''
-        indent: number
-        version: number
-      }
-      [k: string]: unknown
-    } | null
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
     /**
      * Zijn er activiteiten of belangrijke datums?
      */
     dates?:
       | {
-          title: string
-          startDate: string
-          endDate?: string | null
-          description?: string | null
-          id?: string | null
+          title: string;
+          startDate: string;
+          endDate?: string | null;
+          description?: string | null;
+          id?: string | null;
         }[]
-      | null
-  }
+      | null;
+  };
   groups: {
-    group: string | Group
+    group: string | Group;
     description?: {
       root: {
-        type: string
+        type: string;
         children: {
-          type: any
-          version: number
-          [k: string]: unknown
-        }[]
-        direction: ('ltr' | 'rtl') | null
-        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | ''
-        indent: number
-        version: number
-      }
-      [k: string]: unknown
-    } | null
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
     activities: {
-      title: string
-      startDate: string
-      endDate?: string | null
-      description?: string | null
-      id?: string | null
-    }[]
-    id?: string | null
-  }[]
-  updatedAt: string
-  createdAt: string
+      title: string;
+      startDate: string;
+      endDate?: string | null;
+      description?: string | null;
+      id?: string | null;
+    }[];
+    id?: string | null;
+  }[];
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "groups".
  */
 export interface Group {
-  id: string
-  title: string
-  slug: string
-  minAge: number
-  maxAge: number
-  image: string | Media
+  id: string;
+  title: string;
+  slug: string;
+  minAge: number;
+  maxAge: number;
+  image: string | Media;
   supervisors?:
     | {
-        name: string
-        study: string
-        favouriteChiroGame: string
-        favouriteFood: string
-        image: string | Media
+        name: string;
+        study: string;
+        favouriteChiroGame: string;
+        favouriteFood: string;
+        image: string | Media;
         history: {
-          year: '2023-2024' | '2024-2025' | '2025-2026' | '2026-2027'
-          group: string | Group
-          id?: string | null
-        }[]
-        id?: string | null
+          year: '2023-2024' | '2024-2025' | '2025-2026' | '2026-2027';
+          group: string | Group;
+          id?: string | null;
+        }[];
+        id?: string | null;
       }[]
-    | null
-  updatedAt: string
-  createdAt: string
+    | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
-  id: string
-  key: string
+  id: string;
+  key: string;
   data:
     | {
-        [k: string]: unknown
+        [k: string]: unknown;
       }
     | unknown[]
     | string
     | number
     | boolean
-    | null
+    | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-locked-documents".
  */
 export interface PayloadLockedDocument {
-  id: string
+  id: string;
   document?:
     | ({
-        relationTo: 'users'
-        value: string | User
+        relationTo: 'users';
+        value: string | User;
       } | null)
     | ({
-        relationTo: 'media'
-        value: string | Media
+        relationTo: 'media';
+        value: string | Media;
       } | null)
     | ({
-        relationTo: 'posts'
-        value: string | Post
+        relationTo: 'posts';
+        value: string | Post;
       } | null)
     | ({
-        relationTo: 'programs'
-        value: string | Program
+        relationTo: 'programs';
+        value: string | Program;
       } | null)
     | ({
-        relationTo: 'groups'
-        value: string | Group
-      } | null)
-  globalSlug?: string | null
+        relationTo: 'groups';
+        value: string | Group;
+      } | null);
+  globalSlug?: string | null;
   user: {
-    relationTo: 'users'
-    value: string | User
-  }
-  updatedAt: string
-  createdAt: string
+    relationTo: 'users';
+    value: string | User;
+  };
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-preferences".
  */
 export interface PayloadPreference {
-  id: string
+  id: string;
   user: {
-    relationTo: 'users'
-    value: string | User
-  }
-  key?: string | null
+    relationTo: 'users';
+    value: string | User;
+  };
+  key?: string | null;
   value?:
     | {
-        [k: string]: unknown
+        [k: string]: unknown;
       }
     | unknown[]
     | string
     | number
     | boolean
-    | null
-  updatedAt: string
-  createdAt: string
+    | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-migrations".
  */
 export interface PayloadMigration {
-  id: string
-  name?: string | null
-  batch?: number | null
-  updatedAt: string
-  createdAt: string
+  id: string;
+  name?: string | null;
+  batch?: number | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
-  role?: T
-  updatedAt?: T
-  createdAt?: T
-  email?: T
-  resetPasswordToken?: T
-  resetPasswordExpiration?: T
-  salt?: T
-  hash?: T
-  resetPasswordRequestedAt?: T
-  loginAttempts?: T
-  lockUntil?: T
+  role?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  email?: T;
+  resetPasswordToken?: T;
+  resetPasswordExpiration?: T;
+  salt?: T;
+  hash?: T;
+  resetPasswordRequestedAt?: T;
+  loginAttempts?: T;
+  lockUntil?: T;
   sessions?:
     | T
     | {
-        id?: T
-        createdAt?: T
-        expiresAt?: T
-      }
+        id?: T;
+        createdAt?: T;
+        expiresAt?: T;
+      };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
-  alt?: T
-  updatedAt?: T
-  createdAt?: T
-  url?: T
-  thumbnailURL?: T
-  filename?: T
-  mimeType?: T
-  filesize?: T
-  width?: T
-  height?: T
-  focalX?: T
-  focalY?: T
+  alt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "posts_select".
  */
 export interface PostsSelect<T extends boolean = true> {
-  title?: T
-  slug?: T
-  date?: T
-  image?: T
-  content?: T
-  updatedAt?: T
-  createdAt?: T
+  title?: T;
+  slug?: T;
+  date?: T;
+  image?: T;
+  content?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "programs_select".
  */
 export interface ProgramsSelect<T extends boolean = true> {
-  title?: T
-  slug?: T
-  sortKey?: T
+  title?: T;
+  slug?: T;
+  sortKey?: T;
   periods?:
     | T
     | {
-        month?: T
-        year?: T
-        id?: T
-      }
+        month?: T;
+        year?: T;
+        id?: T;
+      };
   important?:
     | T
     | {
-        description?: T
+        description?: T;
         dates?:
           | T
           | {
-              title?: T
-              startDate?: T
-              endDate?: T
-              description?: T
-              id?: T
-            }
-      }
+              title?: T;
+              startDate?: T;
+              endDate?: T;
+              description?: T;
+              id?: T;
+            };
+      };
   groups?:
     | T
     | {
-        group?: T
-        description?: T
+        group?: T;
+        description?: T;
         activities?:
           | T
           | {
-              title?: T
-              startDate?: T
-              endDate?: T
-              description?: T
-              id?: T
-            }
-        id?: T
-      }
-  updatedAt?: T
-  createdAt?: T
+              title?: T;
+              startDate?: T;
+              endDate?: T;
+              description?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "groups_select".
  */
 export interface GroupsSelect<T extends boolean = true> {
-  title?: T
-  slug?: T
-  minAge?: T
-  maxAge?: T
-  image?: T
+  title?: T;
+  slug?: T;
+  minAge?: T;
+  maxAge?: T;
+  image?: T;
   supervisors?:
     | T
     | {
-        name?: T
-        study?: T
-        favouriteChiroGame?: T
-        favouriteFood?: T
-        image?: T
+        name?: T;
+        study?: T;
+        favouriteChiroGame?: T;
+        favouriteFood?: T;
+        image?: T;
         history?:
           | T
           | {
-              year?: T
-              group?: T
-              id?: T
-            }
-        id?: T
-      }
-  updatedAt?: T
-  createdAt?: T
+              year?: T;
+              group?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
-  key?: T
-  data?: T
+  key?: T;
+  data?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-locked-documents_select".
  */
 export interface PayloadLockedDocumentsSelect<T extends boolean = true> {
-  document?: T
-  globalSlug?: T
-  user?: T
-  updatedAt?: T
-  createdAt?: T
+  document?: T;
+  globalSlug?: T;
+  user?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-preferences_select".
  */
 export interface PayloadPreferencesSelect<T extends boolean = true> {
-  user?: T
-  key?: T
-  value?: T
-  updatedAt?: T
-  createdAt?: T
+  user?: T;
+  key?: T;
+  value?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-migrations_select".
  */
 export interface PayloadMigrationsSelect<T extends boolean = true> {
-  name?: T
-  batch?: T
-  updatedAt?: T
-  createdAt?: T
+  name?: T;
+  batch?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * Pas instellingen voor de hele website aan
@@ -596,17 +595,17 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
  * via the `definition` "siteSettings".
  */
 export interface SiteSetting {
-  id: string
+  id: string;
   /**
    * Dit is de afbeelding van de website (OG)
    */
-  ogImage: string | Media
+  ogImage: string | Media;
   /**
    * Dit is de afbeelding voor elk Stamblad
    */
-  programImage: string | Media
-  updatedAt?: string | null
-  createdAt?: string | null
+  programImage: string | Media;
+  updatedAt?: string | null;
+  createdAt?: string | null;
 }
 /**
  * De privacyverklaring van Chiro Stam: welke persoonsgegevens we verwerken, waarom, en welke rechten leden en ouders hebben. Het is heel belangrijk dat deze informatie correct is en we deze informatie up to date houden.
@@ -615,245 +614,245 @@ export interface SiteSetting {
  * via the `definition` "privacyPolicy".
  */
 export interface PrivacyPolicy {
-  id: string
+  id: string;
   /**
    * Bv. 1.0
    */
-  version: string
-  lastModified: string
+  version: string;
+  lastModified: string;
   /**
    * Uitleg over deze privacyverklaring, de toepasselijke regelgeving (AVG) en onze beloftes (doelbinding, minimale gegevens, toestemming, beveiliging, geen doorgifte tenzij nodig, respect voor uw rechten)
    */
   introduction: {
     root: {
-      type: string
+      type: string;
       children: {
-        type: any
-        version: number
-        [k: string]: unknown
-      }[]
-      direction: ('ltr' | 'rtl') | null
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | ''
-      indent: number
-      version: number
-    }
-    [k: string]: unknown
-  }
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
   /**
    * Chiro Stam is verantwoordelijke voor de verwerking, en verwerker voor Chirojeugd Vlaanderen, dat verantwoordelijk is voor de gegevens die aan ons gevraagd worden
    */
   responsibility: {
     root: {
-      type: string
+      type: string;
       children: {
-        type: any
-        version: number
-        [k: string]: unknown
-      }[]
-      direction: ('ltr' | 'rtl') | null
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | ''
-      indent: number
-      version: number
-    }
-    [k: string]: unknown
-  }
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
   /**
    * Contactgegevens van Chiro Stam en Chirojeugd Vlaanderen voor vragen over de verwerking van gegevens
    */
   contact: {
-    name: string
-    address: string
-    email: string
-    id?: string | null
-  }[]
+    name: string;
+    address: string;
+    email: string;
+    id?: string | null;
+  }[];
   legalBasis: {
     /**
      * Inleidende zin voor de doeleinden en rechtsgronden van Chiro Stam
      */
     introduction: {
       root: {
-        type: string
+        type: string;
         children: {
-          type: any
-          version: number
-          [k: string]: unknown
-        }[]
-        direction: ('ltr' | 'rtl') | null
-        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | ''
-        indent: number
-        version: number
-      }
-      [k: string]: unknown
-    }
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
     /**
      * Doeleinden en rechtsgronden van Chiro Stam
      */
     basis: {
-      purpose: string
-      basis: string
-      id?: string | null
-    }[]
+      purpose: string;
+      basis: string;
+      id?: string | null;
+    }[];
     /**
      * Welke data kunnen we opvragen en opslaan? (identiteit, contact, persoonlijke kenmerken, Chirowerking, gezondheid, foto's)
      */
     whatData: {
       root: {
-        type: string
+        type: string;
         children: {
-          type: any
-          version: number
-          [k: string]: unknown
-        }[]
-        direction: ('ltr' | 'rtl') | null
-        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | ''
-        indent: number
-        version: number
-      }
-      [k: string]: unknown
-    }
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
     /**
      * Bv. dat ouders / wettelijk vertegenwoordigers met de inschrijving toestemming geven voor de verwerking van de gegevens van het kind
      */
     consent: {
       root: {
-        type: string
+        type: string;
         children: {
-          type: any
-          version: number
-          [k: string]: unknown
-        }[]
-        direction: ('ltr' | 'rtl') | null
-        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | ''
-        indent: number
-        version: number
-      }
-      [k: string]: unknown
-    }
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
     /**
      * Inleidende zin voor de doeleinden en rechtsgronden van Chirojeugd Vlaanderen
      */
     federationIntroduction: {
       root: {
-        type: string
+        type: string;
         children: {
-          type: any
-          version: number
-          [k: string]: unknown
-        }[]
-        direction: ('ltr' | 'rtl') | null
-        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | ''
-        indent: number
-        version: number
-      }
-      [k: string]: unknown
-    }
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
     /**
      * Doeleinden en rechtsgronden van Chirojeugd Vlaanderen
      */
     federationBasis: {
-      purpose: string
-      basis: string
-      id?: string | null
-    }[]
-  }
+      purpose: string;
+      basis: string;
+      id?: string | null;
+    }[];
+  };
   thirdParties: {
     /**
      * Wanneer we gegevens aan derde partijen mogen verstrekken
      */
     introduction: {
       root: {
-        type: string
+        type: string;
         children: {
-          type: any
-          version: number
-          [k: string]: unknown
-        }[]
-        direction: ('ltr' | 'rtl') | null
-        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | ''
-        indent: number
-        version: number
-      }
-      [k: string]: unknown
-    }
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
     providers: {
-      usage: string
-      provider: string
-      id?: string | null
-    }[]
+      usage: string;
+      provider: string;
+      id?: string | null;
+    }[];
     /**
      * Bv. dat een lokale overheid gegevens kan opvragen binnen het kader van een subsidie- en/of veiligheidsreglement
      */
     authorities: {
       root: {
-        type: string
+        type: string;
         children: {
-          type: any
-          version: number
-          [k: string]: unknown
-        }[]
-        direction: ('ltr' | 'rtl') | null
-        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | ''
-        indent: number
-        version: number
-      }
-      [k: string]: unknown
-    }
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
     /**
      * Verwerkersovereenkomsten, beveiligingsafspraken en de belofte dat er geen gegevens worden doorgegeven buiten de EU
      */
     safeguards: {
       root: {
-        type: string
+        type: string;
         children: {
-          type: any
-          version: number
-          [k: string]: unknown
-        }[]
-        direction: ('ltr' | 'rtl') | null
-        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | ''
-        indent: number
-        version: number
-      }
-      [k: string]: unknown
-    }
-  }
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
+  };
   /**
    * Hoe lang we persoonsgegevens bewaren
    */
   retention: {
     root: {
-      type: string
+      type: string;
       children: {
-        type: any
-        version: number
-        [k: string]: unknown
-      }[]
-      direction: ('ltr' | 'rtl') | null
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | ''
-      indent: number
-      version: number
-    }
-    [k: string]: unknown
-  }
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
   security: {
     /**
      * Algemene uitleg over de maatregelen tegen onrechtmatige verwerking
      */
     introduction: {
       root: {
-        type: string
+        type: string;
         children: {
-          type: any
-          version: number
-          [k: string]: unknown
-        }[]
-        direction: ('ltr' | 'rtl') | null
-        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | ''
-        indent: number
-        version: number
-      }
-      [k: string]: unknown
-    }
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
     /**
      * Bv. Groepsadministratieportaal met persoonlijke login, afspraken binnen de leidingsploeg, medische steekkaarten op papier in een aparte map, digitale lijsten enkel toegankelijk voor bevoegden
      */
@@ -861,71 +860,71 @@ export interface PrivacyPolicy {
       /**
        * Optioneel korte titel van de maatregel
        */
-      title?: string | null
-      description: string
-      id?: string | null
-    }[]
-  }
+      title?: string | null;
+      description: string;
+      id?: string | null;
+    }[];
+  };
   /**
    * Recht op inzage, correctie en verwijdering, en hoe correcties tussen Chiro Stam en Chirojeugd Vlaanderen worden doorgegeven
    */
   rights: {
     root: {
-      type: string
+      type: string;
       children: {
-        type: any
-        version: number
-        [k: string]: unknown
-      }[]
-      direction: ('ltr' | 'rtl') | null
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | ''
-      indent: number
-      version: number
-    }
-    [k: string]: unknown
-  }
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
   complaints: {
     /**
      * Wie u kunt contacteren bij een klacht (Chiro Stam of het aanspreekpunt Privacy van Chirojeugd Vlaanderen)
      */
     introduction: {
       root: {
-        type: string
+        type: string;
         children: {
-          type: any
-          version: number
-          [k: string]: unknown
-        }[]
-        direction: ('ltr' | 'rtl') | null
-        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | ''
-        indent: number
-        version: number
-      }
-      [k: string]: unknown
-    }
-    authorityName: string
-    authorityUrl: string
-  }
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
+    authorityName: string;
+    authorityUrl: string;
+  };
   /**
    * Hoe wijzigingen aan deze privacyverklaring worden aangekondigd (bv. via mail)
    */
   changes: {
     root: {
-      type: string
+      type: string;
       children: {
-        type: any
-        version: number
-        [k: string]: unknown
-      }[]
-      direction: ('ltr' | 'rtl') | null
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | ''
-      indent: number
-      version: number
-    }
-    [k: string]: unknown
-  }
-  updatedAt?: string | null
-  createdAt?: string | null
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
 }
 /**
  * Dit is de eerste pagina dat gebruikers te zien krijgen
@@ -934,93 +933,93 @@ export interface PrivacyPolicy {
  * via the `definition` "homePage".
  */
 export interface HomePage {
-  id: string
+  id: string;
   /**
    * De hero sectie aan de bovenkant van de homepagina
    */
   hero: {
-    title: string
-    description: string
-    image: string | Media
+    title: string;
+    description: string;
+    image: string | Media;
     links?:
       | {
-          title: string
-          type: 'internal' | 'external' | 'email' | 'phone'
-          page?: ('/' | '/informatie' | '/ons-team' | '/stamblad' | '/inschrijven') | null
+          title: string;
+          type: 'internal' | 'external' | 'email' | 'phone';
+          page?: ('/' | '/informatie' | '/ons-team' | '/stamblad' | '/inschrijven') | null;
           /**
            * Optioneel: scrol naar een onderdeel van de pagina, bv. #onze-werking
            */
-          anchor?: string | null
+          anchor?: string | null;
           /**
            * Volledige URL, bv. https://voorbeeld.be
            */
-          url?: string | null
-          email?: string | null
+          url?: string | null;
+          email?: string | null;
           /**
            * Bv. +32 470 12 34 56
            */
-          phone?: string | null
-          id?: string | null
+          phone?: string | null;
+          id?: string | null;
         }[]
-      | null
-  }
+      | null;
+  };
   /**
    * Hoeveel berichten worden er op de homepagina getoont?
    */
-  postsCount: number
+  postsCount: number;
   whatAreWe: {
     root: {
-      type: string
+      type: string;
       children: {
-        type: any
-        version: number
-        [k: string]: unknown
-      }[]
-      direction: ('ltr' | 'rtl') | null
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | ''
-      indent: number
-      version: number
-    }
-    [k: string]: unknown
-  }
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
   /**
    * Dit zijn enkel publieke activeiten, activeiten voor leden moeten enkel op Stamhoofd staan
    */
   activities?:
     | {
         info: {
-          title: string
-          startDate: string
-          endDate?: string | null
-          description: string
-        }
+          title: string;
+          startDate: string;
+          endDate?: string | null;
+          description: string;
+        };
         /**
          * Link naar het formulier of een relevante pagina
          */
         link: {
-          title: string
-          type: 'internal' | 'external' | 'email' | 'phone'
-          page?: ('/' | '/informatie' | '/ons-team' | '/stamblad' | '/inschrijven') | null
+          title: string;
+          type: 'internal' | 'external' | 'email' | 'phone';
+          page?: ('/' | '/informatie' | '/ons-team' | '/stamblad' | '/inschrijven') | null;
           /**
            * Optioneel: scrol naar een onderdeel van de pagina, bv. #onze-werking
            */
-          anchor?: string | null
+          anchor?: string | null;
           /**
            * Volledige URL, bv. https://voorbeeld.be
            */
-          url?: string | null
-          email?: string | null
+          url?: string | null;
+          email?: string | null;
           /**
            * Bv. +32 470 12 34 56
            */
-          phone?: string | null
-          id?: string | null
-        }
-        id?: string | null
+          phone?: string | null;
+          id?: string | null;
+        };
+        id?: string | null;
       }[]
-    | null
-  updatedAt?: string | null
-  createdAt?: string | null
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
 }
 /**
  * Dit is een pagina met praktische info over Chiro Stam en onze werking
@@ -1029,29 +1028,29 @@ export interface HomePage {
  * via the `definition` "informationPage".
  */
 export interface InformationPage {
-  id: string
+  id: string;
   elements: {
-    title: string
-    image?: (string | null) | Media
+    title: string;
+    image?: (string | null) | Media;
     content: {
       root: {
-        type: string
+        type: string;
         children: {
-          type: any
-          version: number
-          [k: string]: unknown
-        }[]
-        direction: ('ltr' | 'rtl') | null
-        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | ''
-        indent: number
-        version: number
-      }
-      [k: string]: unknown
-    }
-    id?: string | null
-  }[]
-  updatedAt?: string | null
-  createdAt?: string | null
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
+    id?: string | null;
+  }[];
+  updatedAt?: string | null;
+  createdAt?: string | null;
 }
 /**
  * Dit is een pagina met informatie over de inschrijvingen van Chiro Stam
@@ -1060,82 +1059,82 @@ export interface InformationPage {
  * via the `definition` "registerPage".
  */
 export interface RegisterPage {
-  id: string
+  id: string;
   register: {
     /**
      * Schrijf hier wat uitleg voor leden die zich willen inschrijven
      */
     info: {
       root: {
-        type: string
+        type: string;
         children: {
-          type: any
-          version: number
-          [k: string]: unknown
-        }[]
-        direction: ('ltr' | 'rtl') | null
-        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | ''
-        indent: number
-        version: number
-      }
-      [k: string]: unknown
-    }
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
     links?:
       | {
-          title: string
-          type: 'internal' | 'external' | 'email' | 'phone'
-          page?: ('/' | '/informatie' | '/ons-team' | '/stamblad' | '/inschrijven') | null
+          title: string;
+          type: 'internal' | 'external' | 'email' | 'phone';
+          page?: ('/' | '/informatie' | '/ons-team' | '/stamblad' | '/inschrijven') | null;
           /**
            * Optioneel: scrol naar een onderdeel van de pagina, bv. #onze-werking
            */
-          anchor?: string | null
+          anchor?: string | null;
           /**
            * Volledige URL, bv. https://voorbeeld.be
            */
-          url?: string | null
-          email?: string | null
+          url?: string | null;
+          email?: string | null;
           /**
            * Bv. +32 470 12 34 56
            */
-          phone?: string | null
-          image: string | Media
-          id?: string | null
+          phone?: string | null;
+          image: string | Media;
+          id?: string | null;
         }[]
-      | null
+      | null;
     memberCost: {
-      purpose: string
-      amount: number
-      id?: string | null
-    }[]
-  }
+      purpose: string;
+      amount: number;
+      id?: string | null;
+    }[];
+  };
   /**
    * Schrijf hier wat uitleg over het Chiro uniform
    */
   uniform: {
     info: {
       root: {
-        type: string
+        type: string;
         children: {
-          type: any
-          version: number
-          [k: string]: unknown
-        }[]
-        direction: ('ltr' | 'rtl') | null
-        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | ''
-        indent: number
-        version: number
-      }
-      [k: string]: unknown
-    }
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
     optionsInOurShop: {
-      name: string
-      amount: number
-      secondHand?: boolean | null
-      id?: string | null
-    }[]
-  }
-  updatedAt?: string | null
-  createdAt?: string | null
+      name: string;
+      amount: number;
+      secondHand?: boolean | null;
+      id?: string | null;
+    }[];
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
 }
 /**
  * Dit is een pagina met info over de leidingsploeg, groepsleiding en VB's
@@ -1144,144 +1143,144 @@ export interface RegisterPage {
  * via the `definition` "ourTeamPage".
  */
 export interface OurTeamPage {
-  id: string
+  id: string;
   supervisors: {
     root: {
-      type: string
+      type: string;
       children: {
-        type: any
-        version: number
-        [k: string]: unknown
-      }[]
-      direction: ('ltr' | 'rtl') | null
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | ''
-      indent: number
-      version: number
-    }
-    [k: string]: unknown
-  }
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
   headSupervisors: {
     root: {
-      type: string
+      type: string;
       children: {
-        type: any
-        version: number
-        [k: string]: unknown
-      }[]
-      direction: ('ltr' | 'rtl') | null
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | ''
-      indent: number
-      version: number
-    }
-    [k: string]: unknown
-  }
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
   adultSupervisors: {
     root: {
-      type: string
+      type: string;
       children: {
-        type: any
-        version: number
-        [k: string]: unknown
-      }[]
-      direction: ('ltr' | 'rtl') | null
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | ''
-      indent: number
-      version: number
-    }
-    [k: string]: unknown
-  }
-  updatedAt?: string | null
-  createdAt?: string | null
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "siteSettings_select".
  */
 export interface SiteSettingsSelect<T extends boolean = true> {
-  ogImage?: T
-  programImage?: T
-  updatedAt?: T
-  createdAt?: T
-  globalType?: T
+  ogImage?: T;
+  programImage?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "privacyPolicy_select".
  */
 export interface PrivacyPolicySelect<T extends boolean = true> {
-  version?: T
-  lastModified?: T
-  introduction?: T
-  responsibility?: T
+  version?: T;
+  lastModified?: T;
+  introduction?: T;
+  responsibility?: T;
   contact?:
     | T
     | {
-        name?: T
-        address?: T
-        email?: T
-        id?: T
-      }
+        name?: T;
+        address?: T;
+        email?: T;
+        id?: T;
+      };
   legalBasis?:
     | T
     | {
-        introduction?: T
+        introduction?: T;
         basis?:
           | T
           | {
-              purpose?: T
-              basis?: T
-              id?: T
-            }
-        whatData?: T
-        consent?: T
-        federationIntroduction?: T
+              purpose?: T;
+              basis?: T;
+              id?: T;
+            };
+        whatData?: T;
+        consent?: T;
+        federationIntroduction?: T;
         federationBasis?:
           | T
           | {
-              purpose?: T
-              basis?: T
-              id?: T
-            }
-      }
+              purpose?: T;
+              basis?: T;
+              id?: T;
+            };
+      };
   thirdParties?:
     | T
     | {
-        introduction?: T
+        introduction?: T;
         providers?:
           | T
           | {
-              usage?: T
-              provider?: T
-              id?: T
-            }
-        authorities?: T
-        safeguards?: T
-      }
-  retention?: T
+              usage?: T;
+              provider?: T;
+              id?: T;
+            };
+        authorities?: T;
+        safeguards?: T;
+      };
+  retention?: T;
   security?:
     | T
     | {
-        introduction?: T
+        introduction?: T;
         measures?:
           | T
           | {
-              title?: T
-              description?: T
-              id?: T
-            }
-      }
-  rights?: T
+              title?: T;
+              description?: T;
+              id?: T;
+            };
+      };
+  rights?: T;
   complaints?:
     | T
     | {
-        introduction?: T
-        authorityName?: T
-        authorityUrl?: T
-      }
-  changes?: T
-  updatedAt?: T
-  createdAt?: T
-  globalType?: T
+        introduction?: T;
+        authorityName?: T;
+        authorityUrl?: T;
+      };
+  changes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1291,52 +1290,52 @@ export interface HomePageSelect<T extends boolean = true> {
   hero?:
     | T
     | {
-        title?: T
-        description?: T
-        image?: T
+        title?: T;
+        description?: T;
+        image?: T;
         links?:
           | T
           | {
-              title?: T
-              type?: T
-              page?: T
-              anchor?: T
-              url?: T
-              email?: T
-              phone?: T
-              id?: T
-            }
-      }
-  postsCount?: T
-  whatAreWe?: T
+              title?: T;
+              type?: T;
+              page?: T;
+              anchor?: T;
+              url?: T;
+              email?: T;
+              phone?: T;
+              id?: T;
+            };
+      };
+  postsCount?: T;
+  whatAreWe?: T;
   activities?:
     | T
     | {
         info?:
           | T
           | {
-              title?: T
-              startDate?: T
-              endDate?: T
-              description?: T
-            }
+              title?: T;
+              startDate?: T;
+              endDate?: T;
+              description?: T;
+            };
         link?:
           | T
           | {
-              title?: T
-              type?: T
-              page?: T
-              anchor?: T
-              url?: T
-              email?: T
-              phone?: T
-              id?: T
-            }
-        id?: T
-      }
-  updatedAt?: T
-  createdAt?: T
-  globalType?: T
+              title?: T;
+              type?: T;
+              page?: T;
+              anchor?: T;
+              url?: T;
+              email?: T;
+              phone?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1346,14 +1345,14 @@ export interface InformationPageSelect<T extends boolean = true> {
   elements?:
     | T
     | {
-        title?: T
-        image?: T
-        content?: T
-        id?: T
-      }
-  updatedAt?: T
-  createdAt?: T
-  globalType?: T
+        title?: T;
+        image?: T;
+        content?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1363,56 +1362,56 @@ export interface RegisterPageSelect<T extends boolean = true> {
   register?:
     | T
     | {
-        info?: T
+        info?: T;
         links?:
           | T
           | {
-              title?: T
-              type?: T
-              page?: T
-              anchor?: T
-              url?: T
-              email?: T
-              phone?: T
-              image?: T
-              id?: T
-            }
+              title?: T;
+              type?: T;
+              page?: T;
+              anchor?: T;
+              url?: T;
+              email?: T;
+              phone?: T;
+              image?: T;
+              id?: T;
+            };
         memberCost?:
           | T
           | {
-              purpose?: T
-              amount?: T
-              id?: T
-            }
-      }
+              purpose?: T;
+              amount?: T;
+              id?: T;
+            };
+      };
   uniform?:
     | T
     | {
-        info?: T
+        info?: T;
         optionsInOurShop?:
           | T
           | {
-              name?: T
-              amount?: T
-              secondHand?: T
-              id?: T
-            }
-      }
-  updatedAt?: T
-  createdAt?: T
-  globalType?: T
+              name?: T;
+              amount?: T;
+              secondHand?: T;
+              id?: T;
+            };
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "ourTeamPage_select".
  */
 export interface OurTeamPageSelect<T extends boolean = true> {
-  supervisors?: T
-  headSupervisors?: T
-  adultSupervisors?: T
-  updatedAt?: T
-  createdAt?: T
-  globalType?: T
+  supervisors?: T;
+  headSupervisors?: T;
+  adultSupervisors?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1420,17 +1419,18 @@ export interface OurTeamPageSelect<T extends boolean = true> {
  */
 export interface CollectionsWidget {
   data?: {
-    [k: string]: unknown
-  }
-  width: 'full'
+    [k: string]: unknown;
+  };
+  width: 'full';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "auth".
  */
 export interface Auth {
-  [k: string]: unknown
+  [k: string]: unknown;
 }
+
 
 declare module 'payload' {
   export interface GeneratedTypes extends Config {}
