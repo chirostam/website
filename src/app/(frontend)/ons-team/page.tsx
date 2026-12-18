@@ -3,7 +3,7 @@ import { Gap } from '@/components/layout/gap'
 import Grid from '@/components/layout/grid/grid'
 import { Size } from '@/components/layout/grid/size'
 import { Metadata } from 'next'
-import Card from '@/app/(frontend)/ons-team/card'
+import Card from '@/components/card'
 import { getImage } from '@/repositories/images'
 import Text from '@/components/text'
 import { getGroups } from '@/repositories/groups'
@@ -40,8 +40,8 @@ export default async function OurTeamPage() {
                 <Card
                   key={`group-${index}`}
                   title={group.title}
-                  slug={group.slug}
-                  age={{ minAge: group.minAge, maxAge: group.maxAge }}
+                  description={`${group.minAge} tot ${group.maxAge} jaar`}
+                  href={`/ons-team/${group.slug}`}
                   image={{ src: image.url, alt: image.alt }}
                 />
               )

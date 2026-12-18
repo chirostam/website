@@ -8,7 +8,7 @@ import { RegisterPage as RegisterPageType } from '@/payload-types'
 import { getPage } from '@/repositories/pages'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import { Metadata } from 'next'
-import Card from '@/app/(frontend)/inschrijven/card'
+import Card from '@/components/card'
 import { linkToHref } from '@/fields/link'
 import { getImage } from '@/repositories/images'
 import Text from '@/components/text'
@@ -16,6 +16,7 @@ import { Header } from '@/components/table/header'
 import { Cell } from '@/components/table/cell'
 import { Row } from '@/components/table/row'
 import { Width } from '@/components/table/width'
+import { displayUrl } from '@/lib/format'
 
 export const metadata: Metadata = { title: 'Inschrijven' }
 
@@ -33,11 +34,14 @@ export default async function RegisterPage() {
               const image = await getImage(link.image)
               if (!image.url) return null
 
+              const href = linkToHref(link);
+
               return (
                 <Card
                   key={`link-card-${index}`}
                   title={link.title}
-                  href={linkToHref(link)}
+                  description={displayUrl(href)}
+                  href={href}
                   image={{ src: image.url, alt: image.alt }}
                 />
               )

@@ -193,6 +193,28 @@ export interface Post {
   slug: string;
   date: string;
   image: string | Media;
+  links?:
+    | {
+        title: string;
+        type: 'internal' | 'external' | 'email' | 'phone';
+        page?: ('/' | '/informatie' | '/ons-team' | '/stamblad' | '/inschrijven' | 'privacy-verklaring') | null;
+        /**
+         * Optioneel: scrol naar een onderdeel van de pagina, bv. #onze-werking
+         */
+        anchor?: string | null;
+        /**
+         * Volledige URL, bv. https://voorbeeld.be
+         */
+        url?: string | null;
+        email?: string | null;
+        /**
+         * Bv. +32 470 12 34 56
+         */
+        phone?: string | null;
+        image: string | Media;
+        id?: string | null;
+      }[]
+    | null;
   content: {
     root: {
       type: string;
@@ -466,6 +488,19 @@ export interface PostsSelect<T extends boolean = true> {
   slug?: T;
   date?: T;
   image?: T;
+  links?:
+    | T
+    | {
+        title?: T;
+        type?: T;
+        page?: T;
+        anchor?: T;
+        url?: T;
+        email?: T;
+        phone?: T;
+        image?: T;
+        id?: T;
+      };
   content?: T;
   updatedAt?: T;
   createdAt?: T;

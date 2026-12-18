@@ -4,7 +4,7 @@ import Column from '@/components/layout/flex/column'
 import Link from '@/components/link'
 import Heading from '@/components/heading'
 import Subheading from '@/components/subheading'
-import { formatDate } from '@/lib/format'
+import { displayUrl, formatDate } from '@/lib/format'
 import { Gap } from '@/components/layout/gap'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import { RichTextConverters } from '@/components/rich-text'
@@ -13,6 +13,10 @@ import { getImage } from '@/repositories/images'
 import { Height } from '@/components/layout/dimensions'
 import { Metadata, ResolvingMetadata } from 'next'
 import { cache } from 'react'
+import Grid from '@/components/layout/grid/grid'
+import { Size } from '@/components/layout/grid/size'
+import Card from '@/components/card'
+import { linkToHref } from '@/fields/link'
 
 const getPostCached = cache(getPost)
 
@@ -54,7 +58,29 @@ export default async function PostPage({ params }: Props) {
       </Column>
 
       <RichText data={post.content} converters={RichTextConverters} />
-      <Image src={image.url} alt={image.alt} height={Height.LARGE} />
+
+      {post.links && post.links.length > 0 ? (
+        <Grid size={Size.LARGE} gap={Gap.LARGE}>
+          {post.links.map(async (link, index) => {
+            const image = await getImage(link.image)
+            if (!image.url) return null
+
+            const href = linkToHref(link);
+
+            return (
+              <Card
+                key={`link-card-${index}`}
+                title={link.title}
+                description={displayUrl(href)}
+                href={href}
+                image={{ src: image.url, alt: image.alt }}
+              />
+            )
+          })}
+        </Grid>
+      ) : (
+        <Image src={image.url} alt={image.alt} height={Height.LARGE} />
+      )}
     </Column>
   )
 }

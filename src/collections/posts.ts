@@ -13,6 +13,7 @@ import { slugify } from '@/lib/slugify'
 import { HasRole } from '@/access/has-roles'
 import { Role } from '@/lib/roles'
 import { RevalidatePostsAfterChange, RevalidatePostsAfterDelete } from '@/revalidate/posts'
+import { LinkFields } from '@/fields/link'
 
 export const PostsCollection: CollectionConfig = {
   slug: 'posts',
@@ -75,6 +76,27 @@ export const PostsCollection: CollectionConfig = {
           mimeType: { contains: 'image' },
         }
       },
+    },
+    {
+      name: 'links',
+      label: 'Links',
+      labels: { plural: 'Links', singular: 'Link' },
+      type: 'array',
+      minRows: 1,
+      maxRows: 2,
+      fields: [
+        ...LinkFields,
+        {
+          name: 'image',
+          label: 'Afbeelding',
+          type: 'upload',
+          relationTo: 'media',
+          filterOptions: {
+            mimeType: { contains: 'image' },
+          },
+          required: true,
+        },
+      ],
     },
     {
       name: 'content',

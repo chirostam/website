@@ -1,4 +1,4 @@
-import Card from '@/app/(frontend)/stamblad/card'
+import Card from '@/components/card'
 import Element from '@/components/element/element'
 import Column from '@/components/layout/flex/column'
 import { Gap } from '@/components/layout/gap'
@@ -38,11 +38,9 @@ export default async function ProgramsPage() {
             return (
               <Card
                 key={`program-${index}`}
-                program={{
-                  title: index === 0 ? 'Laatste Stamblad' : 'Vorige Stamblad',
-                  slug: program.slug,
-                }}
+                title={index === 0 ? 'Laatste Stamblad' : 'Vorige Stamblad'}
                 description={`Stamblad ${program.title}`}
+                href={`/stamblad/${program.slug}`}
                 image={{ src: image.url, alt: image.alt }}
               />
             )

@@ -19,9 +19,13 @@ export function formatDates(dates: Date[]) {
         : `${f.slice(0, -1).join(', ')} en ${f[f.length - 1]}`
 }
 
-export function formatList(input: string[]) {
-  if (input.length === 0) return ''
-  if (input.length === 1) return input[0]
-  if (input.length === 2) return input.join(' en ')
-  return `${input.slice(0, -1).join(', ')} en ${input[input.length - 1]}`
+export function formatList(items: string[]) {
+  if (items.length === 0) return ''
+  if (items.length === 1) return items[0]
+  if (items.length === 2) return items.join(' en ')
+  return `${items.slice(0, -1).join(', ')} en ${items[items.length - 1]}`
+}
+
+export function displayUrl(url: string) {
+  return url.replaceAll("https://", "").replaceAll("http://", "").replaceAll("tel:", "").replaceAll("mailto:", "").replaceAll("www.", "")
 }
