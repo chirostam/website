@@ -1,4 +1,5 @@
 import { Height, Width } from '@/components/layout/dimensions'
+import NextImage from 'next/image'
 
 interface Props {
   src: string
@@ -11,20 +12,21 @@ interface Props {
 export default function Image({
   src,
   alt,
-  width = Width.AUTO,
+  width,
   height = Height.MEDIUM,
   hover = false,
 }: Props) {
-  const outer = `rounded-md border-2 border-slate-200 ${width} ${height} overflow-hidden`
+  const outer = `relative group rounded-md border-2 border-slate-200 overflow-hidden ${width ?? "w-full"} ${height}`
   const inner = `w-full h-full object-cover object-center transform-gpu transition-transform duration-300 ease-out`
   const zoom = 'group-hover:scale-[1.05]'
 
   return (
     <div className={outer}>
-      <img
+      <NextImage
         src={src}
         alt={alt}
         loading="lazy"
+        fill
         decoding="async"
         className={`${inner} ${hover ? zoom : ''}`}
       />

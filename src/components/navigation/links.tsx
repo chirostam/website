@@ -1,6 +1,6 @@
 'use client'
 
-import { INTERNAL_PAGES, Page, PAGES } from '@/lib/pages'
+import { NAVIGATION_PAGES, Page, PAGES } from '@/lib/pages'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
@@ -22,7 +22,7 @@ export default function NavigationLinks() {
 
   return (
     <ul className="flex flex-row items-center flex-wrap">
-      {INTERNAL_PAGES.map((page, index) => {
+      {NAVIGATION_PAGES.map((page, index) => {
         const isActive = isActivePage(pathname, page.value)
 
         return (

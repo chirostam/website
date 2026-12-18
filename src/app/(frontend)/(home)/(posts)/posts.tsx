@@ -12,13 +12,14 @@ interface Props {
 
 export default async function Posts({ postsCount }: Props) {
   const posts = await getLatestPosts(postsCount)
-  if (posts.totalDocs <= 0) return <Text>Geen berichten gevonden.</Text>
+  if (posts.length <= 0) return <Text>Geen berichten gevonden.</Text>
 
   return (
     <Grid size={Size.LARGE} gap={Gap.LARGE}>
-      {posts.docs.map(async ({ title, slug, date, image: rawImage }) => {
+      {posts.map(async ({ title, slug, date, image: rawImage }) => {
         const image = await getImage(rawImage)
-        if (!image.url) throw new Error('Image URL not found')
+        if (!image.url) throw new Error('Image URL not found');
+
         return (
           <Post
             key={slug}

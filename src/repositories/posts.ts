@@ -1,47 +1,59 @@
+import { HOUR } from '@/lib/cache'
 import configPromise from '@payload-config'
+import { unstable_cache } from 'next/cache'
 import { getPayload } from 'payload'
 
+const findPosts = unstable_cache(
+  async () => {
+    const payload = await getPayload({ config: configPromise })
+
+    const { docs } = await payload.find({
+      collection: 'posts',
+      sort: '-date',
+      depth: 1,
+      pagination: false,
+    })
+
+    return docs
+  },
+  ['posts'],
+  { tags: ['posts'], revalidate: HOUR },
+)
+
 export async function getLatestPosts(limit: number) {
-  const payload = await getPayload({ config: configPromise })
-
-  return await payload.find({
-    collection: 'posts',
-    limit,
-    sort: '-date',
-    depth: 1,
-  })
-}
-
-export async function getPost(slug: string) {
-  const payload = await getPayload({ config: configPromise })
-
-  const result = await payload.find({
-    collection: 'posts',
-    where: { slug: { equals: slug } },
-    limit: 1,
-    depth: 1,
-  })
-
-  return result.docs[0] ?? null
+  return (await findPosts()).slice(0, limit)
 }
 
 export async function getPosts() {
-  const payload = await getPayload({ config: configPromise })
+  const docs = await findPosts()
 
-  const result = await payload.find({
-    collection: 'posts',
-    sort: '-date',
-    depth: 1,
-  })
-
-  return result.docs.reduce(
+  return docs.reduce(
     (acc, post) => {
       const academicYear = getAcademicYear(new Date(post.date))
       ;(acc[academicYear] ??= []).push(post)
       return acc
     },
-    {} as Record<string, typeof result.docs>,
+    {} as Record<string, typeof docs>,
   )
+}
+
+export function getPost(slug: string) {
+  return unstable_cache(
+    async () => {
+      const payload = await getPayload({ config: configPromise })
+
+      const { docs } = await payload.find({
+        collection: 'posts',
+        where: { slug: { equals: slug } },
+        limit: 1,
+        depth: 1,
+      })
+
+      return docs[0] ?? null
+    },
+    ['post', slug],
+    { tags: [`post_${slug}`], revalidate: HOUR },
+  )()
 }
 
 function getAcademicYear(date: Date): string {

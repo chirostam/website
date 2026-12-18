@@ -4,6 +4,7 @@ import { Group } from '@/lib/groups'
 import { Month } from '@/lib/months'
 import { Role } from '@/lib/roles'
 import { slugify } from '@/lib/slugify'
+import { RevalidateProgramsAfterChange, RevalidateProgramsAfterDelete } from '@/revalidate/program'
 import {
   BoldFeature,
   FixedToolbarFeature,
@@ -96,6 +97,8 @@ export const ProgramCollection: CollectionConfig = {
         return data
       },
     ],
+    afterChange: [RevalidateProgramsAfterChange],
+    afterDelete: [RevalidateProgramsAfterDelete],
   },
   fields: [
     {

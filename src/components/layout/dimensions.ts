@@ -3,7 +3,6 @@ export enum Width {
   MEDIUM = 'w-42',
   LARGE = 'w-64',
   EXTRA_LARGE = 'w-96',
-  AUTO = 'w-auto',
 }
 
 export enum Height {
@@ -11,5 +10,4 @@ export enum Height {
   MEDIUM = 'h-42',
   LARGE = 'h-64',
   EXTRA_LARGE = 'h-96',
-  AUTO = 'md:min-h-full min-h-64',
 }

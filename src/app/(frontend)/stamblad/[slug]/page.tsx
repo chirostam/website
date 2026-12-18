@@ -64,7 +64,7 @@ export default async function ProgramPage({ params }: Props) {
         <Subheading>{program.title}</Subheading>
       </Column>
 
-      <Image src={image.url} alt={image.alt} height={Height.AUTO} />
+      <Image src={image.url} alt={image.alt} height={Height.LARGE} />
 
       <Column gap={Gap.SMALL}>
         {(importantDescription || importantDates) && (

@@ -54,7 +54,7 @@ export default async function PostPage({ params }: Props) {
       </Column>
 
       <RichText data={post.content} converters={RichTextConverters} />
-      <Image src={image.url} alt={image.alt} height={Height.AUTO} />
+      <Image src={image.url} alt={image.alt} height={Height.LARGE} />
     </Column>
   )
 }

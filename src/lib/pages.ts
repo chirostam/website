@@ -4,6 +4,7 @@ export enum Page {
   OUR_TEAM = 'ourTeamPage',
   PROGRAM = 'programPage',
   REGISTER = 'registerPage',
+  PRIVACY_POLICY = 'privacyPolicy'
 }
 
 export interface InternalPage {
@@ -17,6 +18,10 @@ export const PAGES = {
   [Page.OUR_TEAM]: { label: 'Ons Team', value: '/ons-team' },
   [Page.PROGRAM]: { label: 'Stamblad', value: '/stamblad' },
   [Page.REGISTER]: { label: 'Inschrijven', value: '/inschrijven' },
+  [Page.PRIVACY_POLICY]: {label: "Privacyverklaring", value: "privacy-verklaring"}
 } as const satisfies Record<Page, InternalPage>
 
 export const INTERNAL_PAGES = Object.values(PAGES)
+export const NAVIGATION_PAGES = Object.values(PAGES).filter(
+  (page) => page !== PAGES[Page.PRIVACY_POLICY]
+)

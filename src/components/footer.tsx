@@ -1,7 +1,7 @@
 import Link from '@/components/link'
 import NextLink from 'next/link'
 
-export default function Footer() {
+export default async function Footer() {
   const year = new Date().getFullYear()
 
   return (
@@ -20,11 +20,8 @@ export default function Footer() {
             Contact
           </Link>
 
-          <Link
-            href="https://docs.google.com/document/d/1kbQQoEJtsmlNKkD9AjZOV8XK11hkBOGo0UAcufRyuvk/edit?usp=sharing"
-            target="_blank"
-          >
-            Privacy
+          <Link href="/privacy-verklaring" target='_self'>
+            Privacyverklaring
           </Link>
         </h2>
       </section>

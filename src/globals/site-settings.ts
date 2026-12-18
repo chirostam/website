@@ -1,6 +1,7 @@
 import { HasRole } from '@/access/has-roles'
 import { Group } from '@/lib/groups'
 import { Role } from '@/lib/roles'
+import { RevalidateSiteSettings } from '@/revalidate/site-settings'
 import type { GlobalConfig } from 'payload'
 
 export const SiteSettingsGlobal: GlobalConfig = {
@@ -14,6 +15,7 @@ export const SiteSettingsGlobal: GlobalConfig = {
     read: () => true,
     update: HasRole(Role.ADMIN, Role.WEBSITE),
   },
+  hooks: { afterChange: [RevalidateSiteSettings] },
   fields: [
     {
       name: 'ogImage',

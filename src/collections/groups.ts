@@ -2,6 +2,7 @@ import { HasRole } from '@/access/has-roles'
 import { Group } from '@/lib/groups'
 import { Role } from '@/lib/roles'
 import { slugify } from '@/lib/slugify'
+import { RevalidateGroupsAfterChange, RevalidateGroupsAfterDelete } from '@/revalidate/groups'
 import type { CollectionConfig } from 'payload'
 
 const FIRST_YEAR = 2023
@@ -33,6 +34,10 @@ export const GroupsCollection: CollectionConfig = {
     create: HasRole(Role.ADMIN, Role.WEBSITE),
     update: HasRole(Role.ADMIN, Role.WEBSITE),
     delete: HasRole(Role.ADMIN, Role.WEBSITE),
+  },
+  hooks: {
+    afterChange: [RevalidateGroupsAfterChange],
+    afterDelete: [RevalidateGroupsAfterDelete],
   },
   fields: [
     {

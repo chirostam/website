@@ -945,7 +945,7 @@ export interface HomePage {
       | {
           title: string;
           type: 'internal' | 'external' | 'email' | 'phone';
-          page?: ('/' | '/informatie' | '/ons-team' | '/stamblad' | '/inschrijven') | null;
+          page?: ('/' | '/informatie' | '/ons-team' | '/stamblad' | '/inschrijven' | 'privacy-verklaring') | null;
           /**
            * Optioneel: scrol naar een onderdeel van de pagina, bv. #onze-werking
            */
@@ -999,7 +999,7 @@ export interface HomePage {
         link: {
           title: string;
           type: 'internal' | 'external' | 'email' | 'phone';
-          page?: ('/' | '/informatie' | '/ons-team' | '/stamblad' | '/inschrijven') | null;
+          page?: ('/' | '/informatie' | '/ons-team' | '/stamblad' | '/inschrijven' | 'privacy-verklaring') | null;
           /**
            * Optioneel: scrol naar een onderdeel van de pagina, bv. #onze-werking
            */
@@ -1083,7 +1083,7 @@ export interface RegisterPage {
       | {
           title: string;
           type: 'internal' | 'external' | 'email' | 'phone';
-          page?: ('/' | '/informatie' | '/ons-team' | '/stamblad' | '/inschrijven') | null;
+          page?: ('/' | '/informatie' | '/ons-team' | '/stamblad' | '/inschrijven' | 'privacy-verklaring') | null;
           /**
            * Optioneel: scrol naar een onderdeel van de pagina, bv. #onze-werking
            */

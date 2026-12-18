@@ -11,6 +11,7 @@ import {
   UnorderedListFeature,
 } from '@payloadcms/richtext-lexical'
 import { createEditor } from '@/fields/editor'
+import { RevalidatePageGlobal } from '@/revalidate/pages'
 
 const createRichEditor = () =>
   createEditor([
@@ -77,6 +78,9 @@ export const PrivacyPageGlobal: GlobalConfig = {
   access: {
     read: () => true,
     update: HasRole(Role.ADMIN),
+  },
+  hooks: {
+    afterChange: [RevalidatePageGlobal],
   },
   fields: [
     {

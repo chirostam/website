@@ -12,6 +12,7 @@ import {
 import { slugify } from '@/lib/slugify'
 import { HasRole } from '@/access/has-roles'
 import { Role } from '@/lib/roles'
+import { RevalidatePostsAfterChange, RevalidatePostsAfterDelete } from '@/revalidate/posts'
 
 export const PostsCollection: CollectionConfig = {
   slug: 'posts',
@@ -28,6 +29,10 @@ export const PostsCollection: CollectionConfig = {
     create: HasRole(Role.ADMIN, Role.WEBSITE),
     update: HasRole(Role.ADMIN, Role.WEBSITE),
     delete: HasRole(Role.ADMIN, Role.WEBSITE),
+  },
+  hooks: {
+    afterChange: [RevalidatePostsAfterChange],
+    afterDelete: [RevalidatePostsAfterDelete],
   },
   fields: [
     {

@@ -1,41 +1,48 @@
+import { HOUR } from '@/lib/cache'
 import configPromise from '@payload-config'
+import { unstable_cache } from 'next/cache'
 import { getPayload } from 'payload'
 
+const findRecentPrograms = unstable_cache(
+  async () => {
+    const payload = await getPayload({ config: configPromise })
+
+    const { docs } = await payload.find({
+      collection: 'programs',
+      sort: '-sortKey',
+      limit: 2,
+      depth: 1,
+    })
+
+    return docs
+  },
+  ['programs'],
+  { tags: ['programs'], revalidate: HOUR },
+)
+
 export async function getLatestProgram() {
-  const payload = await getPayload({ config: configPromise })
-
-  const result = await payload.find({
-    collection: 'programs',
-    sort: '-sortKey',
-    limit: 1,
-    depth: 1,
-  })
-
-  return result.docs[0] ?? null
+  return (await findRecentPrograms())[0] ?? null
 }
 
 export async function getPreviousProgram() {
-  const payload = await getPayload({ config: configPromise })
-
-  const result = await payload.find({
-    collection: 'programs',
-    sort: '-sortKey',
-    limit: 2,
-    depth: 1,
-  })
-
-  return result.docs[1] ?? null
+  return (await findRecentPrograms())[1] ?? null
 }
 
-export async function getProgram(slug: string) {
-  const payload = await getPayload({ config: configPromise })
+export function getProgram(slug: string) {
+  return unstable_cache(
+    async () => {
+      const payload = await getPayload({ config: configPromise })
 
-  const result = await payload.find({
-    collection: 'programs',
-    where: { slug: { equals: slug } },
-    limit: 1,
-    depth: 1,
-  })
+      const { docs } = await payload.find({
+        collection: 'programs',
+        where: { slug: { equals: slug } },
+        limit: 1,
+        depth: 1,
+      })
 
-  return result.docs[0] ?? null
+      return docs[0] ?? null
+    },
+    ['program', slug],
+    { tags: [`program_${slug}`], revalidate: HOUR },
+  )()
 }

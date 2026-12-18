@@ -1,26 +1,39 @@
+import { HOUR } from '@/lib/cache'
 import configPromise from '@payload-config'
+import { unstable_cache } from 'next/cache'
 import { getPayload } from 'payload'
 
-export async function getGroups() {
-  const payload = await getPayload({ config: configPromise })
+export const getGroups = unstable_cache(
+  async () => {
+    const payload = await getPayload({ config: configPromise })
 
-  const result = await payload.find({
-    collection: 'groups',
-    sort: 'minAge',
-  })
+    const { docs } = await payload.find({
+      collection: 'groups',
+      sort: 'minAge',
+      pagination: false,
+    })
 
-  return result.docs
-}
+    return docs
+  },
+  ['groups'],
+  { tags: ['groups'], revalidate: HOUR },
+)
 
-export async function getGroup(slug: string) {
-  const payload = await getPayload({ config: configPromise })
+export function getGroup(slug: string) {
+  return unstable_cache(
+    async () => {
+      const payload = await getPayload({ config: configPromise })
 
-  const result = await payload.find({
-    collection: 'groups',
-    where: { slug: { equals: slug } },
-    limit: 1,
-    depth: 1,
-  })
+      const { docs } = await payload.find({
+        collection: 'groups',
+        where: { slug: { equals: slug } },
+        limit: 1,
+        depth: 1,
+      })
 
-  return result.docs[0] ?? null
+      return docs[0] ?? null
+    },
+    ['group', slug],
+    { tags: [`group_${slug}`], revalidate: HOUR },
+  )()
 }

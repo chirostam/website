@@ -1,8 +1,8 @@
 import { HasRole } from '@/access/has-roles'
 import { createEditor } from '@/fields/editor'
-import { Elements } from '@/fields/elements'
 import { Group } from '@/lib/groups'
 import { Role } from '@/lib/roles'
+import { RevalidatePageGlobal } from '@/revalidate/pages'
 import {
   BoldFeature,
   FixedToolbarFeature,
@@ -23,6 +23,9 @@ export const OurTeamPageGlobal: GlobalConfig = {
   access: {
     read: () => true,
     update: HasRole(Role.ADMIN, Role.WEBSITE),
+  },
+  hooks: {
+    afterChange: [RevalidatePageGlobal],
   },
   fields: [
     {
