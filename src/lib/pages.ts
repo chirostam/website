@@ -1,0 +1,22 @@
+export enum Page {
+  HOME = 'homePage',
+  INFORMATION = 'informationPage',
+  OUR_TEAM = 'ourTeamPage',
+  PROGRAM = 'programPage',
+  REGISTER = 'registerPage',
+}
+
+export interface InternalPage {
+  label: string
+  value: string
+}
+
+export const PAGES = {
+  [Page.HOME]: { label: 'Home', value: '/' },
+  [Page.INFORMATION]: { label: 'Informatie', value: '/informatie' },
+  [Page.OUR_TEAM]: { label: 'Ons Team', value: '/ons-team' },
+  [Page.PROGRAM]: { label: 'Stamblad', value: '/stamblad' },
+  [Page.REGISTER]: { label: 'Inschrijven', value: '/inschrijven' },
+} as const satisfies Record<Page, InternalPage>
+
+export const INTERNAL_PAGES = Object.values(PAGES)

@@ -1,0 +1,53 @@
+import { GroupsCollection } from '@/collections/groups'
+import { MediaCollection } from '@/collections/media'
+import { PostsCollection } from '@/collections/posts'
+import { ProgramCollection } from '@/collections/program'
+import { UsersCollection } from '@/collections/users'
+import { OurTeamPageGlobal } from '@/globals/pages/groups'
+import { HomePageGlobal } from '@/globals/pages/home'
+import { InformationPageGlobal } from '@/globals/pages/information'
+import { PrivacyPageGlobal } from '@/globals/pages/privacy-policy'
+import { RegisterPageGlobal } from '@/globals/pages/register'
+import { SiteSettingsGlobal } from '@/globals/site-settings'
+import { getEnvVar } from '@/lib/env'
+import { mongooseAdapter } from '@payloadcms/db-mongodb'
+import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import path from 'path'
+import { buildConfig } from 'payload'
+import sharp from 'sharp'
+import { fileURLToPath } from 'url'
+
+const filename = fileURLToPath(import.meta.url)
+const dirname = path.dirname(filename)
+
+export default buildConfig({
+  admin: {
+    user: UsersCollection.slug,
+    importMap: { baseDir: path.resolve(dirname) },
+  },
+  collections: [
+    UsersCollection,
+    MediaCollection,
+    PostsCollection,
+    ProgramCollection,
+    GroupsCollection,
+  ],
+  globals: [
+    SiteSettingsGlobal,
+    PrivacyPageGlobal,
+    HomePageGlobal,
+    InformationPageGlobal,
+    RegisterPageGlobal,
+    OurTeamPageGlobal,
+  ],
+  editor: lexicalEditor(),
+  secret: getEnvVar('PAYLOAD_SECRET') || '',
+  typescript: {
+    outputFile: path.resolve(dirname, 'payload-types.ts'),
+  },
+  db: mongooseAdapter({
+    url: getEnvVar('DATABASE_URL'),
+  }),
+  sharp,
+  plugins: [],
+})
