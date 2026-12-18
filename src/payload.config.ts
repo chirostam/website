@@ -16,6 +16,7 @@ import path from 'path'
 import { buildConfig } from 'payload'
 import sharp from 'sharp'
 import { fileURLToPath } from 'url'
+import { Logo } from '@/components/admin/logo'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -24,6 +25,14 @@ export default buildConfig({
   admin: {
     user: UsersCollection.slug,
     importMap: { baseDir: path.resolve(dirname) },
+    meta: {
+      titleSuffix: '- Chiro Stam',
+    },
+    components: {
+      graphics: {
+      Logo: '@/components/admin/logo#Logo',
+      }
+    }
   },
   collections: [
     UsersCollection,

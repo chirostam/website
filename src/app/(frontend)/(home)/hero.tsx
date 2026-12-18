@@ -41,7 +41,7 @@ export default function Hero({ title, subtitle, image, links }: Props) {
         </Row>
       </Column>
 
-      <Image src={image.src} alt={image.alt} height={Height.LARGE} />
+      <Image src={image.src} alt={image.alt} height={Height.LARGE} eagerLoading={true} />
     </section>
   )
 }

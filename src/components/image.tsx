@@ -7,6 +7,7 @@ interface Props {
   width?: Width
   height?: Height
   hover?: boolean
+  eagerLoading?: boolean;
 }
 
 export default function Image({
@@ -15,6 +16,7 @@ export default function Image({
   width,
   height = Height.MEDIUM,
   hover = false,
+  eagerLoading = false
 }: Props) {
   const outer = `relative group rounded-md border-2 border-slate-200 overflow-hidden ${width ?? "w-full"} ${height}`
   const inner = `w-full h-full object-cover object-center transform-gpu transition-transform duration-300 ease-out`
@@ -25,7 +27,7 @@ export default function Image({
       <NextImage
         src={src}
         alt={alt}
-        loading="lazy"
+        loading={eagerLoading ? "eager" : "lazy"}
         fill
         decoding="async"
         className={`${inner} ${hover ? zoom : ''}`}
