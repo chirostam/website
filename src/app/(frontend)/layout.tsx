@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic'
 import React from 'react'
 import 'src/app/(frontend)/globals.css'
 import Navigation from '@/components/navigation/navigation'
