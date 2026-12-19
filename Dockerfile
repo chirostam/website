@@ -17,7 +17,7 @@ ENV NEXT_PUBLIC_SERVER_URL=$NEXT_PUBLIC_SERVER_URL
 # There are placeholders so the build can load the config.
 # Real values are injected at runtime.
 ENV PAYLOAD_SECRET=build-placeholder
-ENV DATABASE_URI=mongodb://localhost:27017/placeholder
+ENV DATABASE_URL=mongodb://localhost:27017/placeholder
 ENV NEXT_TELEMETRY_DISABLED=1
 
 RUN corepack enable pnpm && pnpm run build
