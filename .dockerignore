@@ -1,0 +1,26 @@
+# dependencies and build output (rebuilt inside the image)
+node_modules
+.next
+out
+dist
+build
+
+# secrets and local env files
+.env
+.env.*
+
+# git and CI
+.git
+.gitignore
+.woodpecker.yaml
+.woodpecker
+
+# local uploads (live in the Docker volume on the server)
+media
+
+# logs and debug files
+*.log
+pnpm-debug.log*
+
+# editor and OS files
+.DS_Store
