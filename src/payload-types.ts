@@ -1262,6 +1262,58 @@ export interface RegisterPage {
     }[];
   };
   /**
+   * Schrijf hier wat uitleg over terugbetalingen via de Mutualiteit, ...
+   */
+  financial: {
+    info: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
+    links?:
+      | {
+          title: string;
+          type: 'internal' | 'external' | 'email' | 'phone';
+          page?:
+            | (
+                | '/'
+                | '/informatie'
+                | '/ons-team'
+                | '/stamblad'
+                | '/inschrijven'
+                | '/privacy-verklaring'
+                | '/algemene-voorwaarden'
+              )
+            | null;
+          /**
+           * Optioneel: scrol naar een onderdeel van de pagina, bv. #onze-werking
+           */
+          anchor?: string | null;
+          /**
+           * Volledige URL, bv. https://voorbeeld.be
+           */
+          url?: string | null;
+          email?: string | null;
+          /**
+           * Bv. +32 000 00 00 00
+           */
+          phone?: string | null;
+          image: string | Media;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
    * Schrijf hier wat uitleg over het Chiro uniform
    */
   uniform: {
@@ -1577,6 +1629,24 @@ export interface RegisterPageSelect<T extends boolean = true> {
           | {
               purpose?: T;
               amount?: T;
+              id?: T;
+            };
+      };
+  financial?:
+    | T
+    | {
+        info?: T;
+        links?:
+          | T
+          | {
+              title?: T;
+              type?: T;
+              page?: T;
+              anchor?: T;
+              url?: T;
+              email?: T;
+              phone?: T;
+              image?: T;
               id?: T;
             };
       };

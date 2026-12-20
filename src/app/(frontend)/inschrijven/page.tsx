@@ -31,8 +31,6 @@ export default async function RegisterPage() {
           <Grid size={Size.LARGE} gap={Gap.LARGE}>
             {page.register.links.map(async (link, index) => {
               const image = await getImage(link.image)
-              if (!image.url) return null
-
               const href = linkToHref(link)
 
               return (
@@ -73,6 +71,29 @@ export default async function RegisterPage() {
                 ))}
           </tbody>
         </table>
+      </Element>
+
+      <Element title='Financiële informatie'>
+        <RichText data={page.financial.info} />
+
+        {page.financial.links && page.financial.links.length > 0 && (
+          <Grid size={Size.LARGE} gap={Gap.LARGE}>
+            {page.financial.links.map(async (link, index) => {
+              const image = await getImage(link.image)
+              const href = linkToHref(link)
+
+              return (
+                <Card
+                  key={`link-card-${index}`}
+                  title={link.title}
+                  description={displayUrl(href)}
+                  href={href}
+                  image={{ src: image.url, alt: image.alt }}
+                />
+              )
+            })}
+          </Grid>
+        )}
       </Element>
 
       <Element title="Uniform">

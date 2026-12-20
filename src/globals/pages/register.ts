@@ -104,6 +104,50 @@ export const RegisterPageGlobal: GlobalConfig = {
       ],
     },
     {
+      name: "financial",
+      type: "group",
+      admin: {
+        description: 'Schrijf hier wat uitleg over terugbetalingen via de Mutualiteit, ...',
+      },
+      fields: [
+        {
+          name: 'info',
+          label: 'Informatie',
+          type: 'richText',
+          editor: createEditor([
+            BoldFeature(),
+            ItalicFeature(),
+            LinkFeature({ disableAutoLinks: true }),
+            OrderedListFeature(),
+            UnorderedListFeature(),
+            FixedToolbarFeature(),
+          ]),
+          required: true,
+        },
+        {
+          name: 'links',
+          label: 'Links',
+          labels: { plural: 'Links', singular: 'Link' },
+          type: 'array',
+          minRows: 1,
+          maxRows: 2,
+          fields: [
+            ...LinkFields,
+            {
+              name: 'image',
+              label: 'Afbeelding',
+              type: 'upload',
+              relationTo: 'media',
+              filterOptions: {
+                mimeType: { contains: 'image' },
+              },
+              required: true,
+            },
+          ],
+        },
+      ]
+    },
+    {
       name: 'uniform',
       type: 'group',
       admin: {

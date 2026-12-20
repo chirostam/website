@@ -32,7 +32,6 @@ export default async function OurTeamPage() {
           <Grid size={Size.LARGE} gap={Gap.LARGE}>
             {groups.map(async (group, index) => {
               const image = await getImage(group.image)
-              if (!image.url) return null
 
               return (
                 <Card

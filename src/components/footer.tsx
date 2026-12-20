@@ -11,21 +11,21 @@ export default async function Footer() {
           <NextLink href="/">Chiro Stam</NextLink> {year}
         </h2>
 
-        <h2 className="font-semibold flex gap-2">
+        <h2 className="font-semibold flex flex-wrap gap-2">
           <Link href="/admin" target="_blank">
             Admin
           </Link>
 
-          <Link href="mailto:contact@chirostam.com" target="_blank">
-            Contact
-          </Link>
-
-          <Link href="/algemene-voorwaarden" target='_self'>
+          <Link href="/algemene-voorwaarden" target="_self">
             Algemene Voorwaarden
           </Link>
 
-          <Link href="/privacy-verklaring" target='_self'>
+          <Link href="/privacy-verklaring" target="_self">
             Privacyverklaring
+          </Link>
+
+          <Link href="mailto:contact@chirostam.com" target="_blank">
+            Contact
           </Link>
         </h2>
       </section>
