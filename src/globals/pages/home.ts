@@ -42,9 +42,7 @@ export const HomePageGlobal: GlobalConfig = {
           label: 'Titel',
           type: 'text',
           defaultValue: 'Chiro Stam',
-          admin: {
-            readOnly: true,
-          },
+          admin: {placeholder: "Chiro Stam"},
           required: true,
         },
         {
@@ -52,6 +50,7 @@ export const HomePageGlobal: GlobalConfig = {
           label: 'Beschrijving',
           type: 'textarea',
           defaultValue: 'Plezier, avontuur, vrienden, spelletjes en vooral ‘(st)ambiance’!',
+          admin: {placeholder: "Plezier, avontuur, vrienden, spelletjes en vooral ‘(st)ambiance’!"},
           required: true,
           minLength: 8,
           maxLength: 128,
@@ -101,7 +100,7 @@ export const HomePageGlobal: GlobalConfig = {
         UnorderedListFeature(),
         FixedToolbarFeature(),
       ]),
-      required: true,
+      required: true
     },
     {
       name: 'activities',

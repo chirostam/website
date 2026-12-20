@@ -4,21 +4,18 @@ import { PrivacyPolicy as PrivacyPolicyType } from '@/payload-types'
 import Element from '@/components/element/element'
 import Text from '@/components/text'
 import Link from '@/components/link'
-import { RichText } from '@payloadcms/richtext-lexical/react'
-import { RichTextConverters } from '@/components/rich-text'
 import { Header } from '@/components/table/header'
 import { Cell } from '@/components/table/cell'
 import { Row } from '@/components/table/row'
 import { Width } from '@/components/table/width'
 import { Metadata } from 'next'
+import { RichText } from '@/components/rich-text'
+import Title from '@/components/title'
 
 export const metadata: Metadata = { title: 'Privacyverklaring' }
 
 type Purpose = { purpose: string; basis: string; id?: string | null }
-
-function SectionTitle({ children }: { children: React.ReactNode }) {
-  return <h3 className="text-lg font-bold text-slate-700">{children}</h3>
-}
+type Provider = { provider: string; usage: string; id?: string | null }
 
 function PurposesTable({ purposes }: { purposes: Purpose[] }) {
   return (
@@ -30,12 +27,47 @@ function PurposesTable({ purposes }: { purposes: Purpose[] }) {
         </tr>
       </thead>
       <tbody>
-        {purposes.map((item, index) => (
-          <Row key={`purpose-row-${index}`}>
-            <Cell width={Width.BIG}>{item.purpose}</Cell>
-            <Cell width={Width.SMALL}>{item.basis}</Cell>
-          </Row>
-        ))}
+        {purposes.length > 0
+          ? purposes.map((item, index) => (
+              <Row key={`purpose-row-${index}`}>
+                <Cell width={Width.BIG}>{item.purpose}</Cell>
+                <Cell width={Width.SMALL}>{item.basis}</Cell>
+              </Row>
+            ))
+          : Array.from({ length: 2 }).map((_, index) => (
+              <Row key={`purpose-row-${index}`}>
+                <Cell width={Width.BIG}>Geen doeleinde gevonden</Cell>
+                <Cell width={Width.SMALL}>Geen rechtsgrond gevonden</Cell>
+              </Row>
+            ))}
+      </tbody>
+    </table>
+  )
+}
+
+function ProvidersTable({ providers }: { providers: Provider[] }) {
+  return (
+    <table>
+      <thead>
+        <tr>
+          <Header width={Width.SMALL}>Partij</Header>
+          <Header width={Width.BIG}>Waarvoor</Header>
+        </tr>
+      </thead>
+      <tbody>
+        {providers.length > 0
+          ? providers.map((provider, index) => (
+              <Row key={`provider-row-${index}`}>
+                <Cell width={Width.SMALL}>{provider.provider}</Cell>
+                <Cell width={Width.BIG}>{provider.usage}</Cell>
+              </Row>
+            ))
+          : Array.from({ length: 2 }).map((_, index) => (
+              <Row key={`provider-row-${index}`}>
+                <Cell width={Width.SMALL}>Geen partij gevonden</Cell>
+                <Cell width={Width.BIG}>Geen gebruik gevonden</Cell>
+              </Row>
+            ))}
       </tbody>
     </table>
   )
@@ -56,17 +88,17 @@ export default async function PrivacyPolicyPage() {
         <Text>
           Versie {page.version} · Laatst gewijzigd op {lastModified}
         </Text>
-        <RichText data={page.introduction} converters={RichTextConverters} />
+        <RichText data={page.introduction} />
       </Element>
 
       <Element title="Verantwoordelijkheid">
-        <RichText data={page.responsibility} converters={RichTextConverters} />
+        <RichText data={page.responsibility} />
       </Element>
 
       <Element title="Contactgegevens">
         {page.contact.map((contact, index) => (
           <div key={`contact-${index}`}>
-            <SectionTitle>{contact.name}</SectionTitle>
+            <Title>{contact.name}</Title>
             <Text>{contact.address}</Text>
             <Text>
               <Link href={`mailto:${contact.email}`}>{contact.email}</Link>
@@ -76,56 +108,39 @@ export default async function PrivacyPolicyPage() {
       </Element>
 
       <Element title="Doeleinden en rechtsgronden">
-        <SectionTitle>Chiro Stam</SectionTitle>
-        <RichText data={page.legalBasis.introduction} converters={RichTextConverters} />
+        <Title>Chiro Stam</Title>
+        <RichText data={page.legalBasis.introduction} />
         <PurposesTable purposes={page.legalBasis.basis} />
 
-        <SectionTitle>Welke gegevens verwerken we?</SectionTitle>
-        <RichText data={page.legalBasis.whatData} converters={RichTextConverters} />
+        <Title>Welke gegevens verwerken we?</Title>
+        <RichText data={page.legalBasis.whatData} />
 
-        <SectionTitle>Toestemming</SectionTitle>
-        <RichText data={page.legalBasis.consent} converters={RichTextConverters} />
+        <Title>Toestemming</Title>
+        <RichText data={page.legalBasis.consent} />
 
-        <SectionTitle>Chirojeugd Vlaanderen</SectionTitle>
-        <RichText data={page.legalBasis.federationIntroduction} converters={RichTextConverters} />
+        <Title>Chirojeugd Vlaanderen</Title>
+        <RichText data={page.legalBasis.federationIntroduction} />
         <PurposesTable purposes={page.legalBasis.federationBasis} />
       </Element>
 
       <Element title="Verstrekking aan derden">
-        <RichText data={page.thirdParties.introduction} converters={RichTextConverters} />
+        <RichText data={page.thirdParties.introduction} />
 
-        {page.thirdParties.providers && page.thirdParties.providers.length > 0 && (
-          <table>
-            <thead>
-              <tr>
-                <Header width={Width.SMALL}>Partij</Header>
-                <Header width={Width.BIG}>Waarvoor</Header>
-              </tr>
-            </thead>
-            <tbody>
-              {page.thirdParties.providers.map((provider, index) => (
-                <Row key={`provider-row-${index}`}>
-                  <Cell width={Width.SMALL}>{provider.provider}</Cell>
-                  <Cell width={Width.BIG}>{provider.usage}</Cell>
-                </Row>
-              ))}
-            </tbody>
-          </table>
-        )}
+        <ProvidersTable providers={page.thirdParties.providers ?? []} />
 
-        <SectionTitle>Overheid</SectionTitle>
-        <RichText data={page.thirdParties.authorities} converters={RichTextConverters} />
+        <Title>Overheid</Title>
+        <RichText data={page.thirdParties.authorities} />
 
-        <SectionTitle>Waarborgen</SectionTitle>
-        <RichText data={page.thirdParties.safeguards} converters={RichTextConverters} />
+        <Title>Waarborgen</Title>
+        <RichText data={page.thirdParties.safeguards} />
       </Element>
 
       <Element title="Bewaartermijn">
-        <RichText data={page.retention} converters={RichTextConverters} />
+        <RichText data={page.retention} />
       </Element>
 
       <Element title="Beveiliging van de gegevens">
-        <RichText data={page.security.introduction} converters={RichTextConverters} />
+        <RichText data={page.security.introduction} />
 
         <ul className="list-disc pl-6">
           {page.security.measures.map((measure, index) => (
@@ -138,11 +153,11 @@ export default async function PrivacyPolicyPage() {
       </Element>
 
       <Element title="Uw rechten">
-        <RichText data={page.rights} converters={RichTextConverters} />
+        <RichText data={page.rights} />
       </Element>
 
       <Element title="Klachten">
-        <RichText data={page.complaints.introduction} converters={RichTextConverters} />
+        <RichText data={page.complaints.introduction} />
         <Text>
           Toezichthoudende autoriteit:{' '}
           <Link href={page.complaints.authorityUrl}>{page.complaints.authorityName}</Link>
@@ -150,7 +165,7 @@ export default async function PrivacyPolicyPage() {
       </Element>
 
       <Element title="Wijziging privacyverklaring">
-        <RichText data={page.changes} converters={RichTextConverters} />
+        <RichText data={page.changes} />
       </Element>
     </>
   )

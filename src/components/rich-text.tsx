@@ -1,6 +1,26 @@
+import { SerializedEditorState, SerializedLexicalNode } from '@payloadcms/richtext-lexical/lexical'
 import type { JSXConvertersFunction } from '@payloadcms/richtext-lexical/react'
+import { RichText as PayloadRichText } from '@payloadcms/richtext-lexical/react'
+import Text from '@/components/text'
 
-export const RichTextConverters: JSXConvertersFunction = ({ defaultConverters }) => ({
+interface Props {
+  data: SerializedEditorState<SerializedLexicalNode>
+}
+
+export function RichText({ data }: Props) {
+  const children = data?.root?.children as Array<{ type: string; children?: unknown[] }> | undefined
+
+  const isEmpty =
+    !children?.length ||
+    (children.length === 1 && children[0].type === 'paragraph' && !children[0].children?.length)
+
+  if (!data || isEmpty) {
+    return <Text>Geen tekst gevonden...</Text>
+  }
+
+  return <PayloadRichText data={data} converters={richTextConverters} />
+}
+const richTextConverters: JSXConvertersFunction = ({ defaultConverters }) => ({
   ...defaultConverters,
   heading: ({ node, nodesToJSX }) => {
     const Tag = node.tag as 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'

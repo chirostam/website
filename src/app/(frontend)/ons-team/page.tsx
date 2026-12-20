@@ -11,9 +11,7 @@ import Column from '@/components/layout/flex/column'
 import { getPage } from '@/repositories/pages'
 import { Page } from '@/lib/pages'
 import { OurTeamPage as OurTeamPageType } from '@/payload-types'
-import { RichText } from '@payloadcms/richtext-lexical/react'
-import { RichTextConverters } from '@/components/rich-text'
-
+import { RichText } from '@/components/rich-text'
 export const metadata: Metadata = { title: 'Inschrijven' }
 
 export default async function OurTeamPage() {
@@ -28,7 +26,7 @@ export default async function OurTeamPage() {
           leeftijdsgenoten en ontstaan er sterke vriendschappen.
         </Element>
 
-        {groups.length <= 0 && <Text>Geen Stambladen gevonden</Text>}
+        {groups.length <= 0 && <Text>Geen afdelingen gevonden...</Text>}
 
         {groups.length > 0 && (
           <Grid size={Size.LARGE} gap={Gap.LARGE}>
@@ -51,15 +49,15 @@ export default async function OurTeamPage() {
       </Column>
 
       <Element title="De Leidingsploeg">
-        <RichText data={page.supervisors} converters={RichTextConverters} />
+        <RichText data={page.supervisors} />
       </Element>
 
       <Element title="De Groepsleiding">
-        <RichText data={page.headSupervisors} converters={RichTextConverters} />
+        <RichText data={page.headSupervisors} />
       </Element>
 
       <Element title="De VB's">
-        <RichText data={page.adultSupervisors} converters={RichTextConverters} />
+        <RichText data={page.adultSupervisors} />
       </Element>
     </>
   )

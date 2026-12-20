@@ -96,6 +96,7 @@ export interface Config {
   globals: {
     siteSettings: SiteSetting;
     privacyPolicy: PrivacyPolicy;
+    termsAndConditions: TermsAndCondition;
     homePage: HomePage;
     informationPage: InformationPage;
     registerPage: RegisterPage;
@@ -104,6 +105,7 @@ export interface Config {
   globalsSelect: {
     siteSettings: SiteSettingsSelect<false> | SiteSettingsSelect<true>;
     privacyPolicy: PrivacyPolicySelect<false> | PrivacyPolicySelect<true>;
+    termsAndConditions: TermsAndConditionsSelect<false> | TermsAndConditionsSelect<true>;
     homePage: HomePageSelect<false> | HomePageSelect<true>;
     informationPage: InformationPageSelect<false> | InformationPageSelect<true>;
     registerPage: RegisterPageSelect<false> | RegisterPageSelect<true>;
@@ -197,7 +199,17 @@ export interface Post {
     | {
         title: string;
         type: 'internal' | 'external' | 'email' | 'phone';
-        page?: ('/' | '/informatie' | '/ons-team' | '/stamblad' | '/inschrijven' | 'privacy-verklaring') | null;
+        page?:
+          | (
+              | '/'
+              | '/informatie'
+              | '/ons-team'
+              | '/stamblad'
+              | '/inschrijven'
+              | '/privacy-verklaring'
+              | '/algemene-voorwaarden'
+            )
+          | null;
         /**
          * Optioneel: scrol naar een onderdeel van de pagina, bv. #onze-werking
          */
@@ -208,7 +220,7 @@ export interface Post {
         url?: string | null;
         email?: string | null;
         /**
-         * Bv. +32 470 12 34 56
+         * Bv. +32 000 00 00 00
          */
         phone?: string | null;
         image: string | Media;
@@ -962,6 +974,83 @@ export interface PrivacyPolicy {
   createdAt?: string | null;
 }
 /**
+ * De algemene voorwaarden van Chiro Stam: de afspraken die gelden bij inschrijvingen, bestellingen en betalingen. Artikel 1 (definities) en artikel 2 (identiteit) hebben een vaste plaats, de overige artikels volgen in de volgorde waarin ze hieronder staan.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "termsAndConditions".
+ */
+export interface TermsAndCondition {
+  id: string;
+  /**
+   * Bv. 1.0
+   */
+  version: string;
+  lastModified: string;
+  definitions: {
+    introduction: string;
+    /**
+     * Bv. Bedenktijd, Consument, Dag, Herroepingsrecht... Zet ze bij voorkeur in alfabetische volgorde.
+     */
+    items: {
+      term: string;
+      definition: string;
+      id?: string | null;
+    }[];
+  };
+  /**
+   * Gegevens van Chiro Stam.
+   */
+  identity: {
+    /**
+     * Statutaire naam, eventueel aangevuld met handelsnaam
+     */
+    name: string;
+    address: string;
+    email: string;
+    phone?: string | null;
+    /**
+     * Tijdstip(pen) waarop de ondernemer telefonisch te bereiken is
+     */
+    phoneAvailability?: string | null;
+    companyNumber: string;
+    /**
+     * Enkel invullen als de vereniging btw-plichtig is, anders leeg laten
+     */
+    vatNumber?: string | null;
+  };
+  /**
+   * Artikel 3 en verder (toepasselijkheid, aanbod, overeenkomst, herroepingsrecht, prijs, garantie, levering, betaling, klachten, geschillen...). De nummering volgt automatisch de volgorde: het eerste artikel hier is artikel 3. Let op bij verwijzingen in de tekst zoals "artikel 6 lid 1": pas die aan wanneer je artikels verplaatst of toevoegt.
+   */
+  articles: {
+    title: string;
+    /**
+     * Gebruik een genummerde lijst voor de leden van het artikel en een opsomming voor de punten binnen een lid
+     */
+    content: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
+    id?: string | null;
+  }[];
+  /**
+   * Upload het modelformulier voor herroeping als pdf. Leden of ouders kunnen dit downloaden om een overeenkomst te herroepen.
+   */
+  withdrawalForm?: (string | null) | Media;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * Dit is de eerste pagina dat gebruikers te zien krijgen
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -980,7 +1069,17 @@ export interface HomePage {
       | {
           title: string;
           type: 'internal' | 'external' | 'email' | 'phone';
-          page?: ('/' | '/informatie' | '/ons-team' | '/stamblad' | '/inschrijven' | 'privacy-verklaring') | null;
+          page?:
+            | (
+                | '/'
+                | '/informatie'
+                | '/ons-team'
+                | '/stamblad'
+                | '/inschrijven'
+                | '/privacy-verklaring'
+                | '/algemene-voorwaarden'
+              )
+            | null;
           /**
            * Optioneel: scrol naar een onderdeel van de pagina, bv. #onze-werking
            */
@@ -991,7 +1090,7 @@ export interface HomePage {
           url?: string | null;
           email?: string | null;
           /**
-           * Bv. +32 470 12 34 56
+           * Bv. +32 000 00 00 00
            */
           phone?: string | null;
           id?: string | null;
@@ -1034,7 +1133,17 @@ export interface HomePage {
         link: {
           title: string;
           type: 'internal' | 'external' | 'email' | 'phone';
-          page?: ('/' | '/informatie' | '/ons-team' | '/stamblad' | '/inschrijven' | 'privacy-verklaring') | null;
+          page?:
+            | (
+                | '/'
+                | '/informatie'
+                | '/ons-team'
+                | '/stamblad'
+                | '/inschrijven'
+                | '/privacy-verklaring'
+                | '/algemene-voorwaarden'
+              )
+            | null;
           /**
            * Optioneel: scrol naar een onderdeel van de pagina, bv. #onze-werking
            */
@@ -1045,7 +1154,7 @@ export interface HomePage {
           url?: string | null;
           email?: string | null;
           /**
-           * Bv. +32 470 12 34 56
+           * Bv. +32 000 00 00 00
            */
           phone?: string | null;
           id?: string | null;
@@ -1118,7 +1227,17 @@ export interface RegisterPage {
       | {
           title: string;
           type: 'internal' | 'external' | 'email' | 'phone';
-          page?: ('/' | '/informatie' | '/ons-team' | '/stamblad' | '/inschrijven' | 'privacy-verklaring') | null;
+          page?:
+            | (
+                | '/'
+                | '/informatie'
+                | '/ons-team'
+                | '/stamblad'
+                | '/inschrijven'
+                | '/privacy-verklaring'
+                | '/algemene-voorwaarden'
+              )
+            | null;
           /**
            * Optioneel: scrol naar een onderdeel van de pagina, bv. #onze-werking
            */
@@ -1129,7 +1248,7 @@ export interface RegisterPage {
           url?: string | null;
           email?: string | null;
           /**
-           * Bv. +32 470 12 34 56
+           * Bv. +32 000 00 00 00
            */
           phone?: string | null;
           image: string | Media;
@@ -1313,6 +1432,48 @@ export interface PrivacyPolicySelect<T extends boolean = true> {
         authorityUrl?: T;
       };
   changes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "termsAndConditions_select".
+ */
+export interface TermsAndConditionsSelect<T extends boolean = true> {
+  version?: T;
+  lastModified?: T;
+  definitions?:
+    | T
+    | {
+        introduction?: T;
+        items?:
+          | T
+          | {
+              term?: T;
+              definition?: T;
+              id?: T;
+            };
+      };
+  identity?:
+    | T
+    | {
+        name?: T;
+        address?: T;
+        email?: T;
+        phone?: T;
+        phoneAvailability?: T;
+        companyNumber?: T;
+        vatNumber?: T;
+      };
+  articles?:
+    | T
+    | {
+        title?: T;
+        content?: T;
+        id?: T;
+      };
+  withdrawalForm?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

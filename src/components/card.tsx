@@ -1,6 +1,8 @@
 import Image from '@/components/image'
 import { Height } from '@/components/layout/dimensions'
 import Link from 'next/link'
+import Title from '@/components/title';
+import Subtitle from './sub-title';
 
 interface Props {
   title: string;
@@ -22,10 +24,10 @@ export default function Card({ title, description, href, image }: Props) {
       )}
 
       {image && <Image src={image.src} alt={image.alt} hover={true} height={Height.SMALL} />}
-      <h3 className="text-lg font-bold text-slate-700">{title}</h3>
-      <p className="text-sm font-bold text-slate-500">
+      <Title>{title}</Title>
+      <Subtitle>
         {description}
-      </p>
+      </Subtitle>
     </article>
   )
 }

@@ -18,6 +18,7 @@ export const MediaCollection: CollectionConfig = {
     {
       name: 'alt',
       type: 'text',
+      admin: { placeholder: "Wat is de beschrijving van de foto?" },
       required: true,
     },
   ],

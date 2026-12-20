@@ -13,7 +13,10 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = { title: 'Stambladen' }
 
 export default async function ProgramsPage() {
-  const programs = [await getLatestProgram(), await getPreviousProgram()]
+  const [latest, previous] = await Promise.all([getLatestProgram(), getPreviousProgram()])
+  const programs = [latest, previous].filter(
+    (program): program is NonNullable<typeof program> => program != null,
+  )
   const settings = await getSiteSettings()
   const image = await getImage(settings.programImage)
 
@@ -25,16 +28,15 @@ export default async function ProgramsPage() {
           de maandprogramma’s van alle afdelingen, nuttige info, oproepen voor ouders en info over
           belangrijke activiteiten.
         </Text>
-        <Text>Dit zijn de twee laatste gepubliceerde Stambladen.</Text>
+
+        {programs.length > 0 && <Text>Dit zijn de twee laatste gepubliceerde Stambladen.</Text>}
       </Element>
 
-      {programs.length <= 0 && <Text>Geen Stambladen gevonden</Text>}
-
-      {programs.length > 0 && (
+      {programs.length <= 0 ? (
+        <Text>Geen Stambladen gevonden...</Text>
+      ) : (
         <Grid size={Size.LARGE} gap={Gap.LARGE}>
           {programs.map((program, index) => {
-            if (!image.url) return null
-
             return (
               <Card
                 key={`program-${index}`}

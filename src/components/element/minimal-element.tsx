@@ -4,6 +4,7 @@ import Image from '@/components/image'
 import { Height } from '@/components/layout/dimensions'
 import { Gap } from '@/components/layout/gap'
 import { slugify } from '@/lib/slugify'
+import Title from '@/components/title'
 
 export enum Side {
   LEFT,
@@ -37,7 +38,7 @@ export default function MinimalElement({ title, image, children }: Props) {
         )}
         <div className={image ? 'md:w-1/2' : 'w-full'}>
           <Column gap={Gap.NONE}>
-            <h3 className="text-lg font-bold text-slate-700">{title}</h3>
+            <Title>{title}</Title>
             <Column gap={Gap.SMALL}>{children}</Column>
           </Column>
         </div>

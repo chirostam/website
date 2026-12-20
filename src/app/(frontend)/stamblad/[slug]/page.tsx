@@ -5,15 +5,16 @@ import Column from '@/components/layout/flex/column'
 import { Gap } from '@/components/layout/gap'
 import Link from '@/components/link'
 import { Item, List } from '@/components/list'
-import { RichTextConverters } from '@/components/rich-text'
-import Subheading from '@/components/subheading'
+import { RichText } from '@/components/rich-text'
+import Subheading from '@/components/sub-heading'
+import Subtitle from '@/components/sub-title'
+import Title from '@/components/title'
 import { hasRichTextContent } from '@/fields/editor'
 import { formatDates } from '@/lib/format'
 import { slugify } from '@/lib/slugify'
 import { getImage } from '@/repositories/images'
 import { getProgram } from '@/repositories/program'
 import { getSiteSettings } from '@/repositories/site-settings'
-import { RichText } from '@payloadcms/richtext-lexical/react'
 import { Metadata, ResolvingMetadata } from 'next'
 import { notFound } from 'next/navigation'
 import { cache } from 'react'
@@ -45,7 +46,6 @@ export default async function ProgramPage({ params }: Props) {
 
   const settings = await getSiteSettings()
   const image = await getImage(settings.programImage)
-  if (!image.url) throw new Error('Image URL not found')
 
   const important = program.important
   const importantDescription = hasRichTextContent(important?.description)
@@ -61,7 +61,7 @@ export default async function ProgramPage({ params }: Props) {
 
       <Column gap={Gap.NONE}>
         <Heading>Stamblad</Heading>
-        <Subheading>{program.title}</Subheading>
+        <Subheading>{program.title ?? "Titel"}</Subheading>
       </Column>
 
       <Image src={image.url} alt={image.alt} height={Height.LARGE} />
@@ -69,14 +69,10 @@ export default async function ProgramPage({ params }: Props) {
       <Column gap={Gap.SMALL}>
         {(importantDescription || importantDates) && (
           <Column>
-            <h3 className="text-lg font-bold text-slate-700">Belangrijk</h3>
-            <h3 className="text-sm font-bold text-slate-500">
-              Belangrijke informatie, datums en activiteiten
-            </h3>
+            <Title>Belangrijk</Title>
+            <Subtitle>Belangrijke informatie, datums en activiteiten</Subtitle>
 
-            {importantDescription && (
-              <RichText data={importantDescription} converters={RichTextConverters} />
-            )}
+            {importantDescription && <RichText data={importantDescription} />}
           </Column>
         )}
 
@@ -90,9 +86,9 @@ export default async function ProgramPage({ params }: Props) {
               )
               return (
                 <Item key={`important-date-${index}`}>
-                  {importantDate.title}: {date}
+                  {importantDate.title ?? "Titel"}: {date ?? "Datum"}
                   <br />
-                  <p className="italic">{importantDate.description}</p>
+                  <p className="italic">{importantDate.description ?? "Beschrijving"}</p>
                 </Item>
               )
             })}
@@ -105,14 +101,12 @@ export default async function ProgramPage({ params }: Props) {
 
           return (
             <Column key={`program-group-${index}`}>
-              <h3 className="text-lg font-bold text-slate-700">{group.group.title}</h3>
-              <h3 className="text-sm font-bold text-slate-500">
-                Programma en planning voor de {group.group.title}
-              </h3>
+              <Title>{group.group.title ?? "Titel"}</Title>
+              <Subtitle>
+                Programma en planning voor de {group.group.title ?? "Afdeling"}
+              </Subtitle>
 
-              {group.description && (
-                <RichText data={group.description} converters={RichTextConverters} />
-              )}
+              {group.description && <RichText data={group.description} />}
               {group.activities.length > 0 && (
                 <List>
                   {group.activities.map((activity, index) => {
@@ -125,10 +119,10 @@ export default async function ProgramPage({ params }: Props) {
                     )
 
                     return (
-                      <Item key={`${slugify(group.group.title)}-activity-${index}`}>
-                        {activity.title}: {date}
+                      <Item key={`${slugify(group.group.title ?? "Titel")}-activity-${index}`}>
+                        {activity.title ?? "Titel"}: {date ?? "Datum"}
                         <br />
-                        <p className="italic">{activity.description}</p>
+                        <p className="italic">{activity.description ?? "Beschrijving"}</p>
                       </Item>
                     )
                   })}

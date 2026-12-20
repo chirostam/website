@@ -33,6 +33,7 @@ const ActivityFields: Field[] = [
   {
     name: 'title',
     label: 'Titel',
+    admin: { placeholder: "Title van de activiteit" },
     type: 'text',
     required: true,
     minLength: 2,
@@ -57,6 +58,7 @@ const ActivityFields: Field[] = [
   {
     name: 'description',
     label: 'Beschrijving',
+    admin: { placeholder: "Beschrijving van de activiteit" },
     type: 'textarea',
     minLength: 8,
     maxLength: 128,

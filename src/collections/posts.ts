@@ -39,6 +39,7 @@ export const PostsCollection: CollectionConfig = {
     {
       name: 'title',
       label: 'Titel',
+      admin: { placeholder: "Title van het bericht" },
       type: 'text',
       required: true,
     },
@@ -62,6 +63,7 @@ export const PostsCollection: CollectionConfig = {
     {
       name: 'date',
       label: 'Datum',
+      admin: { placeholder: "Datum van het bericht" },
       type: 'date',
       required: true,
     },

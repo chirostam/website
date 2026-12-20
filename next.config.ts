@@ -7,13 +7,10 @@ const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 
 const nextConfig: NextConfig = {
-  output: "standalone",
+  output: 'standalone',
   images: {
-    localPatterns: [
-      {
-        pathname: '/api/media/file/**',
-      },
-    ],
+    localPatterns: [{ pathname: '/api/media/file/**' }],
+    remotePatterns: [new URL('https://placehold.co/**')],
   },
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {

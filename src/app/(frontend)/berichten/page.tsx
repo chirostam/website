@@ -5,9 +5,12 @@ import Heading from '@/components/heading'
 import { Gap } from '@/components/layout/gap'
 import { Size } from '@/components/layout/grid/size'
 import { getPosts } from '@/repositories/posts'
-import Post from '@/app/(frontend)/(home)/(posts)/post'
+import Post from '@/app/(frontend)/(home)/post'
 import { getImage } from '@/repositories/images'
 import { Metadata } from 'next'
+import Text from '@/components/text'
+import Card from '@/components/card'
+import { formatDate } from '@/lib/format'
 
 export const metadata: Metadata = { title: 'Berichten' }
 
@@ -21,28 +24,35 @@ export default async function PostsPage() {
         ← Home
       </Link>
 
-      {years.map((year) => (
-        <Column key={year}>
-          <Heading>Chirojaar {year}</Heading>
+      {years.length > 0 ? (
+        years.map((year) => (
+          <Column key={year}>
+            <Heading>Chirojaar {year}</Heading>
 
-          <Grid gap={Gap.LARGE} size={Size.LARGE}>
-            {posts[year].map(async (post) => {
-              const image = await getImage(post.image)
-              if (!image.url) throw new Error('Image URL not found')
+            <Grid gap={Gap.LARGE} size={Size.LARGE}>
+              {posts[year].length > 0 ? (
+                posts[year].map(async (post, index) => {
+                  const image = await getImage(post.image)
 
-              return (
-                <Post
-                  key={post.id}
-                  slug={post.slug}
-                  title={post.title}
-                  date={new Date(post.date)}
-                  image={{ src: image.url, alt: image.alt }}
-                />
-              )
-            })}
-          </Grid>
-        </Column>
-      ))}
+                  return (
+                    <Card
+                      key={`post-${index}`}
+                      title={post.title ?? "Titel"}
+                      description={formatDate(new Date(post.date ?? Date.now()))}
+                      href={`/berichten/${post.slug}`}
+                      image={{ src: image.url, alt: image.alt }}
+                    />
+                  )
+                })
+              ) : (
+                <Text>Geen berichten gevonden...</Text>
+              )}
+            </Grid>
+          </Column>
+        ))
+      ) : (
+        <Text>Geen berichten gevonden...</Text>
+      )}
     </Column>
   )
 }

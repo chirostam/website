@@ -42,7 +42,8 @@ export const GroupsCollection: CollectionConfig = {
   fields: [
     {
       name: 'title',
-      label: 'Titel',
+      label: 'Naam',
+      admin: { placeholder: "Naam van de afdeling" },
       type: 'text',
       required: true,
     },
@@ -70,6 +71,7 @@ export const GroupsCollection: CollectionConfig = {
           name: 'minAge',
           label: 'Leeftijd (minimum)',
           type: 'number',
+          defaultValue: 6,
           min: 6,
           max: 18,
           required: true,
@@ -78,6 +80,7 @@ export const GroupsCollection: CollectionConfig = {
           name: 'maxAge',
           label: 'Leeftijd (maximum)',
           type: 'number',
+          defaultValue: 7,
           min: 6,
           max: 18,
           required: true,
@@ -106,24 +109,28 @@ export const GroupsCollection: CollectionConfig = {
         {
           name: 'name',
           label: 'Naam',
+          admin: {placeholder: "Naam van de leiding"},
           type: 'text',
           required: true,
         },
         {
           name: 'study',
           label: 'Studie',
+          admin: {placeholder: "Studie van de leiding"},
           type: 'text',
           required: true,
         },
         {
           name: 'favouriteChiroGame',
           label: 'Favoriete Chirospel',
+          admin: {placeholder: "Favoriete Chirospel van de leiding"},
           type: 'text',
           required: true,
         },
         {
           name: 'favouriteFood',
           label: 'Favoriete eten op kamp',
+          admin: {placeholder: "Favoriete eten op kamp van de leiding"},
           type: 'text',
           required: true,
         },
@@ -152,6 +159,7 @@ export const GroupsCollection: CollectionConfig = {
             {
               name: 'year',
               label: 'Jaar',
+              admin: {placeholder: "Over welk jaar gaat het?"},
               type: 'select',
               required: true,
               options: getYearOptions(),

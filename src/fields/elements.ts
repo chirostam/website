@@ -19,6 +19,9 @@ export const Elements: Field = {
     {
       name: 'title',
       label: 'Titel',
+      admin: {
+        placeholder: "Titel van het element",
+      },
       type: 'text',
       required: true,
     },

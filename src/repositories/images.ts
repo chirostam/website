@@ -2,17 +2,35 @@ import { getPayload } from 'payload'
 import config from '@payload-config'
 import type { Media } from '@/payload-types'
 
-export async function getImage(image: string | Media | undefined | null): Promise<Media> {
-  if (!image) throw new Error('Image not found')
+export type ResolvedImage = {
+  url: string
+  alt: string
+}
 
-  if (typeof image === 'string') {
-    const payload = await getPayload({ config })
+const PLACEHOLDER: ResolvedImage = {
+  url: 'https://placehold.co/1280x720.png',
+  alt: 'Placeholder Image',
+}
 
-    return await payload.findByID({
-      collection: 'media',
-      id: image,
-    })
+export async function getImage(
+  image: string | Media | undefined | null,
+): Promise<ResolvedImage> {
+  if (!image) return PLACEHOLDER
+  if (typeof image !== 'string') return toResolvedImage(image)
+
+  const payload = await getPayload({ config })
+  try {
+    const entry = await payload.findByID({ collection: 'media', id: image })
+    return toResolvedImage(entry)
+  } catch {
+    return PLACEHOLDER
   }
+}
 
-  return image
+function toResolvedImage(media: Media): ResolvedImage {
+  if (!media.url) return PLACEHOLDER
+  return {
+    url: media.url,
+    alt: media.alt ?? PLACEHOLDER.alt,
+  }
 }

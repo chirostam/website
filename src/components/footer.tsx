@@ -20,6 +20,10 @@ export default async function Footer() {
             Contact
           </Link>
 
+          <Link href="/algemene-voorwaarden" target='_self'>
+            Algemene Voorwaarden
+          </Link>
+
           <Link href="/privacy-verklaring" target='_self'>
             Privacyverklaring
           </Link>

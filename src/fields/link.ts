@@ -29,6 +29,7 @@ export const LinkFields: Field[] = [
     name: 'title',
     label: 'Titel',
     type: 'text',
+    admin: {placeholder: "Titel van de link"},
     required: true,
     minLength: 4,
     maxLength: 32,
@@ -63,7 +64,7 @@ export const LinkFields: Field[] = [
       { siblingData }: { siblingData: Partial<LinkValue> },
     ) => {
       if (siblingData?.type !== 'internal') return true
-      if (!value) return true // optional
+      if (!value) return true
       return (
         /^#[A-Za-z][\w-]*$/.test(value) ||
         'Anker moet beginnen met # gevolgd door een id, bv. #onze-werking'
@@ -87,6 +88,7 @@ export const LinkFields: Field[] = [
     admin: {
       description: 'Volledige URL, bv. https://voorbeeld.be',
       condition: isType('external'),
+      placeholder: "https://chirostam.com",
     },
     validate: (
       value: string | null | undefined,
@@ -107,7 +109,7 @@ export const LinkFields: Field[] = [
     label: 'E-mailadres',
     type: 'email',
     required: true,
-    admin: { condition: isType('email') },
+    admin: { condition: isType('email'), placeholder: "contact@chirostam.com" },
   },
   {
     name: 'phone',
@@ -115,7 +117,8 @@ export const LinkFields: Field[] = [
     type: 'text',
     required: true,
     admin: {
-      description: 'Bv. +32 470 12 34 56',
+      description: 'Bv. +32 000 00 00 00',
+      placeholder: "+32 000 00 00 00",
       condition: isType('phone'),
     },
     validate: (
@@ -132,7 +135,7 @@ export const LinkFields: Field[] = [
 export const linkToHref = (link: LinkValue): string => {
   switch (link.type) {
     case 'internal':
-      return `${link.page ?? '/'}${link.anchor ?? ''}`
+      return `/${link.page ?? '/'}${link.anchor ?? ''}`
     case 'external':
       return link.url ?? '#'
     case 'email':

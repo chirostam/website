@@ -18,6 +18,7 @@ import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 import { en } from '@payloadcms/translations/languages/en'
 import { nl } from '@payloadcms/translations/languages/nl'
+import { TermsPageGlobal } from '@/globals/pages/terms-and-conditions'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -45,6 +46,7 @@ export default buildConfig({
   globals: [
     SiteSettingsGlobal,
     PrivacyPageGlobal,
+    TermsPageGlobal,
     HomePageGlobal,
     InformationPageGlobal,
     RegisterPageGlobal,

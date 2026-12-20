@@ -5,5 +5,5 @@ interface Props {
 }
 
 export default function Subheading({ children }: Props) {
-  return <h3 className="font-bold text-slate-700 text-sm uppercase">{children}</h3>
+  return <p className="font-bold text-slate-700 text-sm uppercase">{children}</p>
 }

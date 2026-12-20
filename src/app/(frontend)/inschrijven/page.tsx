@@ -2,11 +2,10 @@ import Element from '@/components/element/element'
 import { Gap } from '@/components/layout/gap'
 import Grid from '@/components/layout/grid/grid'
 import { Size } from '@/components/layout/grid/size'
-import { RichTextConverters } from '@/components/rich-text'
 import { Page } from '@/lib/pages'
 import { RegisterPage as RegisterPageType } from '@/payload-types'
 import { getPage } from '@/repositories/pages'
-import { RichText } from '@payloadcms/richtext-lexical/react'
+import { RichText } from '@/components/rich-text'
 import { Metadata } from 'next'
 import Card from '@/components/card'
 import { linkToHref } from '@/fields/link'
@@ -26,7 +25,7 @@ export default async function RegisterPage() {
   return (
     <>
       <Element title="Inschrijven">
-        <RichText data={page.register.info} converters={RichTextConverters} />
+        <RichText data={page.register.info} />
 
         {page.register.links && page.register.links.length > 0 && (
           <Grid size={Size.LARGE} gap={Gap.LARGE}>
@@ -34,7 +33,7 @@ export default async function RegisterPage() {
               const image = await getImage(link.image)
               if (!image.url) return null
 
-              const href = linkToHref(link);
+              const href = linkToHref(link)
 
               return (
                 <Card
@@ -59,18 +58,25 @@ export default async function RegisterPage() {
             </tr>
           </thead>
           <tbody>
-            {page.register.memberCost.map((memberCost, index) => (
-              <Row key={`table-row-${index}`}>
-                <Cell width={Width.HALF_HALF}>{memberCost.purpose}</Cell>
-                <Cell width={Width.HALF_HALF}>€{memberCost.amount}</Cell>
-              </Row>
-            ))}
+            {page.register.memberCost.length > 0
+              ? page.register.memberCost.map((memberCost, index) => (
+                  <Row key={`member-cost-row-${index}`}>
+                    <Cell width={Width.HALF_HALF}>{memberCost.purpose}</Cell>
+                    <Cell width={Width.HALF_HALF}>€{memberCost.amount}</Cell>
+                  </Row>
+                ))
+              : Array.from({ length: 2 }).map((_, index) => (
+                  <Row key={`member-cost-row-${index}`}>
+                    <Cell width={Width.HALF_HALF}>Geen doel gevonden</Cell>
+                    <Cell width={Width.HALF_HALF}>€0</Cell>
+                  </Row>
+                ))}
           </tbody>
         </table>
       </Element>
 
       <Element title="Uniform">
-        <RichText data={page.uniform.info} converters={RichTextConverters} />
+        <RichText data={page.uniform.info} />
 
         <table>
           <thead>
@@ -80,15 +86,22 @@ export default async function RegisterPage() {
             </tr>
           </thead>
           <tbody>
-            {page.uniform.optionsInOurShop.map((option, index) => (
-              <Row key={`table-row-${index}`}>
-                <Cell width={Width.HALF_HALF}>
-                  {option.name}{' '}
-                  {option.secondHand ? <span className="italic">(tweedehands)</span> : ''}
-                </Cell>
-                <Cell width={Width.HALF_HALF}>€{option.amount}</Cell>
-              </Row>
-            ))}
+            {page.uniform.optionsInOurShop.length > 0
+              ? page.uniform.optionsInOurShop.map((optionInOurShop, index) => (
+                  <Row key={`uniform-row-${index}`}>
+                    <Cell width={Width.HALF_HALF}>
+                      {optionInOurShop.name}
+                      {optionInOurShop.secondHand && '(tweedehands)'}
+                    </Cell>
+                    <Cell width={Width.HALF_HALF}>€{optionInOurShop.amount}</Cell>
+                  </Row>
+                ))
+              : Array.from({ length: 2 }).map((_, index) => (
+                  <Row key={`uniform-row-${index}`}>
+                    <Cell width={Width.HALF_HALF}>Geen uniform gevonden</Cell>
+                    <Cell width={Width.HALF_HALF}>€0</Cell>
+                  </Row>
+                ))}
           </tbody>
         </table>
       </Element>

@@ -3,11 +3,10 @@ import { notFound } from 'next/navigation'
 import Column from '@/components/layout/flex/column'
 import Link from '@/components/link'
 import Heading from '@/components/heading'
-import Subheading from '@/components/subheading'
+import Subheading from '@/components/sub-heading'
 import { displayUrl, formatDate } from '@/lib/format'
 import { Gap } from '@/components/layout/gap'
-import { RichText } from '@payloadcms/richtext-lexical/react'
-import { RichTextConverters } from '@/components/rich-text'
+import { RichText } from '@/components/rich-text'
 import Image from '@/components/image'
 import { getImage } from '@/repositories/images'
 import { Height } from '@/components/layout/dimensions'
@@ -44,7 +43,6 @@ export default async function PostPage({ params }: Props) {
   if (!post) notFound()
 
   const image = await getImage(post.image)
-  if (!image.url) throw new Error('Image URL not found')
 
   return (
     <Column gap={Gap.SMALL}>
@@ -53,26 +51,24 @@ export default async function PostPage({ params }: Props) {
       </Link>
 
       <Column gap={Gap.NONE}>
-        <Heading>{post.title}</Heading>
-        <Subheading>{formatDate(new Date(post.date))}</Subheading>
+        <Heading>{post.title ?? "Titel"}</Heading>
+        <Subheading>{post.date ? formatDate(new Date(post.date)) : "Datum"}</Subheading>
       </Column>
 
-      <RichText data={post.content} converters={RichTextConverters} />
+      <RichText data={post.content} />
 
       {post.links && post.links.length > 0 ? (
         <Grid size={Size.LARGE} gap={Gap.LARGE}>
           {post.links.map(async (link, index) => {
             const image = await getImage(link.image)
-            if (!image.url) return null
-
             const href = linkToHref(link);
 
             return (
               <Card
                 key={`link-card-${index}`}
-                title={link.title}
-                description={displayUrl(href)}
-                href={href}
+                title={link.title ?? "Titel"}
+                description={displayUrl(href) ?? "URL"}
+                href={href ?? "#"}
                 image={{ src: image.url, alt: image.alt }}
               />
             )
