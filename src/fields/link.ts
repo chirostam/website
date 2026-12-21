@@ -135,7 +135,7 @@ export const LinkFields: Field[] = [
 export const linkToHref = (link: LinkValue): string => {
   switch (link.type) {
     case 'internal':
-      return `/${link.page ?? '/'}${link.anchor ?? ''}`
+      return `${link.page ?? '/'}${link.anchor ?? ''}`
     case 'external':
       return link.url ?? '#'
     case 'email':
