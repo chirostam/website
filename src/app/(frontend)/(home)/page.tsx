@@ -117,7 +117,7 @@ export default async function HomePage() {
                     {info.description ?? 'Beschrijving'}
                     {link && link[0] && (
                       <>
-                        {' '}
+                        <br />
                         <Link href={linkToHref(link[0]) ?? '#'}>{link[0].title ?? 'Link'}</Link>
                       </>
                     )}
