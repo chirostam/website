@@ -131,7 +131,7 @@ export const HomePageGlobal: GlobalConfig = {
               label: 'Titel',
               type: 'text',
               required: true,
-              minLength: 8,
+              minLength: 4,
               maxLength: 128,
             },
             {

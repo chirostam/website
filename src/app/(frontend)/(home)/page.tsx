@@ -118,7 +118,7 @@ export default async function HomePage() {
                     {link && link[0] && (
                       <>
                         <br />
-                        <Link href={linkToHref(link[0]) ?? '#'}>{link[0].title ?? 'Link'}</Link>
+                        <Link href={linkToHref(link[0]) ?? '#'} target={link[0].type === "internal" ? "_self" : "_blank"}>{link[0].title ?? 'Link'}</Link>
                       </>
                     )}
                   </Text>
