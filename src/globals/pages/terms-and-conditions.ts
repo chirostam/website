@@ -38,7 +38,7 @@ export const TermsPageGlobal: GlobalConfig = {
   admin: {
     group: Group.ADMIN,
     description:
-      'De algemene voorwaarden van Chiro Stam: de afspraken die gelden bij inschrijvingen, bestellingen en betalingen. Artikel 1 (definities) en artikel 2 (identiteit) hebben een vaste plaats, de overige artikels volgen in de volgorde waarin ze hieronder staan.',
+      'De algemene voorwaarden van Chiro Stam: de afspraken die gelden bij inschrijvingen, bestellingen en betalingen. Artikel 1 (identiteit) heeft een vaste plaats, de overige artikels volgen in de volgorde waarin ze hieronder staan.',
   },
   access: {
     read: () => true,
@@ -74,63 +74,11 @@ export const TermsPageGlobal: GlobalConfig = {
     },
 
     {
-      name: 'definitions',
-      label: 'Artikel 1 - Definities',
-      type: 'group',
-      fields: [
-        {
-          name: 'introduction',
-          label: 'Inleidende zin',
-          type: 'text',
-          required: true,
-          defaultValue: 'In deze voorwaarden wordt verstaan onder:',
-          maxLength: 128,
-        },
-        {
-          name: 'items',
-          label: 'Definities',
-          labels: { plural: 'Definities', singular: 'Definitie' },
-          type: 'array',
-          required: true,
-          minRows: 1,
-          maxRows: 30,
-          admin: {
-            description:
-              'Bv. Bedenktijd, Consument, Dag, Herroepingsrecht... Zet ze bij voorkeur in alfabetische volgorde.',
-          },
-          fields: [
-            {
-              name: 'term',
-              label: 'Begrip',
-              type: 'text',
-              required: true,
-              maxLength: 64,
-              admin: { placeholder: 'Bedenktijd' },
-            },
-            {
-              name: 'definition',
-              label: 'Omschrijving',
-              type: 'textarea',
-              required: true,
-              minLength: 4,
-              maxLength: 512,
-              admin: {
-                placeholder:
-                  'de termijn waarbinnen de consument gebruik kan maken van zijn herroepingsrecht;',
-              },
-            },
-          ],
-        },
-      ],
-    },
-
-    {
       name: 'identity',
-      label: 'Artikel 2 - Identiteit van de ondernemer',
+      label: 'Artikel 1 - Identiteit van de ondernemer',
       type: 'group',
       admin: {
-        description:
-          'Gegevens van Chiro Stam.',
+        description: 'Gegevens van Chiro Stam.',
       },
       fields: [
         {
@@ -161,7 +109,7 @@ export const TermsPageGlobal: GlobalConfig = {
               label: 'E-mailadres',
               type: 'email',
               required: true,
-              admin: { width: '50%' },
+              admin: { width: '50%', placeholder: 'contact@chirostam.com' },
             },
             {
               name: 'phone',
@@ -186,21 +134,23 @@ export const TermsPageGlobal: GlobalConfig = {
           type: 'row',
           fields: [
             {
-              name: 'companyNumber',
-              label: 'Ondernemingsnummer',
+              name: 'website',
+              label: 'Website',
               type: 'text',
-              required: true,
-              maxLength: 32,
-              admin: { width: '50%' },
-            },
-            {
-              name: 'vatNumber',
-              label: 'Btw-identificatienummer',
-              type: 'text',
-              maxLength: 32,
+              maxLength: 128,
               admin: {
                 width: '50%',
-                description: 'Enkel invullen als de vereniging btw-plichtig is, anders leeg laten',
+                placeholder: 'https://www.chirostam.be',
+              },
+            },
+            {
+              name: 'bankAccount',
+              label: 'Rekeningnummer (IBAN)',
+              type: 'text',
+              maxLength: 34,
+              admin: {
+                width: '50%',
+                placeholder: 'BE00 0000 0000 0000',
               },
             },
           ],
@@ -217,8 +167,6 @@ export const TermsPageGlobal: GlobalConfig = {
       minRows: 1,
       maxRows: 40,
       admin: {
-        description:
-          'Artikel 3 en verder (toepasselijkheid, aanbod, overeenkomst, herroepingsrecht, prijs, garantie, levering, betaling, klachten, geschillen...). De nummering volgt automatisch de volgorde: het eerste artikel hier is artikel 3. Let op bij verwijzingen in de tekst zoals "artikel 6 lid 1": pas die aan wanneer je artikels verplaatst of toevoegt.',
         initCollapsed: true,
       },
       fields: [
@@ -236,18 +184,6 @@ export const TermsPageGlobal: GlobalConfig = {
           'Gebruik een genummerde lijst voor de leden van het artikel en een opsomming voor de punten binnen een lid',
         ),
       ],
-    },
-
-    {
-      name: 'withdrawalForm',
-      label: 'Modelformulier voor herroeping',
-      type: 'upload',
-      relationTo: 'media',
-      filterOptions: { mimeType: { equals: 'application/pdf' } },
-      admin: {
-        description:
-          'Upload het modelformulier voor herroeping als pdf. Leden of ouders kunnen dit downloaden om een overeenkomst te herroepen.',
-      },
     },
   ],
 }

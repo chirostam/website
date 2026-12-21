@@ -974,7 +974,7 @@ export interface PrivacyPolicy {
   createdAt?: string | null;
 }
 /**
- * De algemene voorwaarden van Chiro Stam: de afspraken die gelden bij inschrijvingen, bestellingen en betalingen. Artikel 1 (definities) en artikel 2 (identiteit) hebben een vaste plaats, de overige artikels volgen in de volgorde waarin ze hieronder staan.
+ * De algemene voorwaarden van Chiro Stam: de afspraken die gelden bij inschrijvingen, bestellingen en betalingen. Artikel 1 (identiteit) heeft een vaste plaats, de overige artikels volgen in de volgorde waarin ze hieronder staan.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "termsAndConditions".
@@ -986,17 +986,6 @@ export interface TermsAndCondition {
    */
   version: string;
   lastModified: string;
-  definitions: {
-    introduction: string;
-    /**
-     * Bv. Bedenktijd, Consument, Dag, Herroepingsrecht... Zet ze bij voorkeur in alfabetische volgorde.
-     */
-    items: {
-      term: string;
-      definition: string;
-      id?: string | null;
-    }[];
-  };
   /**
    * Gegevens van Chiro Stam.
    */
@@ -1012,15 +1001,9 @@ export interface TermsAndCondition {
      * Tijdstip(pen) waarop de ondernemer telefonisch te bereiken is
      */
     phoneAvailability?: string | null;
-    companyNumber: string;
-    /**
-     * Enkel invullen als de vereniging btw-plichtig is, anders leeg laten
-     */
-    vatNumber?: string | null;
+    website?: string | null;
+    bankAccount?: string | null;
   };
-  /**
-   * Artikel 3 en verder (toepasselijkheid, aanbod, overeenkomst, herroepingsrecht, prijs, garantie, levering, betaling, klachten, geschillen...). De nummering volgt automatisch de volgorde: het eerste artikel hier is artikel 3. Let op bij verwijzingen in de tekst zoals "artikel 6 lid 1": pas die aan wanneer je artikels verplaatst of toevoegt.
-   */
   articles: {
     title: string;
     /**
@@ -1043,10 +1026,6 @@ export interface TermsAndCondition {
     };
     id?: string | null;
   }[];
-  /**
-   * Upload het modelformulier voor herroeping als pdf. Leden of ouders kunnen dit downloaden om een overeenkomst te herroepen.
-   */
-  withdrawalForm?: (string | null) | Media;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1495,18 +1474,6 @@ export interface PrivacyPolicySelect<T extends boolean = true> {
 export interface TermsAndConditionsSelect<T extends boolean = true> {
   version?: T;
   lastModified?: T;
-  definitions?:
-    | T
-    | {
-        introduction?: T;
-        items?:
-          | T
-          | {
-              term?: T;
-              definition?: T;
-              id?: T;
-            };
-      };
   identity?:
     | T
     | {
@@ -1515,8 +1482,8 @@ export interface TermsAndConditionsSelect<T extends boolean = true> {
         email?: T;
         phone?: T;
         phoneAvailability?: T;
-        companyNumber?: T;
-        vatNumber?: T;
+        website?: T;
+        bankAccount?: T;
       };
   articles?:
     | T
@@ -1525,7 +1492,6 @@ export interface TermsAndConditionsSelect<T extends boolean = true> {
         content?: T;
         id?: T;
       };
-  withdrawalForm?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
