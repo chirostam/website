@@ -6,22 +6,12 @@ import Text from '@/components/text'
 import Link from '@/components/link'
 import { Metadata } from 'next'
 import { RichText } from '@/components/rich-text'
-import { formatDate } from '@/lib/format'
+import { displayUrl, formatDate } from '@/lib/format'
 
 export const metadata: Metadata = { title: 'Algemene voorwaarden' }
 
-function normalizeWebsiteHref(website: string): string {
-  const trimmed = website.trim()
-  if (/^https?:\/\//i.test(trimmed)) {
-    return trimmed
-  }
-  return `https://${trimmed}`
-}
-
 export default async function TermsAndConditionsPage() {
   const page = (await getPage(Page.TERMS_AND_CONDITIONS)) as TermsAndConditionsType
-
-  const { identity, articles = [] } = page
 
   return (
     <>
@@ -33,33 +23,41 @@ export default async function TermsAndConditionsPage() {
       </Element>
 
       <Element title="Artikel 1 - Identiteit van de ondernemer">
-        <Text>Naam: {identity.name ?? 'Naam'}</Text>
-        <Text>Adres: {identity.address ?? 'Adres'}</Text>
-        {identity.phone && (
+        <Text>
+          <strong>Naam:</strong> {page.identity.name ?? 'Naam'}
+        </Text>
+        <Text>
+          <strong>Adres:</strong> {page.identity.address ?? 'Adres'}
+        </Text>
+        {page.identity.phone && (
           <Text>
-            Telefoonnummer: {identity.phone}
-            {identity.phoneAvailability && ` (${identity.phoneAvailability})`}
+            <strong>Telefoonnummer:</strong> {page.identity.phone}
+            {page.identity.phoneAvailability && ` (${page.identity.phoneAvailability})`}
           </Text>
         )}
         <Text>
-          E-mailadres:{' '}
-          <Link href={`mailto:${identity.email}`}>{identity.email ?? 'Emailadres'}</Link>
+          <strong>E-mailadres:</strong>{' '}
+          <Link href={`mailto:${page.identity.email}`}>{page.identity.email ?? 'Emailadres'}</Link>
         </Text>
-        {identity.website && (
+        {page.identity.website && (
           <Text>
-            Website:{' '}
-            <Link href={normalizeWebsiteHref(identity.website)}>{identity.website}</Link>
+            <strong>Website:</strong>{' '}
+            <Link href={page.identity.website}>
+              {displayUrl(page.identity.website)}
+            </Link>
           </Text>
         )}
-        {identity.bankAccount && (
-          <Text>Rekeningnummer (IBAN): {identity.bankAccount}</Text>
-        )}
+        {page.identity.bankAccount && (
+          <Text>
+            <strong>Rekeningnummer (IBAN):</strong> {page.identity.bankAccount}
+          </Text>
+        )}{' '}
       </Element>
 
-      {articles.length <= 0 ? (
+      {page.articles.length <= 0 ? (
         <Text>Geen artikels gevonden...</Text>
       ) : (
-        articles.map((article, index) => (
+        page.articles.map((article, index) => (
           <Element key={`article-${index}`} title={`Artikel ${index + 2} - ${article.title}`}>
             <RichText data={article.content} />
           </Element>

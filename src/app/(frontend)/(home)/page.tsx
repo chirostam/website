@@ -114,8 +114,13 @@ export default async function HomePage() {
                   </p>
                   <h3 className="text-xl font-bold text-slate-700">{info.title}</h3>
                   <Text>
-                    {info.description ?? 'Beschrijving'}{' '}
-                    <Link href={linkToHref(link) ?? '#'}>{link.title ?? 'Link'}</Link>
+                    {info.description ?? 'Beschrijving'}
+                    {link && link[0] && (
+                      <>
+                        {' '}
+                        <Link href={linkToHref(link[0]) ?? '#'}>{link[0].title ?? 'Link'}</Link>
+                      </>
+                    )}
                   </Text>
                 </Column>
               </li>

@@ -1109,35 +1109,39 @@ export interface HomePage {
         /**
          * Link naar het formulier of een relevante pagina
          */
-        link: {
-          title: string;
-          type: 'internal' | 'external' | 'email' | 'phone';
-          page?:
-            | (
-                | '/'
-                | '/informatie'
-                | '/ons-team'
-                | '/stamblad'
-                | '/inschrijven'
-                | '/privacy-verklaring'
-                | '/algemene-voorwaarden'
-              )
-            | null;
-          /**
-           * Optioneel: scrol naar een onderdeel van de pagina, bv. #onze-werking
-           */
-          anchor?: string | null;
-          /**
-           * Volledige URL, bv. https://voorbeeld.be
-           */
-          url?: string | null;
-          email?: string | null;
-          /**
-           * Bv. +32 000 00 00 00
-           */
-          phone?: string | null;
-          id?: string | null;
-        };
+        link?:
+          | {
+              title: string;
+              type: 'internal' | 'external' | 'email' | 'phone';
+              page?:
+                | (
+                    | '/'
+                    | '/informatie'
+                    | '/ons-team'
+                    | '/stamblad'
+                    | '/inschrijven'
+                    | '/privacy-verklaring'
+                    | '/algemene-voorwaarden'
+                  )
+                | null;
+              /**
+               * Optioneel: scrol naar een onderdeel van de pagina, bv. #onze-werking
+               */
+              anchor?: string | null;
+              /**
+               * Volledige URL, bv. https://voorbeeld.be
+               */
+              url?: string | null;
+              email?: string | null;
+              /**
+               * Bv. +32 000 00 00 00
+               */
+              phone?: string | null;
+              id?: string | null;
+              blockName?: string | null;
+              blockType: 'activityLink';
+            }[]
+          | null;
         id?: string | null;
       }[]
     | null;
@@ -1536,14 +1540,19 @@ export interface HomePageSelect<T extends boolean = true> {
         link?:
           | T
           | {
-              title?: T;
-              type?: T;
-              page?: T;
-              anchor?: T;
-              url?: T;
-              email?: T;
-              phone?: T;
-              id?: T;
+              activityLink?:
+                | T
+                | {
+                    title?: T;
+                    type?: T;
+                    page?: T;
+                    anchor?: T;
+                    url?: T;
+                    email?: T;
+                    phone?: T;
+                    id?: T;
+                    blockName?: T;
+                  };
             };
         id?: T;
       };

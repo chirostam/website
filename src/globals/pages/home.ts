@@ -12,7 +12,14 @@ import {
   OrderedListFeature,
   UnorderedListFeature,
 } from '@payloadcms/richtext-lexical'
-import type { GlobalConfig } from 'payload'
+import type { Block, GlobalConfig } from 'payload'
+
+const ActivityLinkBlock: Block = {
+  slug: 'activityLink',
+  labels: { singular: 'Link', plural: 'Links' },
+  admin: { disableBlockName: true },
+  fields: LinkFields,
+}
 
 export const HomePageGlobal: GlobalConfig = {
   slug: 'homePage',
@@ -42,7 +49,7 @@ export const HomePageGlobal: GlobalConfig = {
           label: 'Titel',
           type: 'text',
           defaultValue: 'Chiro Stam',
-          admin: {placeholder: "Chiro Stam"},
+          admin: { placeholder: 'Chiro Stam' },
           required: true,
         },
         {
@@ -50,7 +57,9 @@ export const HomePageGlobal: GlobalConfig = {
           label: 'Beschrijving',
           type: 'textarea',
           defaultValue: 'Plezier, avontuur, vrienden, spelletjes en vooral ‘(st)ambiance’!',
-          admin: {placeholder: "Plezier, avontuur, vrienden, spelletjes en vooral ‘(st)ambiance’!"},
+          admin: {
+            placeholder: 'Plezier, avontuur, vrienden, spelletjes en vooral ‘(st)ambiance’!',
+          },
           required: true,
           minLength: 8,
           maxLength: 128,
@@ -100,7 +109,7 @@ export const HomePageGlobal: GlobalConfig = {
         UnorderedListFeature(),
         FixedToolbarFeature(),
       ]),
-      required: true
+      required: true,
     },
     {
       name: 'activities',
@@ -154,11 +163,13 @@ export const HomePageGlobal: GlobalConfig = {
         {
           name: 'link',
           label: 'Link',
+          labels: { singular: 'Link', plural: 'Links' },
           admin: {
             description: 'Link naar het formulier of een relevante pagina',
           },
-          type: 'group',
-          fields: LinkFields,
+          type: 'blocks',
+          maxRows: 1,
+          blocks: [ActivityLinkBlock],
         },
       ],
     },
