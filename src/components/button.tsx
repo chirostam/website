@@ -1,3 +1,4 @@
+import NextLink from 'next/link'
 import React from 'react'
 
 export enum Style {
@@ -12,14 +13,20 @@ interface Props {
   children: React.ReactNode
 }
 
-export default function Button({ href, target, style = Style.PRIMARY, children }: Props) {
+export default function Button({ href, target = '_self', style = Style.PRIMARY, children }: Props) {
+  const className = `transition-colors flex flex-col items-center justify-center rounded-lg h-8 min-w-32 px-4 select-none cursor-pointer ${style}`
+
+  if (href.startsWith('http')) {
+    return (
+      <a className={className} href={href} target={target}>
+        {children}
+      </a>
+    )
+  }
+
   return (
-    <a
-      className={`transition-colors flex flex-col items-center justify-center rounded-lg h-8 min-w-32 px-4 select-none cursor-pointer ${style}`}
-      href={href}
-      target={target ?? '_self'}
-    >
+    <NextLink className={className} href={href} target={target}>
       {children}
-    </a>
+    </NextLink>
   )
 }
