@@ -1,5 +1,6 @@
 name: Lint
 on:
+  workflow_call:
   push:
     branches: [staging]
   workflow_dispatch:
