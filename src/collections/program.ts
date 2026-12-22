@@ -6,7 +6,6 @@ import { Role } from '@/lib/roles'
 import { slugify } from '@/lib/slugify'
 import { RevalidateProgramsAfterChange, RevalidateProgramsAfterDelete } from '@/revalidate/program'
 import {
-  BoldFeature,
   FixedToolbarFeature,
   ItalicFeature,
   LinkFeature,

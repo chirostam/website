@@ -58,7 +58,7 @@ export default async function HomePage() {
                     <Card
                       key={`post-${index}`}
                       title={post.title ?? 'Titel'}
-                      description={formatDate(new Date(post.date ?? Date.now()))}
+                      description={formatDate(new Date(post.date) ?? new Date())}
                       href={`/berichten/${post.slug}`}
                       image={{ src: image.url, alt: image.alt }}
                     />
