@@ -1,5 +1,5 @@
 import { HasRole } from '@/access/has-roles'
-import { createEditor } from '@/fields/editor'
+import { createEditor, linkFeature } from '@/fields/editor'
 import { Group } from '@/lib/groups'
 import { Month } from '@/lib/months'
 import { Role } from '@/lib/roles'
@@ -8,7 +8,6 @@ import { RevalidateProgramsAfterChange, RevalidateProgramsAfterDelete } from '@/
 import {
   FixedToolbarFeature,
   ItalicFeature,
-  LinkFeature,
   OrderedListFeature,
   UnorderedListFeature,
 } from '@payloadcms/richtext-lexical'
@@ -181,7 +180,7 @@ export const ProgramCollection: CollectionConfig = {
           type: 'richText',
           editor: createEditor([
             ItalicFeature(),
-            LinkFeature(),
+            linkFeature,
             OrderedListFeature(),
             UnorderedListFeature(),
             FixedToolbarFeature(),
@@ -223,7 +222,7 @@ export const ProgramCollection: CollectionConfig = {
           type: 'richText',
           editor: createEditor([
             ItalicFeature(),
-            LinkFeature(),
+            linkFeature,
             OrderedListFeature(),
             UnorderedListFeature(),
             FixedToolbarFeature(),

@@ -6,18 +6,17 @@ import {
   BoldFeature,
   FixedToolbarFeature,
   ItalicFeature,
-  LinkFeature,
   OrderedListFeature,
   UnorderedListFeature,
 } from '@payloadcms/richtext-lexical'
-import { createEditor } from '@/fields/editor'
+import { createEditor, linkFeature } from '@/fields/editor'
 import { RevalidatePageGlobal } from '@/revalidate/pages'
 
 const createRichEditor = () =>
   createEditor([
     BoldFeature(),
     ItalicFeature(),
-    LinkFeature({ disableAutoLinks: true }),
+    linkFeature,
     OrderedListFeature(),
     UnorderedListFeature(),
     FixedToolbarFeature(),
@@ -71,7 +70,7 @@ export const PrivacyPageGlobal: GlobalConfig = {
   slug: 'privacyPolicy',
   label: 'Privacyverklaring',
   admin: {
-    group: Group.ADMIN,
+    group: Group.PAGES,
     description:
       'De privacyverklaring van Chiro Stam: welke persoonsgegevens we verwerken, waarom, en welke rechten leden en ouders hebben. Het is heel belangrijk dat deze informatie correct is en we deze informatie up to date houden.',
   },

@@ -6,18 +6,17 @@ import {
   BoldFeature,
   FixedToolbarFeature,
   ItalicFeature,
-  LinkFeature,
   OrderedListFeature,
   UnorderedListFeature,
 } from '@payloadcms/richtext-lexical'
-import { createEditor } from '@/fields/editor'
+import { createEditor, linkFeature } from '@/fields/editor'
 import { RevalidatePageGlobal } from '@/revalidate/pages'
 
 const createRichEditor = () =>
   createEditor([
     BoldFeature(),
     ItalicFeature(),
-    LinkFeature({ disableAutoLinks: true }),
+    linkFeature,
     OrderedListFeature(),
     UnorderedListFeature(),
     FixedToolbarFeature(),
@@ -36,7 +35,7 @@ export const TermsPageGlobal: GlobalConfig = {
   slug: 'termsAndConditions',
   label: 'Algemene voorwaarden',
   admin: {
-    group: Group.ADMIN,
+    group: Group.PAGES,
     description:
       'De algemene voorwaarden van Chiro Stam: de afspraken die gelden bij inschrijvingen, bestellingen en betalingen. Artikel 1 (identiteit) heeft een vaste plaats, de overige artikels volgen in de volgorde waarin ze hieronder staan.',
   },

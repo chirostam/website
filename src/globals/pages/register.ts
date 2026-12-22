@@ -1,5 +1,5 @@
 import { HasRole } from '@/access/has-roles'
-import { createEditor } from '@/fields/editor'
+import { createEditor, linkFeature } from '@/fields/editor'
 import { LinkFields } from '@/fields/link'
 import { Group } from '@/lib/groups'
 import { Role } from '@/lib/roles'
@@ -8,7 +8,6 @@ import {
   BoldFeature,
   FixedToolbarFeature,
   ItalicFeature,
-  LinkFeature,
   OrderedListFeature,
   UnorderedListFeature,
 } from '@payloadcms/richtext-lexical'
@@ -45,7 +44,7 @@ export const RegisterPageGlobal: GlobalConfig = {
           editor: createEditor([
             BoldFeature(),
             ItalicFeature(),
-            LinkFeature({ disableAutoLinks: true }),
+            linkFeature,
             OrderedListFeature(),
             UnorderedListFeature(),
             FixedToolbarFeature(),
@@ -105,6 +104,7 @@ export const RegisterPageGlobal: GlobalConfig = {
     },
     {
       name: "financial",
+      label: "Financiële info",
       type: "group",
       admin: {
         description: 'Schrijf hier wat uitleg over terugbetalingen via de Mutualiteit, ...',
@@ -117,7 +117,7 @@ export const RegisterPageGlobal: GlobalConfig = {
           editor: createEditor([
             BoldFeature(),
             ItalicFeature(),
-            LinkFeature({ disableAutoLinks: true }),
+            linkFeature,
             OrderedListFeature(),
             UnorderedListFeature(),
             FixedToolbarFeature(),
@@ -161,7 +161,7 @@ export const RegisterPageGlobal: GlobalConfig = {
           editor: createEditor([
             BoldFeature(),
             ItalicFeature(),
-            LinkFeature({ disableAutoLinks: true }),
+            linkFeature,
             OrderedListFeature(),
             UnorderedListFeature(),
             FixedToolbarFeature(),
