@@ -1,7 +1,8 @@
 name: Lint
 on:
   push:
-    branches: [main, staging]
+    branches: [staging]
+  workflow_dispatch:
 
 permissions:
   contents: read
