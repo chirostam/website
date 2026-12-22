@@ -1,5 +1,5 @@
 import { HasRole } from '@/access/has-roles'
-import { createEditor } from '@/fields/editor'
+import { createEditor, linkFeature } from '@/fields/editor'
 import { Group } from '@/lib/groups'
 import { Role } from '@/lib/roles'
 import { RevalidatePageGlobal } from '@/revalidate/pages'
@@ -7,7 +7,6 @@ import {
   BoldFeature,
   FixedToolbarFeature,
   ItalicFeature,
-  LinkFeature,
   OrderedListFeature,
   UnorderedListFeature,
 } from '@payloadcms/richtext-lexical'
@@ -35,7 +34,7 @@ export const OurTeamPageGlobal: GlobalConfig = {
       editor: createEditor([
         BoldFeature(),
         ItalicFeature(),
-        LinkFeature({ disableAutoLinks: true }),
+        linkFeature,
         OrderedListFeature(),
         UnorderedListFeature(),
         FixedToolbarFeature(),
@@ -49,7 +48,7 @@ export const OurTeamPageGlobal: GlobalConfig = {
       editor: createEditor([
         BoldFeature(),
         ItalicFeature(),
-        LinkFeature({ disableAutoLinks: true }),
+        linkFeature,
         OrderedListFeature(),
         UnorderedListFeature(),
         FixedToolbarFeature(),
@@ -63,7 +62,7 @@ export const OurTeamPageGlobal: GlobalConfig = {
       editor: createEditor([
         BoldFeature(),
         ItalicFeature(),
-        LinkFeature({ disableAutoLinks: true }),
+        linkFeature,
         OrderedListFeature(),
         UnorderedListFeature(),
         FixedToolbarFeature(),

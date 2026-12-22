@@ -1,11 +1,10 @@
 import type { CollectionConfig } from 'payload'
 import { Group } from '@/lib/groups'
-import { createEditor } from '@/fields/editor'
+import { createEditor, linkFeature } from '@/fields/editor'
 import {
   BoldFeature,
   FixedToolbarFeature,
   ItalicFeature,
-  LinkFeature,
   OrderedListFeature,
   UnorderedListFeature,
 } from '@payloadcms/richtext-lexical'
@@ -107,7 +106,7 @@ export const PostsCollection: CollectionConfig = {
       editor: createEditor([
         BoldFeature(),
         ItalicFeature(),
-        LinkFeature(),
+        linkFeature,
         OrderedListFeature(),
         UnorderedListFeature(),
         FixedToolbarFeature(),

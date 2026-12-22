@@ -2,6 +2,7 @@ import { SerializedEditorState, SerializedLexicalNode } from '@payloadcms/richte
 import type { JSXConvertersFunction } from '@payloadcms/richtext-lexical/react'
 import { RichText as PayloadRichText } from '@payloadcms/richtext-lexical/react'
 import Text from '@/components/text'
+import Link from './link'
 
 interface Props {
   data: SerializedEditorState<SerializedLexicalNode>
@@ -35,14 +36,12 @@ const richTextConverters: JSXConvertersFunction = ({ defaultConverters }) => ({
     return <Tag className={classMap[Tag]}>{nodesToJSX({ nodes: node.children })}</Tag>
   },
   link: ({ node, nodesToJSX }) => (
-    <a
+    <Link
       href={node.fields?.url ?? '#'}
-      className="font-bold text-slate-500 hover:text-slate-600 underline transition-colors duration-75 select-none cursor-pointer"
-      target={node.fields?.newTab ? '_blank' : undefined}
-      rel={node.fields?.newTab ? 'noopener noreferrer' : undefined}
+      target={node.fields?.newTab ? '_blank' : "_self"}
     >
       {nodesToJSX({ nodes: node.children })}
-    </a>
+    </Link>
   ),
   list: ({ node, nodesToJSX }) => {
     if (node.listType === 'bullet') {

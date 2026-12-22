@@ -1,10 +1,9 @@
 import { Field } from 'payload'
-import { createEditor } from '@/fields/editor'
+import { createEditor, linkFeature } from '@/fields/editor'
 import {
   BoldFeature,
   FixedToolbarFeature,
   ItalicFeature,
-  LinkFeature,
   OrderedListFeature,
   UnorderedListFeature,
 } from '@payloadcms/richtext-lexical'
@@ -43,7 +42,7 @@ export const Elements: Field = {
       editor: createEditor([
         BoldFeature(),
         ItalicFeature(),
-        LinkFeature({ disableAutoLinks: true }),
+        linkFeature,
         OrderedListFeature(),
         UnorderedListFeature(),
         FixedToolbarFeature(),
