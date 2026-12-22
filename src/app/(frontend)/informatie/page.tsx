@@ -13,11 +13,12 @@ export default async function InformationPage() {
   const page = (await getPage(Page.INFORMATION)) as InformationPageType
   if (page.elements.length <= 0) return <Text>Geen elementen gevonden...</Text>
 
-  return page.elements.map(async (element) => {
+  return page.elements.map(async (element, index) => {
     const image = element.image ? await getImage(element.image) : undefined
 
     return (
       <Element
+        key={`element-${index}`}
         title={element.title}
         image={image && image.url ? { src: image.url, alt: image.alt } : undefined}
       >

@@ -18,7 +18,7 @@ export default async function TermsAndConditionsPage() {
       <Element title="Algemene voorwaarden">
         <Text>
           Versie {page.version} · Laatst gewijzigd op{' '}
-          {formatDate(new Date(page.lastModified ?? Date.now()))}
+          {formatDate(new Date(page.lastModified) ?? new Date())}
         </Text>
       </Element>
 
