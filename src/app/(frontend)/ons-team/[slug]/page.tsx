@@ -65,25 +65,27 @@ export default async function GroupPage({ params }: Props) {
                 image={{ src: image.url, alt: image.alt, side: index % 2 ? Side.LEFT : Side.RIGHT }}
               >
                 <h3 className="text-sm font-bold text-slate-500">
-                  {supervisor.history.length + 1} jaar leiding
+                  {supervisor.history && supervisor.history.length > 0 ? `${supervisor.history.length + 1}de` : "1ste"} jaar leiding
                 </h3>
                 <List>
                   <Item>Studie: {supervisor.study ?? "Studie"}</Item>
                   <Item>Favoriete Chirospel: {supervisor.favouriteChiroGame ?? "Spel"}</Item>
-                  <Item>
-                    Vorige jaren leiding
-                    <List>
-                      {supervisor.history.map((history, index) => {
-                        if (typeof history.group === 'string') return null
+                  {supervisor.history && (
+                    <Item>
+                      Vorige jaren leiding
+                      <List>
+                        {supervisor.history.map((history, index) => {
+                          if (typeof history.group === 'string') return null
 
-                        return (
-                          <Item key={`${slugify(supervisor.name ?? "Naam")}-history-${index}`}>
-                            {history.year ?? "Jaar"}: {history.group.title ?? "Titel"}
-                          </Item>
-                        )
-                      })}
-                    </List>
-                  </Item>
+                          return (
+                            <Item key={`${slugify(supervisor.name ?? "Naam")}-history-${index}`}>
+                              {history.year ?? "Jaar"}: {history.group.title ?? "Titel"}
+                            </Item>
+                          )
+                        })}
+                      </List>
+                    </Item>
+                  )}
                 </List>
               </MinimalElement>
             )
