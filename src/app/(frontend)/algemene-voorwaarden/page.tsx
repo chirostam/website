@@ -49,7 +49,7 @@ export default async function TermsAndConditionsPage() {
         )}
         {page.identity.bankAccount && (
           <Text>
-            <strong className='font-bold'>Rekeningnummer (IBAN):</> {page.identity.bankAccount}
+            <strong className='font-bold'>Rekeningnummer (IBAN):</strong> {page.identity.bankAccount}
           </Text>
         )}{' '}
       </Element>
