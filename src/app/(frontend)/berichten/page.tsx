@@ -19,7 +19,7 @@ export default async function PostsPage() {
 
   return (
     <Column gap={Gap.SMALL}>
-      <Link href="/" target="_self">
+      <Link href="/">
         ← Home
       </Link>
 

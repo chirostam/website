@@ -1334,19 +1334,22 @@ export interface RegisterPage {
 export interface OurTeamPage {
   id: string;
   supervisors: {
-    root: {
-      type: string;
-      children: {
-        type: any;
+    info: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
         version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
+      };
+      [k: string]: unknown;
     };
-    [k: string]: unknown;
+    image: string | Media;
   };
   headSupervisors: {
     root: {
@@ -1647,7 +1650,12 @@ export interface RegisterPageSelect<T extends boolean = true> {
  * via the `definition` "ourTeamPage_select".
  */
 export interface OurTeamPageSelect<T extends boolean = true> {
-  supervisors?: T;
+  supervisors?:
+    | T
+    | {
+        info?: T;
+        image?: T;
+      };
   headSupervisors?: T;
   adultSupervisors?: T;
   updatedAt?: T;

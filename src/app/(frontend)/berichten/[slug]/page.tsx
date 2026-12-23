@@ -46,7 +46,7 @@ export default async function PostPage({ params }: Props) {
 
   return (
     <Column gap={Gap.SMALL}>
-      <Link href="/berichten" target="_self">
+      <Link href="/berichten">
         ← Berichten
       </Link>
 

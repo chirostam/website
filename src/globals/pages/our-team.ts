@@ -30,16 +30,35 @@ export const OurTeamPageGlobal: GlobalConfig = {
     {
       name: 'supervisors',
       label: 'De Leidingsploeg',
-      type: 'richText',
-      editor: createEditor([
-        BoldFeature(),
-        ItalicFeature(),
-        linkFeature,
-        OrderedListFeature(),
-        UnorderedListFeature(),
-        FixedToolbarFeature(),
-      ]),
-      required: true,
+      type: 'group',
+      fields: [
+        {
+          name: 'info',
+          label: 'Informatie',
+          type: 'richText',
+          editor: createEditor([
+            BoldFeature(),
+            ItalicFeature(),
+            linkFeature,
+            OrderedListFeature(),
+            UnorderedListFeature(),
+            FixedToolbarFeature(),
+          ]),
+          required: true,
+        },
+        {
+          name: 'image',
+          label: 'Afbeelding',
+          type: 'upload',
+          relationTo: 'media',
+          required: true,
+          filterOptions: () => {
+            return {
+              mimeType: { contains: 'image' },
+            }
+          },
+        },
+      ],
     },
     {
       name: 'headSupervisors',

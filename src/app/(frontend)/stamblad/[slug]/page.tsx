@@ -55,7 +55,7 @@ export default async function ProgramPage({ params }: Props) {
 
   return (
     <Column gap={Gap.SMALL}>
-      <Link href="/stamblad" target="_self">
+      <Link href="/stamblad">
         ← Stamblad
       </Link>
 

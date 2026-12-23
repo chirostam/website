@@ -69,7 +69,7 @@ export default async function HomePage() {
 
             {posts.length > 0 && (
               <Column align={Align.CENTER}>
-                <Link href="/berichten" target="_self">
+                <Link href="/berichten">
                   Lees hier alle berichten
                 </Link>
               </Column>
@@ -118,7 +118,12 @@ export default async function HomePage() {
                     {link && link[0] && (
                       <>
                         <br />
-                        <Link href={linkToHref(link[0]) ?? '#'} target={link[0].type === "internal" ? "_self" : "_blank"}>{link[0].title ?? 'Link'}</Link>
+                        <Link
+                          href={linkToHref(link[0]) ?? '#'}
+                          target={link[0].type === 'internal' ? '_self' : '_blank'}
+                        >
+                          {link[0].title ?? 'Link'}
+                        </Link>
                       </>
                     )}
                   </Text>

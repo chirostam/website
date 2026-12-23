@@ -50,13 +50,13 @@ const richTextConverters: JSXConvertersFunction = ({ defaultConverters }) => ({
     return <ol className="list-decimal pl-6 my-2">{nodesToJSX({ nodes: node.children })}</ol>
   },
   paragraph: ({ node, nodesToJSX }) => (
-    <p className="my-2 leading-normal">{nodesToJSX({ nodes: node.children })}</p>
+    <p className="my-0.5">{nodesToJSX({ nodes: node.children })}</p>
   ),
   text: ({ node }) => {
     let content: React.ReactNode = node.text
 
     if (node.format & 1) {
-      content = <strong className="font-extrabold">{content}</strong>
+      content = <strong className="font-bold">{content}</strong>
     }
     if (node.format & 2) {
       content = <em className="italic">{content}</em>

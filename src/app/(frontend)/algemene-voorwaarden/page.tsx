@@ -24,32 +24,32 @@ export default async function TermsAndConditionsPage() {
 
       <Element title="Artikel 1 - Identiteit van de ondernemer">
         <Text>
-          <span className='font-bold'>Naam:</span> {page.identity.name ?? 'Naam'}
+          <strong className='font-bold'>Naam:</strong> {page.identity.name ?? 'Naam'}
         </Text>
         <Text>
-          <span className='font-bold'>Adres:</span> {page.identity.address ?? 'Adres'}
+          <strong className='font-bold'>Adres:</strong> {page.identity.address ?? 'Adres'}
         </Text>
         {page.identity.phone && (
           <Text>
-            <span className='font-bold'>Telefoonnummer:</span> {page.identity.phone}
+            <strong className='font-bold'>Telefoonnummer:</> {page.identity.phone}
             {page.identity.phoneAvailability && ` (${page.identity.phoneAvailability})`}
           </Text>
         )}
         <Text>
-          <span className='font-bold'>E-mailadres:</span>{' '}
+          <strong className='font-bold'>E-mailadres:</strong>{' '}
           <Link href={`mailto:${page.identity.email}`}>{page.identity.email ?? 'Emailadres'}</Link>
         </Text>
         {page.identity.website && (
           <Text>
-            <span className='font-bold'>Website:</span>{' '}
-            <Link href={page.identity.website}>
+            <strong className='font-bold'>Website:</strong>{' '}
+            <Link href={page.identity.website} target='_blank'>
               {displayUrl(page.identity.website)}
             </Link>
           </Text>
         )}
         {page.identity.bankAccount && (
           <Text>
-            <span className='font-bold'>Rekeningnummer (IBAN):</span> {page.identity.bankAccount}
+            <strong className='font-bold'>Rekeningnummer (IBAN):</> {page.identity.bankAccount}
           </Text>
         )}{' '}
       </Element>

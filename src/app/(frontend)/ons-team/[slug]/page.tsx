@@ -40,7 +40,7 @@ export default async function GroupPage({ params }: Props) {
 
   return (
     <Column gap={Gap.SMALL}>
-      <Link href="/ons-team" target="_self">
+      <Link href="/ons-team">
         ← Ons Team
       </Link>
 
