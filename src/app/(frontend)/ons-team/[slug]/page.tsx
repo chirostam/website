@@ -70,7 +70,7 @@ export default async function GroupPage({ params }: Props) {
                 <List>
                   <Item>Studie: {supervisor.study ?? "Studie"}</Item>
                   <Item>Favoriete Chirospel: {supervisor.favouriteChiroGame ?? "Spel"}</Item>
-                  {supervisor.history && (
+                  {supervisor.history && supervisor.history.length > 0 && (
                     <Item>
                       Vorige jaren leiding
                       <List>
