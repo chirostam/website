@@ -128,13 +128,6 @@ export const GroupsCollection: CollectionConfig = {
           required: true,
         },
         {
-          name: 'favouriteFood',
-          label: 'Favoriete eten op kamp',
-          admin: {placeholder: "Favoriete eten op kamp van de leiding"},
-          type: 'text',
-          required: true,
-        },
-        {
           name: 'image',
           label: 'Afbeelding',
           type: 'upload',

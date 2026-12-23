@@ -43,7 +43,7 @@ export default async function OurTeamPage() {
                   title={group.title}
                   description={`${group.minAge} tot ${group.maxAge} jaar`}
                   href={`/ons-team/${group.slug}`}
-                  image={{ src: image.url, alt: image.alt }}
+                  image={{ src: image.url, alt: image.alt, height: Height.LARGE }}
                 />
               )
             })}
