@@ -5,7 +5,7 @@ interface Props {
 }
 
 export function List({ children }: Props) {
-  return <ul className="list-disc pl-6">{children}</ul>
+  return <ul className="list-disc pl-6 my-2">{children}</ul>
 }
 
 export function Item({ children }: Props) {

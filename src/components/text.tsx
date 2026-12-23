@@ -5,5 +5,5 @@ interface Props {
 }
 
 export default function Text({ children }: Props) {
-  return <p>{children}</p>
+  return <p className='my-0.5'>{children}</p>
 }

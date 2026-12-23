@@ -7,7 +7,7 @@ export default function NotFound() {
     <section className={`flex flex-col items-center my-14 ${Gap.SMALL}`}>
       <Text>Oeps! Deze pagina bestaat niet.</Text>
       <Text>
-        <Link href="/" target="_self">
+        <Link href="/">
           Klik hier
         </Link>{' '}
         om terug te gaan naar de homepagina.

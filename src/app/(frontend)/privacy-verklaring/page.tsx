@@ -160,7 +160,7 @@ export default async function PrivacyPolicyPage() {
         <RichText data={page.complaints.introduction} />
         <Text>
           Toezichthoudende autoriteit:{' '}
-          <Link href={page.complaints.authorityUrl}>{page.complaints.authorityName}</Link>
+          <Link href={page.complaints.authorityUrl} target='_blank'>{page.complaints.authorityName}</Link>
         </Text>
       </Element>
 

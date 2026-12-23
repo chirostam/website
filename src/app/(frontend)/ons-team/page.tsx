@@ -12,18 +12,22 @@ import { getPage } from '@/repositories/pages'
 import { Page } from '@/lib/pages'
 import { OurTeamPage as OurTeamPageType } from '@/payload-types'
 import { RichText } from '@/components/rich-text'
+import { Height } from '@/components/layout/dimensions'
 export const metadata: Metadata = { title: 'Inschrijven' }
 
 export default async function OurTeamPage() {
   const groups = await getGroups()
   const page = (await getPage(Page.OUR_TEAM)) as OurTeamPageType
+  const image = await getImage(page.supervisors.image);
 
   return (
     <>
       <Column gap={Gap.SMALL}>
         <Element title="Informatie">
-          Onze leden zijn verdeeld in {groups.length} afdelingen, zo zit iedereen samen met
-          leeftijdsgenoten en ontstaan er sterke vriendschappen.
+          <Text>
+            Onze leden zijn verdeeld in {groups.length} afdelingen, zo zit iedereen samen met
+            leeftijdsgenoten en ontstaan er sterke vriendschappen.
+          </Text>
         </Element>
 
         {groups.length <= 0 && <Text>Geen afdelingen gevonden...</Text>}
@@ -47,8 +51,8 @@ export default async function OurTeamPage() {
         )}
       </Column>
 
-      <Element title="De Leidingsploeg">
-        <RichText data={page.supervisors} />
+      <Element title="De Leidingsploeg" image={{src: image.url, alt: image.alt, size: Height.EXTRA_LARGE}}>
+        <RichText data={page.supervisors.info} />
       </Element>
 
       <Element title="De Groepsleiding">
