@@ -45,9 +45,9 @@ const richTextConverters: JSXConvertersFunction = ({ defaultConverters }) => ({
   ),
   list: ({ node, nodesToJSX }) => {
     if (node.listType === 'bullet') {
-      return <ul className="list-disc pl-6 my-2">{nodesToJSX({ nodes: node.children })}</ul>
+      return <ul className="list-disc pl-6">{nodesToJSX({ nodes: node.children })}</ul>
     }
-    return <ol className="list-decimal pl-6 my-2">{nodesToJSX({ nodes: node.children })}</ol>
+    return <ol className="list-decimal pl-6">{nodesToJSX({ nodes: node.children })}</ol>
   },
   paragraph: ({ node, nodesToJSX }) => (
     <p className="my-0.5">{nodesToJSX({ nodes: node.children })}</p>

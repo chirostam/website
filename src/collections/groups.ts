@@ -12,7 +12,7 @@ const getYearOptions = () => {
   const currentStartYear = now.getMonth() >= 8 ? now.getFullYear() : now.getFullYear() - 1
 
   const options: { label: string; value: string }[] = []
-  for (let year = FIRST_YEAR; year <= currentStartYear; year++) {
+  for (let year = FIRST_YEAR; year < currentStartYear; year++) {
     const value = `${year}-${year + 1}`
     options.push({ label: value, value })
   }
@@ -139,13 +139,12 @@ export const GroupsCollection: CollectionConfig = {
         },
         {
           name: 'history',
-          label: 'Vorige groepen',
+          label: 'Vorige Afdelingen',
           labels: {
             singular: 'Jaar',
-            plural: 'Vorige groepen',
+            plural: 'Vorige Afdelingen',
           },
           type: 'array',
-          required: true,
           minRows: 0,
           maxRows: 10,
           fields: [
