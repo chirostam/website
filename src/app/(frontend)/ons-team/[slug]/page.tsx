@@ -67,6 +67,7 @@ export default async function GroupPage({ params }: Props) {
                 image={{ src: image.url, alt: image.alt, side: index % 2 ? Side.LEFT : Side.RIGHT }}
               >
                 <h3 className="text-sm font-bold text-slate-500">
+                  {`${getAge(new Date(supervisor.birthDate))} jaar`} •{' '}
                   <span>
                     {supervisor.history && supervisor.history.length > 0
                       ? `${yearsSupervisor}de`
