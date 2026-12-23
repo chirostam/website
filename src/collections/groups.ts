@@ -5,7 +5,7 @@ import { slugify } from '@/lib/slugify'
 import { RevalidateGroupsAfterChange, RevalidateGroupsAfterDelete } from '@/revalidate/groups'
 import type { CollectionConfig } from 'payload'
 
-const FIRST_YEAR = 2023
+const FIRST_YEAR = 2022
 
 const getYearOptions = () => {
   const now = new Date()
