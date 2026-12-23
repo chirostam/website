@@ -33,7 +33,7 @@ export default function MinimalElement({ title, image, children }: Props) {
       >
         {image && (
           <div className="md:w-1/2">
-            <Image src={image.src} alt={image.alt} height={Height.LARGE} />
+            <Image src={image.src} alt={image.alt} height={Height.EXTRA_LARGE} />
           </div>
         )}
         <div className={image ? 'md:w-1/2' : 'w-full'}>
