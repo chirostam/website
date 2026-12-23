@@ -6,6 +6,7 @@ import Link from '@/components/link'
 import { Item, List } from '@/components/list'
 import Subheading from '@/components/sub-heading'
 import Text from '@/components/text'
+import { getAge } from '@/lib/format'
 import { slugify } from '@/lib/slugify'
 import { getGroup } from '@/repositories/groups'
 import { getImage } from '@/repositories/images'
@@ -40,18 +41,17 @@ export default async function GroupPage({ params }: Props) {
 
   return (
     <Column gap={Gap.SMALL}>
-      <Link href="/ons-team">
-        ← Ons Team
-      </Link>
+      <Link href="/ons-team">← Ons Team</Link>
 
       <Column gap={Gap.NONE}>
         <Heading>{group.title}</Heading>
         <Subheading>
-          {group.minAge ?? "?"} tot {group.maxAge ?? "?"} jaar
+          {group.minAge ?? '?'} tot {group.maxAge ?? '?'} jaar
         </Subheading>
       </Column>
 
-      {!group.supervisors || (group.supervisors.length <= 0 && <Text>Geen leiding gevonden...</Text>)}
+      {!group.supervisors ||
+        (group.supervisors.length <= 0 && <Text>Geen leiding gevonden...</Text>)}
 
       {group.supervisors && group.supervisors.length > 0 && (
         <Column gap={Gap.EXTRA_LARGE}>
@@ -61,25 +61,37 @@ export default async function GroupPage({ params }: Props) {
             return (
               <MinimalElement
                 key={`supervisor-${index}`}
-                title={supervisor.name ?? "Naam"}
+                title={supervisor.name ?? 'Naam'}
                 image={{ src: image.url, alt: image.alt, side: index % 2 ? Side.LEFT : Side.RIGHT }}
               >
                 <h3 className="text-sm font-bold text-slate-500">
-                  {supervisor.history && supervisor.history.length > 0 ? `${supervisor.history.length + 1}de` : "1ste"} jaar leiding
+                  {`${getAge(new Date(supervisor.birthDate))} jaar`} •{' '}
+                  <span>
+                    {supervisor.history && supervisor.history.length > 0
+                      ? `${supervisor.history.length + 1}de`
+                      : '1ste'}{' '}
+                    jaar leiding
+                  </span>
                 </h3>
                 <List>
-                  <Item>Studie: {supervisor.study ?? "Studie"}</Item>
-                  <Item>Favoriete Chirospel: {supervisor.favouriteChiroGame ?? "Spel"}</Item>
+                  <Item>
+                    <strong className="font-bold">Studie:</strong> {supervisor.study ?? 'Studie'}
+                  </Item>
+                  <Item>
+                    <strong className="font-bold">Favoriete Chirospel:</strong>{' '}
+                    {supervisor.favouriteChiroGame ?? 'Spel'}
+                  </Item>
                   {supervisor.history && supervisor.history.length > 0 && (
                     <Item>
-                      Vorige jaren leiding
+                      <strong className="font-bold">Vorige jaren als leiding</strong>
                       <List>
                         {supervisor.history.map((history, index) => {
                           if (typeof history.group === 'string') return null
 
                           return (
-                            <Item key={`${slugify(supervisor.name ?? "Naam")}-history-${index}`}>
-                              {history.year ?? "Jaar"}: {history.group.title ?? "Titel"}
+                            <Item key={`${slugify(supervisor.name ?? 'Naam')}-history-${index}`}>
+                              <strong className="font-bold">{history.year ?? 'Jaar'}:</strong>{' '}
+                              {history.group.title ?? 'Titel'}
                             </Item>
                           )
                         })}

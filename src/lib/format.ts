@@ -8,6 +8,15 @@ export function formatDate(date: Date): string {
   return `${day} ${month} ${year}`
 }
 
+export function getAge(date: Date): number {
+  const today = new Date()
+  let age = today.getFullYear() - date.getFullYear()
+  const monthDiff = today.getMonth() - date.getMonth()
+
+  if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < date.getDate())) age--
+  return age
+}
+
 export function formatDates(dates: Date[]) {
   const f = dates.map(formatDate)
   return f.length === 0
@@ -27,5 +36,10 @@ export function formatList(items: string[]) {
 }
 
 export function displayUrl(url: string) {
-  return url.replaceAll("https://", "").replaceAll("http://", "").replaceAll("tel:", "").replaceAll("mailto:", "").replaceAll("www.", "")
+  return url
+    .replaceAll('https://', '')
+    .replaceAll('http://', '')
+    .replaceAll('tel:', '')
+    .replaceAll('mailto:', '')
+    .replaceAll('www.', '')
 }

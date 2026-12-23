@@ -348,12 +348,13 @@ export interface Group {
   supervisors?:
     | {
         name: string;
+        birthDate: string;
         study: string;
         favouriteChiroGame: string;
         image: string | Media;
         history?:
           | {
-              year: '2023-2024' | '2024-2025' | '2025-2026';
+              year: '2022-2023' | '2023-2024' | '2024-2025' | '2025-2026';
               group: string | Group;
               id?: string | null;
             }[]
@@ -580,6 +581,7 @@ export interface GroupsSelect<T extends boolean = true> {
     | T
     | {
         name?: T;
+        birthDate?: T;
         study?: T;
         favouriteChiroGame?: T;
         image?: T;
