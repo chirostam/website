@@ -350,13 +350,14 @@ export interface Group {
         name: string;
         study: string;
         favouriteChiroGame: string;
-        favouriteFood: string;
         image: string | Media;
-        history: {
-          year: '2023-2024' | '2024-2025' | '2025-2026' | '2026-2027';
-          group: string | Group;
-          id?: string | null;
-        }[];
+        history?:
+          | {
+              year: '2023-2024' | '2024-2025' | '2025-2026';
+              group: string | Group;
+              id?: string | null;
+            }[]
+          | null;
         id?: string | null;
       }[]
     | null;
@@ -581,7 +582,6 @@ export interface GroupsSelect<T extends boolean = true> {
         name?: T;
         study?: T;
         favouriteChiroGame?: T;
-        favouriteFood?: T;
         image?: T;
         history?:
           | T
