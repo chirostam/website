@@ -351,6 +351,15 @@ export interface Group {
         birthDate: string;
         study: string;
         favouriteChiroGame: string;
+        /**
+         * Is deze persoon groepsleiding?
+         */
+        isHeadSupervisor?: boolean | null;
+        headSupervisorSince?: string | null;
+        /**
+         * Bv. +32 000 00 00 00
+         */
+        phone?: string | null;
         image: string | Media;
         history?:
           | {
@@ -584,6 +593,9 @@ export interface GroupsSelect<T extends boolean = true> {
         birthDate?: T;
         study?: T;
         favouriteChiroGame?: T;
+        isHeadSupervisor?: T;
+        headSupervisorSince?: T;
+        phone?: T;
         image?: T;
         history?:
           | T

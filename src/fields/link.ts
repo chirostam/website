@@ -1,5 +1,5 @@
 import { INTERNAL_PAGES } from '@/lib/pages'
-import type { Field } from 'payload'
+import type { Field, TextFieldSingleValidation } from 'payload'
 
 export const LINK_TYPES = [
   { label: 'Interne pagina', value: 'internal' },
@@ -23,6 +23,18 @@ export type LinkValue = {
 
 const isType = (type: LinkType) => (_: unknown, siblingData: Partial<LinkValue>) =>
   siblingData?.type === type
+
+export const ValidatePhone: TextFieldSingleValidation = (value) => {
+  const phone = value?.trim()
+  if (!phone) return 'Telefoonnummer is verplicht'
+
+  const normalized = phone.replace(/[\s./()-]/g, '')
+
+  return (
+    /^(?:\+32|0032|0)(?:[1-9]\d{7}|4\d{8})$/.test(normalized) ||
+    'Ongeldig telefoonnummer'
+  )
+}
 
 export const LinkFields: Field[] = [
   {
@@ -90,19 +102,7 @@ export const LinkFields: Field[] = [
       condition: isType('external'),
       placeholder: "https://chirostam.com",
     },
-    validate: (
-      value: string | null | undefined,
-      { siblingData }: { siblingData: Partial<LinkValue> },
-    ) => {
-      if (siblingData?.type !== 'external') return true
-      if (!value) return 'URL is verplicht'
-      try {
-        const { protocol } = new URL(value)
-        return ['http:', 'https:'].includes(protocol) || 'URL moet beginnen met http:// of https://'
-      } catch {
-        return 'Ongeldige URL'
-      }
-    },
+    validate: ValidatePhone
   },
   {
     name: 'email',
