@@ -1,4 +1,5 @@
 import { HasRole } from '@/access/has-roles'
+import { LinkValue, ValidatePhone } from '@/fields/link'
 import { Group } from '@/lib/groups'
 import { Role } from '@/lib/roles'
 import { slugify } from '@/lib/slugify'
@@ -133,6 +134,33 @@ export const GroupsCollection: CollectionConfig = {
           admin: { placeholder: 'Favoriete Chirospel van de leiding' },
           type: 'text',
           required: true,
+        },
+        {
+          name: "isHeadSupervisor",
+          label: "Groepsleiding?",
+          admin: { description: "Is deze persoon groepsleiding?" },
+          type: "checkbox",
+        },
+        {
+          name: "headSupervisorSince",
+          label: "Sinds wanneer groepsleiding?",
+          type: "date",
+          required: true,
+          admin: {
+            condition: (_, siblingData) => Boolean(siblingData?.isHeadSupervisor),
+          },
+        },
+        {
+          name: 'phone',
+          label: 'Telefoonnummer',
+          type: 'text',
+          required: true,
+          admin: {
+            description: 'Bv. +32 000 00 00 00',
+            placeholder: '+32 000 00 00 00',
+            condition: (_, siblingData) => Boolean(siblingData?.isHeadSupervisor),
+          },
+          validate: ValidatePhone,
         },
         {
           name: 'image',

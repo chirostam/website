@@ -56,7 +56,9 @@ export default async function GroupPage({ params }: Props) {
       {group.supervisors && group.supervisors.length > 0 && (
         <Column gap={Gap.EXTRA_LARGE}>
           {group.supervisors.map(async (supervisor, index) => {
-            const image = await getImage(supervisor.image)
+            const image = await getImage(supervisor.image);
+            const yearsSupervisor = supervisor.history && supervisor.history.length > 0 ? supervisor.history.length + 1 : 0;
+            const yearsHeadSupervisor = supervisor.headSupervisorSince ? getAge(new Date(supervisor.headSupervisorSince)) + 1 : 0;
 
             return (
               <MinimalElement
@@ -65,15 +67,26 @@ export default async function GroupPage({ params }: Props) {
                 image={{ src: image.url, alt: image.alt, side: index % 2 ? Side.LEFT : Side.RIGHT }}
               >
                 <h3 className="text-sm font-bold text-slate-500">
-                  {`${getAge(new Date(supervisor.birthDate))} jaar`} •{' '}
                   <span>
                     {supervisor.history && supervisor.history.length > 0
-                      ? `${supervisor.history.length + 1}de`
+                      ? `${yearsSupervisor}de`
                       : '1ste'}{' '}
                     jaar leiding
-                  </span>
+                  </span><br/>
+                  {supervisor.isHeadSupervisor && <span>{yearsHeadSupervisor }{yearsHeadSupervisor === 1 ? "ste" : "de"} jaar groepsleiding</span>}
                 </h3>
                 <List>
+                  <Item>
+                    <strong className="font-bold">Leeftijd:</strong>{' '}
+                    {supervisor.birthDate
+                      ? `${getAge(new Date(supervisor.birthDate))} jaar`
+                      : 'Leeftijd'}
+                  </Item>
+                  {supervisor.isHeadSupervisor && (
+                    <Item>
+                      <strong className="font-bold">Telefoonnummer:</strong> <Link href={`tel:${supervisor.phone}`}>{supervisor.phone ?? 'Telefoonnummer'}</Link>
+                    </Item>
+                  )}
                   <Item>
                     <strong className="font-bold">Studie:</strong> {supervisor.study ?? 'Studie'}
                   </Item>
