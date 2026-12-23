@@ -31,7 +31,7 @@ export default async function TermsAndConditionsPage() {
         </Text>
         {page.identity.phone && (
           <Text>
-            <strong className='font-bold'>Telefoonnummer:</> {page.identity.phone}
+            <strong className='font-bold'>Telefoonnummer:</strong> {page.identity.phone}
             {page.identity.phoneAvailability && ` (${page.identity.phoneAvailability})`}
           </Text>
         )}

@@ -12,7 +12,6 @@ import { getPage } from '@/repositories/pages'
 import { Page } from '@/lib/pages'
 import { OurTeamPage as OurTeamPageType } from '@/payload-types'
 import { RichText } from '@/components/rich-text'
-import { unescapeDiffHTML } from '@payloadcms/ui'
 import { Height } from '@/components/layout/dimensions'
 export const metadata: Metadata = { title: 'Inschrijven' }
 
