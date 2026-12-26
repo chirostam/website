@@ -3,6 +3,10 @@
 /.pnp
 .pnp.js
 
+# dev
+.direnv
+.envrc
+
 /.idea/*
 !/.idea/runConfigurations
 
