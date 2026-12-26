@@ -102,7 +102,6 @@ export const LinkFields: Field[] = [
       condition: isType('external'),
       placeholder: "https://chirostam.com",
     },
-    validate: ValidatePhone
   },
   {
     name: 'email',
@@ -121,14 +120,7 @@ export const LinkFields: Field[] = [
       placeholder: "+32 000 00 00 00",
       condition: isType('phone'),
     },
-    validate: (
-      value: string | null | undefined,
-      { siblingData }: { siblingData: Partial<LinkValue> },
-    ) => {
-      if (siblingData?.type !== 'phone') return true
-      if (!value) return 'Telefoonnummer is verplicht'
-      return /^\+?[0-9\s().-]{6,20}$/.test(value) || 'Ongeldig telefoonnummer'
-    },
+    validate: ValidatePhone
   },
 ]
 
