@@ -1,4 +1,4 @@
-import { Month } from '@/lib/months'
+import { Month } from "@/lib/date"
 
 export function formatDate(date: Date): string {
   const day = date.getDate()
@@ -8,7 +8,7 @@ export function formatDate(date: Date): string {
   return `${day} ${month} ${year}`
 }
 
-export function getAge(date: Date): number {
+export function formatAge(date: Date): number {
   const today = new Date()
   let age = today.getFullYear() - date.getFullYear()
   const monthDiff = today.getMonth() - date.getMonth()
@@ -33,13 +33,4 @@ export function formatList(items: string[]) {
   if (items.length === 1) return items[0]
   if (items.length === 2) return items.join(' en ')
   return `${items.slice(0, -1).join(', ')} en ${items[items.length - 1]}`
-}
-
-export function displayUrl(url: string) {
-  return url
-    .replaceAll('https://', '')
-    .replaceAll('http://', '')
-    .replaceAll('tel:', '')
-    .replaceAll('mailto:', '')
-    .replaceAll('www.', '')
 }

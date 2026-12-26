@@ -13,6 +13,7 @@ import { HasRole } from '@/access/has-roles'
 import { Role } from '@/lib/roles'
 import { RevalidatePostsAfterChange, RevalidatePostsAfterDelete } from '@/revalidate/posts'
 import { LinkFields } from '@/fields/link'
+import { getAcademicYear } from '@/lib/date'
 
 export const PostsCollection: CollectionConfig = {
   slug: 'posts',
@@ -38,7 +39,7 @@ export const PostsCollection: CollectionConfig = {
     {
       name: 'title',
       label: 'Titel',
-      admin: { placeholder: "Title van het bericht" },
+      admin: { placeholder: 'Title van het bericht' },
       type: 'text',
       required: true,
     },
@@ -49,12 +50,19 @@ export const PostsCollection: CollectionConfig = {
       required: true,
       admin: {
         readOnly: true,
+        hidden: true,
       },
       hooks: {
         beforeChange: [
           ({ value, data }) => {
-            if (!data?.title) return value
-            return slugify(data.title)
+            if (
+              !data?.title ||
+              typeof data?.title !== 'string' ||
+              !data?.date ||
+              typeof data?.date !== 'string'
+            )
+              return value
+            return slugify(`${data.title}-${getAcademicYear(new Date(data.date))}`)
           },
         ],
       },
@@ -62,7 +70,7 @@ export const PostsCollection: CollectionConfig = {
     {
       name: 'date',
       label: 'Datum',
-      admin: { placeholder: "Datum van het bericht" },
+      admin: { placeholder: 'Datum van het bericht' },
       type: 'date',
       required: true,
     },

@@ -3,7 +3,6 @@ import { notFound } from 'next/navigation'
 import Column from '@/components/layout/flex/column'
 import Link from '@/components/link'
 import Heading from '@/components/heading'
-import Subheading from '@/components/sub-heading'
 import { formatDate } from '@/lib/format'
 import { Gap } from '@/components/layout/gap'
 import { RichText } from '@/components/rich-text'
@@ -16,6 +15,8 @@ import Grid from '@/components/layout/grid/grid'
 import { Size } from '@/components/layout/grid/size'
 import Card from '@/components/card'
 import { linkToHref } from '@/fields/link'
+import { getAcademicYear } from '@/lib/date'
+import Subtitle from '@/components/sub-title'
 
 const getPostCached = cache(getPost)
 
@@ -52,7 +53,7 @@ export default async function PostPage({ params }: Props) {
 
       <Column gap={Gap.NONE}>
         <Heading>{post.title ?? "Titel"}</Heading>
-        <Subheading>{post.date ? formatDate(new Date(post.date)) : "Datum"}</Subheading>
+        <Subtitle>{post.date ? `${formatDate(new Date(post.date))} (Chirojaar ${getAcademicYear(new Date(post.date))})` : "Datum"}</Subtitle>
       </Column>
 
       <RichText data={post.content} />
@@ -75,7 +76,7 @@ export default async function PostPage({ params }: Props) {
           })}
         </Grid>
       ) : (
-        <Image src={image.url} alt={image.alt} height={Height.LARGE} />
+        <Image src={image.url} alt={image.alt} height={Height.EXTRA_LARGE} />
       )}
     </Column>
   )

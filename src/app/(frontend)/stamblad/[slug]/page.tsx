@@ -6,7 +6,6 @@ import { Gap } from '@/components/layout/gap'
 import Link from '@/components/link'
 import { Item, List } from '@/components/list'
 import { RichText } from '@/components/rich-text'
-import Subheading from '@/components/sub-heading'
 import Subtitle from '@/components/sub-title'
 import Title from '@/components/title'
 import { hasRichTextContent } from '@/fields/editor'
@@ -61,7 +60,7 @@ export default async function ProgramPage({ params }: Props) {
 
       <Column gap={Gap.NONE}>
         <Heading>Stamblad</Heading>
-        <Subheading>{program.title ?? "Titel"}</Subheading>
+        <Subtitle>{program.title ?? "Titel"}</Subtitle>
       </Column>
 
       <Image src={image.url} alt={image.alt} height={Height.LARGE} />

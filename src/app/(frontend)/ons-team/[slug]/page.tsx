@@ -4,9 +4,9 @@ import Column from '@/components/layout/flex/column'
 import { Gap } from '@/components/layout/gap'
 import Link from '@/components/link'
 import { Item, List } from '@/components/list'
-import Subheading from '@/components/sub-heading'
+import Subtitle from '@/components/sub-title'
 import Text from '@/components/text'
-import { getAge } from '@/lib/format'
+import { formatAge } from '@/lib/format'
 import { slugify } from '@/lib/slugify'
 import { getGroup } from '@/repositories/groups'
 import { getImage } from '@/repositories/images'
@@ -45,9 +45,9 @@ export default async function GroupPage({ params }: Props) {
 
       <Column gap={Gap.NONE}>
         <Heading>{group.title}</Heading>
-        <Subheading>
+        <Subtitle>
           {group.minAge ?? '?'} tot {group.maxAge ?? '?'} jaar
-        </Subheading>
+        </Subtitle>
       </Column>
 
       {!group.supervisors ||
@@ -58,7 +58,7 @@ export default async function GroupPage({ params }: Props) {
           {group.supervisors.map(async (supervisor, index) => {
             const image = await getImage(supervisor.image);
             const yearsSupervisor = supervisor.history && supervisor.history.length > 0 ? supervisor.history.length + 1 : 0;
-            const yearsHeadSupervisor = supervisor.headSupervisorSince ? getAge(new Date(supervisor.headSupervisorSince)) + 1 : 0;
+            const yearsHeadSupervisor = supervisor.headSupervisorSince ? formatAge(new Date(supervisor.headSupervisorSince)) + 1 : 0;
 
             return (
               <MinimalElement
@@ -79,7 +79,7 @@ export default async function GroupPage({ params }: Props) {
                   <Item>
                     <strong className="font-bold">Leeftijd:</strong>{' '}
                     {supervisor.birthDate
-                      ? `${getAge(new Date(supervisor.birthDate))} jaar`
+                      ? `${formatAge(new Date(supervisor.birthDate))} jaar`
                       : 'Leeftijd'}
                   </Item>
                   {supervisor.isHeadSupervisor && (

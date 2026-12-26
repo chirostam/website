@@ -11,14 +11,7 @@ import {
   OrderedListFeature,
   UnorderedListFeature,
 } from '@payloadcms/richtext-lexical'
-import type { Block, GlobalConfig } from 'payload'
-
-const ActivityLinkBlock: Block = {
-  slug: 'activityLink',
-  labels: { singular: 'Link', plural: 'Links' },
-  admin: { disableBlockName: true },
-  fields: LinkFields,
-}
+import type { GlobalConfig } from 'payload'
 
 export const HomePageGlobal: GlobalConfig = {
   slug: 'homePage',
@@ -166,9 +159,9 @@ export const HomePageGlobal: GlobalConfig = {
           admin: {
             description: 'Link naar het formulier of een relevante pagina',
           },
-          type: 'blocks',
+          type: 'array',
           maxRows: 1,
-          blocks: [ActivityLinkBlock],
+          fields: LinkFields,
         },
       ],
     },
