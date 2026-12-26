@@ -6,7 +6,7 @@ import Text from '@/components/text'
 import Link from '@/components/link'
 import { Metadata } from 'next'
 import { RichText } from '@/components/rich-text'
-import { displayUrl, formatDate } from '@/lib/format'
+import { formatDate } from '@/lib/format'
 
 export const metadata: Metadata = { title: 'Algemene voorwaarden' }
 
@@ -43,7 +43,7 @@ export default async function TermsAndConditionsPage() {
           <Text>
             <strong className='font-bold'>Website:</strong>{' '}
             <Link href={page.identity.website} target='_blank'>
-              {displayUrl(page.identity.website)}
+              {page.identity.website}
             </Link>
           </Text>
         )}

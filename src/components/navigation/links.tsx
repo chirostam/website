@@ -41,7 +41,7 @@ export default function NavigationLinks() {
 
       <li key={`navigation-link-portal`}>
         <a
-          href="https://inschrijven.chirostam.com"
+          href="https://inschrijven.chirostam.com/leden"
           target="_blank"
           className="font-bold px-1.5 py-0.5 transition-colors duration-75 rounded-md cursor-pointer select-none decoration-2 decoration-dotted text-slate-600 hover:underline"
         >
