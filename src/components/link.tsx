@@ -9,7 +9,7 @@ interface Props {
 
 export default function Link(props: Props) {
   const className =
-    'font-bold text-slate-500 hover:text-slate-600 underline decoration-2 decoration-dotted transition-colors duration-75 select-none cursor-pointer'
+    'font-bold text-slate-500 hover:text-slate-600 underline decoration-2 decoration-dotted transition-colors duration-75 cursor-pointer'
 
   if (props.href.includes('http')) {
     return (

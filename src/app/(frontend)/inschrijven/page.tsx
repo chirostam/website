@@ -15,7 +15,7 @@ import { Header } from '@/components/table/header'
 import { Cell } from '@/components/table/cell'
 import { Row } from '@/components/table/row'
 import { Width } from '@/components/table/width'
-import { displayUrl } from '@/lib/format'
+import Link from '@/components/link'
 
 export const metadata: Metadata = { title: 'Inschrijven' }
 
@@ -37,7 +37,7 @@ export default async function RegisterPage() {
                 <Card
                   key={`link-card-${index}`}
                   title={link.title}
-                  description={displayUrl(href)}
+                  description={href}
                   href={href}
                   image={{ src: image.url, alt: image.alt }}
                 />
@@ -86,7 +86,7 @@ export default async function RegisterPage() {
                 <Card
                   key={`link-card-${index}`}
                   title={link.title}
-                  description={displayUrl(href)}
+                  description={href}
                   href={href}
                   image={{ src: image.url, alt: image.alt }}
                 />
@@ -125,6 +125,8 @@ export default async function RegisterPage() {
                 ))}
           </tbody>
         </table>
+
+        <Text>Nieuwe speelkledij, truien en andere Chirospullen kan je vinden in <Link href='https://www.debanier.be/' target='_blank'>De Banier</Link>.</Text>
       </Element>
     </>
   )

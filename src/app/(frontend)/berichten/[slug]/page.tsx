@@ -4,7 +4,7 @@ import Column from '@/components/layout/flex/column'
 import Link from '@/components/link'
 import Heading from '@/components/heading'
 import Subheading from '@/components/sub-heading'
-import { displayUrl, formatDate } from '@/lib/format'
+import { formatDate } from '@/lib/format'
 import { Gap } from '@/components/layout/gap'
 import { RichText } from '@/components/rich-text'
 import Image from '@/components/image'
@@ -67,7 +67,7 @@ export default async function PostPage({ params }: Props) {
               <Card
                 key={`link-card-${index}`}
                 title={link.title ?? "Titel"}
-                description={displayUrl(href) ?? "URL"}
+                description={href ?? "URL"}
                 href={href ?? "#"}
                 image={{ src: image.url, alt: image.alt }}
               />
