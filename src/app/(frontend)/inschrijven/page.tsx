@@ -15,6 +15,7 @@ import { Header } from '@/components/table/header'
 import { Cell } from '@/components/table/cell'
 import { Row } from '@/components/table/row'
 import { Width } from '@/components/table/width'
+import Link from '@/components/link'
 
 export const metadata: Metadata = { title: 'Inschrijven' }
 
@@ -124,6 +125,8 @@ export default async function RegisterPage() {
                 ))}
           </tbody>
         </table>
+
+        <Text>Nieuwe speelkledij, truien en andere Chirospullen kan je vinden in <Link href='https://www.debanier.be/' target='_blank'>De Banier</Link>.</Text>
       </Element>
     </>
   )
