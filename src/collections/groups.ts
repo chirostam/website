@@ -55,6 +55,7 @@ export const GroupsCollection: CollectionConfig = {
       required: true,
       admin: {
         readOnly: true,
+        hidden: true,
       },
       hooks: {
         beforeChange: [

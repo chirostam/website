@@ -198,7 +198,7 @@ export interface Post {
   links?:
     | {
         title: string;
-        type: 'internal' | 'external' | 'email' | 'phone';
+        type: 'internal' | 'post' | 'external' | 'email' | 'phone';
         page?:
           | (
               | '/'
@@ -210,6 +210,7 @@ export interface Post {
               | '/algemene-voorwaarden'
             )
           | null;
+        post?: (string | null) | Post;
         /**
          * Optioneel: scrol naar een onderdeel van de pagina, bv. #onze-werking
          */
@@ -517,6 +518,7 @@ export interface PostsSelect<T extends boolean = true> {
         title?: T;
         type?: T;
         page?: T;
+        post?: T;
         anchor?: T;
         url?: T;
         email?: T;
@@ -1061,7 +1063,7 @@ export interface HomePage {
     links?:
       | {
           title: string;
-          type: 'internal' | 'external' | 'email' | 'phone';
+          type: 'internal' | 'post' | 'external' | 'email' | 'phone';
           page?:
             | (
                 | '/'
@@ -1073,6 +1075,7 @@ export interface HomePage {
                 | '/algemene-voorwaarden'
               )
             | null;
+          post?: (string | null) | Post;
           /**
            * Optioneel: scrol naar een onderdeel van de pagina, bv. #onze-werking
            */
@@ -1126,7 +1129,7 @@ export interface HomePage {
         link?:
           | {
               title: string;
-              type: 'internal' | 'external' | 'email' | 'phone';
+              type: 'internal' | 'post' | 'external' | 'email' | 'phone';
               page?:
                 | (
                     | '/'
@@ -1138,6 +1141,7 @@ export interface HomePage {
                     | '/algemene-voorwaarden'
                   )
                 | null;
+              post?: (string | null) | Post;
               /**
                * Optioneel: scrol naar een onderdeel van de pagina, bv. #onze-werking
                */
@@ -1152,8 +1156,6 @@ export interface HomePage {
                */
               phone?: string | null;
               id?: string | null;
-              blockName?: string | null;
-              blockType: 'activityLink';
             }[]
           | null;
         id?: string | null;
@@ -1223,7 +1225,7 @@ export interface RegisterPage {
     links?:
       | {
           title: string;
-          type: 'internal' | 'external' | 'email' | 'phone';
+          type: 'internal' | 'post' | 'external' | 'email' | 'phone';
           page?:
             | (
                 | '/'
@@ -1235,6 +1237,7 @@ export interface RegisterPage {
                 | '/algemene-voorwaarden'
               )
             | null;
+          post?: (string | null) | Post;
           /**
            * Optioneel: scrol naar een onderdeel van de pagina, bv. #onze-werking
            */
@@ -1280,7 +1283,7 @@ export interface RegisterPage {
     links?:
       | {
           title: string;
-          type: 'internal' | 'external' | 'email' | 'phone';
+          type: 'internal' | 'post' | 'external' | 'email' | 'phone';
           page?:
             | (
                 | '/'
@@ -1292,6 +1295,7 @@ export interface RegisterPage {
                 | '/algemene-voorwaarden'
               )
             | null;
+          post?: (string | null) | Post;
           /**
            * Optioneel: scrol naar een onderdeel van de pagina, bv. #onze-werking
            */
@@ -1534,6 +1538,7 @@ export interface HomePageSelect<T extends boolean = true> {
               title?: T;
               type?: T;
               page?: T;
+              post?: T;
               anchor?: T;
               url?: T;
               email?: T;
@@ -1557,19 +1562,15 @@ export interface HomePageSelect<T extends boolean = true> {
         link?:
           | T
           | {
-              activityLink?:
-                | T
-                | {
-                    title?: T;
-                    type?: T;
-                    page?: T;
-                    anchor?: T;
-                    url?: T;
-                    email?: T;
-                    phone?: T;
-                    id?: T;
-                    blockName?: T;
-                  };
+              title?: T;
+              type?: T;
+              page?: T;
+              post?: T;
+              anchor?: T;
+              url?: T;
+              email?: T;
+              phone?: T;
+              id?: T;
             };
         id?: T;
       };
@@ -1609,6 +1610,7 @@ export interface RegisterPageSelect<T extends boolean = true> {
               title?: T;
               type?: T;
               page?: T;
+              post?: T;
               anchor?: T;
               url?: T;
               email?: T;
@@ -1634,6 +1636,7 @@ export interface RegisterPageSelect<T extends boolean = true> {
               title?: T;
               type?: T;
               page?: T;
+              post?: T;
               anchor?: T;
               url?: T;
               email?: T;

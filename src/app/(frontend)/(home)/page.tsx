@@ -8,7 +8,6 @@ import { Gap } from '@/components/layout/gap'
 import Grid from '@/components/layout/grid/grid'
 import { Size } from '@/components/layout/grid/size'
 import Link from '@/components/link'
-import Subheading from '@/components/sub-heading'
 import Text from '@/components/text'
 import { linkToHref } from '@/fields/link'
 import { formatDate, formatDates } from '@/lib/format'
@@ -19,6 +18,7 @@ import { getPage } from '@/repositories/pages'
 import { getLatestPosts } from '@/repositories/posts'
 import { RichText } from '@/components/rich-text'
 import Card from '@/components/card'
+import Subtitle from '@/components/sub-title'
 
 export default async function HomePage() {
   const page = (await getPage(Page.HOME)) as HomePageType
@@ -43,7 +43,7 @@ export default async function HomePage() {
 
       <Column gap={Gap.SMALL}>
         <Column>
-          <Subheading>Berichten</Subheading>
+          <Subtitle>Berichten</Subtitle>
           <Heading>Laatste nieuwtjes</Heading>
 
           <Column gap={Gap.LARGE}>
@@ -84,7 +84,7 @@ export default async function HomePage() {
 
       <Column gap={Gap.SMALL}>
         <Column>
-          <Subheading>Activiteiten</Subheading>
+          <Subtitle>Activiteiten</Subtitle>
           <Heading>Tijdens dit Chirojaar</Heading>
 
           <Text>
@@ -120,7 +120,7 @@ export default async function HomePage() {
                         <br />
                         <Link
                           href={linkToHref(link[0]) ?? '#'}
-                          target={link[0].type === 'internal' ? '_self' : '_blank'}
+                          target={["internal", "post"].includes(link[0].type) ? '_self' : '_blank'}
                         >
                           {link[0].title ?? 'Link'}
                         </Link>

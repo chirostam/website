@@ -1,4 +1,5 @@
 import { HOUR } from '@/lib/cache'
+import { getAcademicYear } from '@/lib/date'
 import configPromise from '@payload-config'
 import { unstable_cache } from 'next/cache'
 import { getPayload } from 'payload'
@@ -54,10 +55,4 @@ export function getPost(slug: string) {
     ['post', slug],
     { tags: [`post_${slug}`], revalidate: HOUR },
   )()
-}
-
-function getAcademicYear(date: Date): string {
-  const year = date.getFullYear()
-  const month = date.getMonth() + 1
-  return month >= 9 ? `${year}-${year + 1}` : `${year - 1}-${year}`
 }
