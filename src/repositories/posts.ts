@@ -13,6 +13,7 @@ const findPosts = unstable_cache(
       sort: '-date',
       depth: 1,
       pagination: false,
+      select: { content: false },
     })
 
     return docs
@@ -38,21 +39,23 @@ export async function getPosts() {
   )
 }
 
-export function getPost(slug: string) {
+export function getPost(academicYear: string, slug: string) {
   return unstable_cache(
     async () => {
       const payload = await getPayload({ config: configPromise })
 
       const { docs } = await payload.find({
         collection: 'posts',
-        where: { slug: { equals: slug } },
+        where: {
+          and: [{ academicYear: { equals: academicYear } }, { slug: { equals: slug } }],
+        },
         limit: 1,
         depth: 1,
       })
 
       return docs[0] ?? null
     },
-    ['post', slug],
-    { tags: [`post_${slug}`], revalidate: HOUR },
+    ['post', academicYear, slug],
+    { tags: [`post_${academicYear}_${slug}`], revalidate: HOUR },
   )()
 }

@@ -20,7 +20,13 @@ import Link from '@/components/link'
 export const metadata: Metadata = { title: 'Inschrijven' }
 
 export default async function RegisterPage() {
-  const page = (await getPage(Page.REGISTER)) as RegisterPageType
+  const page = (await getPage(Page.REGISTER)) as RegisterPageType;
+  const memberCosts = [...page.register.memberCost].sort(
+    (a, b) => Number(a.amount) - Number(b.amount),
+  )
+  const optionsInOurShop = [...page.uniform.optionsInOurShop].sort(
+    (a, b) => Number(a.amount) - Number(b.amount),
+  )
 
   return (
     <>
@@ -56,8 +62,8 @@ export default async function RegisterPage() {
             </tr>
           </thead>
           <tbody>
-            {page.register.memberCost.length > 0
-              ? page.register.memberCost.map((memberCost, index) => (
+            {memberCosts.length > 0
+              ? memberCosts.map((memberCost, index) => (
                   <Row key={`member-cost-row-${index}`}>
                     <Cell width={Width.HALF_HALF}>{memberCost.purpose}</Cell>
                     <Cell width={Width.HALF_HALF}>€{memberCost.amount}</Cell>
@@ -107,12 +113,12 @@ export default async function RegisterPage() {
             </tr>
           </thead>
           <tbody>
-            {page.uniform.optionsInOurShop.length > 0
-              ? page.uniform.optionsInOurShop.map((optionInOurShop, index) => (
+            {optionsInOurShop.length > 0
+              ? optionsInOurShop.map((optionInOurShop, index) => (
                   <Row key={`uniform-row-${index}`}>
                     <Cell width={Width.HALF_HALF}>
                       {optionInOurShop.name}
-                      {optionInOurShop.secondHand && '(tweedehands)'}
+                      {optionInOurShop.secondHand && ' (tweedehands)'}
                     </Cell>
                     <Cell width={Width.HALF_HALF}>€{optionInOurShop.amount}</Cell>
                   </Row>

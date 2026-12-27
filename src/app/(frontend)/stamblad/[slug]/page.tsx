@@ -1,16 +1,18 @@
+import Card from '@/components/card'
 import Heading from '@/components/heading'
 import Image from '@/components/image'
 import { Height } from '@/components/layout/dimensions'
 import Column from '@/components/layout/flex/column'
 import { Gap } from '@/components/layout/gap'
+import Grid from '@/components/layout/grid/grid'
+import { Size } from '@/components/layout/grid/size'
 import Link from '@/components/link'
 import { Item, List } from '@/components/list'
 import { RichText } from '@/components/rich-text'
 import Subtitle from '@/components/sub-title'
+import Text from '@/components/text'
 import Title from '@/components/title'
-import { hasRichTextContent } from '@/fields/editor'
-import { formatDates } from '@/lib/format'
-import { slugify } from '@/lib/slugify'
+import { formatDate, formatDates } from '@/lib/format'
 import { getImage } from '@/repositories/images'
 import { getProgram } from '@/repositories/program'
 import { getSiteSettings } from '@/repositories/site-settings'
@@ -45,91 +47,84 @@ export default async function ProgramPage({ params }: Props) {
 
   const settings = await getSiteSettings()
   const image = await getImage(settings.programImage)
-
-  const important = program.important
-  const importantDescription = hasRichTextContent(important?.description)
-    ? important?.description
-    : null
-  const importantDates = important?.dates?.length ? important.dates : null
+  const hasImportantDates = program.important?.dates && program.important?.dates.length > 0
+  const importantDates = [...(program.important?.dates ?? [])].sort(
+    (a, b) => new Date(a.startDate).getTime() - new Date(b.startDate).getTime(),
+  )
+  const groups = program.groups
+    .map(({ group }) => group)
+    .filter((group) => typeof group !== 'string')
+    .sort((a, b) => a.minAge - b.minAge)
 
   return (
     <Column gap={Gap.SMALL}>
-      <Link href="/stamblad">
-        ← Stamblad
-      </Link>
+      <Link href="/stamblad">← Stambladen</Link>
 
       <Column gap={Gap.NONE}>
         <Heading>Stamblad</Heading>
-        <Subtitle>{program.title ?? "Titel"}</Subtitle>
+        <Subtitle>{program.title ?? 'Titel'}</Subtitle>
       </Column>
 
       <Image src={image.url} alt={image.alt} height={Height.LARGE} />
 
-      <Column gap={Gap.SMALL}>
-        {(importantDescription || importantDates) && (
-          <Column>
-            <Title>Belangrijk</Title>
-            <Subtitle>Belangrijke informatie, datums en activiteiten</Subtitle>
+      <Column gap={Gap.MEDIUM}>
+        <Column gap={Gap.SMALL}>
+          {(program.important?.description || hasImportantDates) && (
+            <Column>
+              <Title>Belangrijk</Title>
+              <Subtitle>Belangrijke informatie, datums en activiteiten</Subtitle>
 
-            {importantDescription && <RichText data={importantDescription} />}
-          </Column>
-        )}
+              {program.important?.description && <RichText data={program.important.description} />}
+            </Column>
+          )}
 
-        {importantDates && (
-          <List>
-            {importantDates.map((importantDate, index) => {
-              const date = formatDates(
-                importantDate.endDate
-                  ? [new Date(importantDate.startDate), new Date(importantDate.endDate)]
-                  : [new Date(importantDate.startDate)],
-              )
+          {hasImportantDates && (
+            <List>
+              {importantDates.map((importantDate, index) => {
+                const date = formatDates(
+                  importantDate.endDate
+                    ? [new Date(importantDate.startDate), new Date(importantDate.endDate)]
+                    : [new Date(importantDate.startDate)],
+                  (d) => formatDate(d, true),
+                )
+                return (
+                  <Item key={`important-date-${index}`}>
+                    <strong className="font-bold">{date ?? 'Datum'}:</strong>{' '}
+                    {importantDate.title ?? 'Titel'}
+                    {importantDate.description && (
+                      <>
+                        <br />
+                        <p className="italic">{importantDate.description ?? 'Beschrijving'}</p>
+                      </>
+                    )}
+                  </Item>
+                )
+              })}
+            </List>
+          )}
+        </Column>
+
+        {groups.length <= 0 && <Text>Geen afdelingen gevonden...</Text>}
+
+        {groups.length > 0 && (
+          <Grid size={Size.LARGE} gap={Gap.LARGE}>
+            {groups.map(async (group, index) => {
+              if (typeof group === 'string') return null
+              const image = await getImage(group.image)
+
               return (
-                <Item key={`important-date-${index}`}>
-                  {importantDate.title ?? "Titel"}: {date ?? "Datum"}
-                  <br />
-                  <p className="italic">{importantDate.description ?? "Beschrijving"}</p>
-                </Item>
+                <Card
+                  key={`group-${index}`}
+                  title={`Stamblad voor de ${group.title}`}
+                  description={`${group.minAge} tot ${group.maxAge} jaar`}
+                  href={`/stamblad/${program.slug}/${group.slug}`}
+                  image={{ src: image.url, alt: image.alt, height: Height.LARGE }}
+                />
               )
             })}
-          </List>
+          </Grid>
         )}
       </Column>
-      {program.groups.length > 0 &&
-        program.groups.map((group, index) => {
-          if (typeof group.group === 'string') return null
-
-          return (
-            <Column key={`program-group-${index}`}>
-              <Title>{group.group.title ?? "Titel"}</Title>
-              <Subtitle>
-                Programma en planning voor de {group.group.title ?? "Afdeling"}
-              </Subtitle>
-
-              {group.description && <RichText data={group.description} />}
-              {group.activities.length > 0 && (
-                <List>
-                  {group.activities.map((activity, index) => {
-                    if (typeof group.group === 'string') return null
-
-                    const date = formatDates(
-                      activity.endDate
-                        ? [new Date(activity.startDate), new Date(activity.endDate)]
-                        : [new Date(activity.startDate)],
-                    )
-
-                    return (
-                      <Item key={`${slugify(group.group.title ?? "Titel")}-activity-${index}`}>
-                        {activity.title ?? "Titel"}: {date ?? "Datum"}
-                        <br />
-                        <p className="italic">{activity.description ?? "Beschrijving"}</p>
-                      </Item>
-                    )
-                  })}
-                </List>
-              )}
-            </Column>
-          )
-        })}
     </Column>
   )
 }

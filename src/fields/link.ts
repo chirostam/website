@@ -138,7 +138,7 @@ export const linkToHref = (link: LinkValue): string => {
       return `${link.page ?? '/'}${link.anchor ?? ''}`
     case 'post': {
       if (!link.post || typeof link.post !== 'object') return '#'
-      return `/berichten/${link.post.slug}`
+      return `/berichten/${link.post.academicYear}/${link.post.slug}`
     }
     case 'external':
       return link.url ?? '#'

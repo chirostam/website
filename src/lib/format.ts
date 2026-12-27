@@ -1,11 +1,28 @@
-import { Month } from "@/lib/date"
+import { Day, Month } from '@/lib/date'
 
-export function formatDate(date: Date): string {
+export function formatDate(date: Date, addWeekDay: boolean = false): string {
+  const weekDay = Object.values(Day)[(date.getDay() + 6) % 7]
   const day = date.getDate()
   const month = Object.values(Month)[date.getMonth()]
   const year = date.getFullYear()
 
-  return `${day} ${month} ${year}`
+  return `${addWeekDay ? `${weekDay} ` : ""}${day} ${month} ${year}`
+}
+
+export function formatDateShort(date: Date, addWeekDay: boolean = false): string {
+  const weekDay = Object.values(Day)[(date.getDay() + 6) % 7]
+  const day = String(date.getDate()).padStart(2, '0')
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const year = String(date.getFullYear()).slice(-2)
+
+  return `${addWeekDay ? `${weekDay} ` : ""}${day}/${month}/${year}`
+}
+
+export function formatDates(dates: Date[], format: (date: Date) => string = formatDate) {
+  const f = dates.map((date) => format(date))
+
+  if (f.length === 2) return `${f[0]} tot ${f[1]}`
+  return formatList(f)
 }
 
 export function formatAge(date: Date): number {
@@ -15,17 +32,6 @@ export function formatAge(date: Date): number {
 
   if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < date.getDate())) age--
   return age
-}
-
-export function formatDates(dates: Date[]) {
-  const f = dates.map(formatDate)
-  return f.length === 0
-    ? ''
-    : f.length === 1
-      ? f[0]
-      : f.length === 2
-        ? `${f[0]} tot ${f[1]}`
-        : `${f.slice(0, -1).join(', ')} en ${f[f.length - 1]}`
 }
 
 export function formatList(items: string[]) {

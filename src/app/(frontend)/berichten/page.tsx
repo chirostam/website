@@ -38,7 +38,7 @@ export default async function PostsPage() {
                       key={`post-${index}`}
                       title={post.title ?? "Titel"}
                       description={formatDate(new Date(post.date ?? Date.now()))}
-                      href={`/berichten/${post.slug}`}
+                      href={`/berichten/${post.academicYear}/${post.slug}`}
                       image={{ src: image.url, alt: image.alt }}
                     />
                   )

@@ -1,1 +1,5 @@
 @import "tailwindcss" source("../../");
+
+html:has(dialog[data-scroll-lock][open]) {
+  overflow: hidden;
+}
