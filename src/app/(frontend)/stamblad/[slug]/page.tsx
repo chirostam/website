@@ -11,7 +11,8 @@ import { Item, List } from '@/components/list'
 import { RichText } from '@/components/rich-text'
 import Subtitle from '@/components/sub-title'
 import Text from '@/components/text'
-import { formatDate, formatDates, formatDateShort } from '@/lib/format'
+import Title from '@/components/title'
+import { formatDate, formatDates } from '@/lib/format'
 import { getImage } from '@/repositories/images'
 import { getProgram } from '@/repositories/program'
 import { getSiteSettings } from '@/repositories/site-settings'
@@ -50,6 +51,10 @@ export default async function ProgramPage({ params }: Props) {
   const importantDates = [...(program.important?.dates ?? [])].sort(
     (a, b) => new Date(a.startDate).getTime() - new Date(b.startDate).getTime(),
   )
+  const groups = program.groups
+    .map(({ group }) => group)
+    .filter((group) => typeof group !== 'string')
+    .sort((a, b) => a.minAge - b.minAge)
 
   return (
     <Column gap={Gap.SMALL}>
@@ -64,7 +69,14 @@ export default async function ProgramPage({ params }: Props) {
 
       <Column gap={Gap.MEDIUM}>
         <Column gap={Gap.SMALL}>
-          {program.important?.description && <RichText data={program.important.description} />}
+          {(program.important?.description || hasImportantDates) && (
+            <Column>
+              <Title>Belangrijk</Title>
+              <Subtitle>Belangrijke informatie, datums en activiteiten</Subtitle>
+
+              {program.important?.description && <RichText data={program.important.description} />}
+            </Column>
+          )}
 
           {hasImportantDates && (
             <List>
@@ -77,7 +89,8 @@ export default async function ProgramPage({ params }: Props) {
                 )
                 return (
                   <Item key={`important-date-${index}`}>
-                    <strong className="font-bold">{date ?? 'Datum'}:</strong>{" "}{importantDate.title ?? 'Titel'}:
+                    <strong className="font-bold">{date ?? 'Datum'}:</strong>{' '}
+                    {importantDate.title ?? 'Titel'}
                     {importantDate.description && (
                       <>
                         <br />
@@ -91,20 +104,20 @@ export default async function ProgramPage({ params }: Props) {
           )}
         </Column>
 
-        {program.groups.length <= 0 && <Text>Geen afdelingen gevonden...</Text>}
+        {groups.length <= 0 && <Text>Geen afdelingen gevonden...</Text>}
 
-        {program.groups.length > 0 && (
+        {groups.length > 0 && (
           <Grid size={Size.LARGE} gap={Gap.LARGE}>
-            {program.groups.map(async (group, index) => {
-              if (typeof group.group === 'string') return null
-              const image = await getImage(group.group.image)
+            {groups.map(async (group, index) => {
+              if (typeof group === 'string') return null
+              const image = await getImage(group.image)
 
               return (
                 <Card
                   key={`group-${index}`}
-                  title={`Stamblad voor de ${group.group.title}`}
-                  description={`${group.group.minAge} tot ${group.group.maxAge} jaar`}
-                  href={`/stamblad/${program.slug}/${group.group.slug}`}
+                  title={`Stamblad voor de ${group.title}`}
+                  description={`${group.minAge} tot ${group.maxAge} jaar`}
+                  href={`/stamblad/${program.slug}/${group.slug}`}
                   image={{ src: image.url, alt: image.alt, height: Height.LARGE }}
                 />
               )

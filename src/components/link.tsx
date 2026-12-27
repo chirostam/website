@@ -7,20 +7,20 @@ interface Props {
   children: React.ReactNode
 }
 
-export default function Link(props: Props) {
-  const className =
-    'font-bold text-slate-500 hover:text-slate-600 underline decoration-2 decoration-dotted transition-colors duration-75 cursor-pointer'
+const LinkClassName =
+  'font-bold text-slate-500 hover:text-slate-600 underline decoration-2 decoration-dotted transition-colors duration-75 cursor-pointer'
 
+export default function Link(props: Props) {
   if (props.href.includes('http')) {
     return (
-      <a href={props.href} target={props.target ?? '_self'} className={className}>
+      <a href={props.href} target={props.target ?? '_self'} className={LinkClassName}>
         {props.children}
       </a>
     )
   }
 
   return (
-    <NextLink href={props.href} target={props.target ?? '_self'} className={className}>
+    <NextLink href={props.href} target={props.target ?? '_self'} className={LinkClassName}>
       {props.children}
     </NextLink>
   )
