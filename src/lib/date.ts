@@ -20,3 +20,13 @@ export enum Month {
   NOVEMBER = 'november',
   DECEMBER = 'december',
 }
+
+export enum Day {
+  MONDAY = 'maandag',
+  TUESDAY = 'dinsdag',
+  WEDNESDAY = 'woensdag',
+  THURSDAY = 'donderdag',
+  FRIDAY = 'vrijdag',
+  SATURDAY = 'zaterdag',
+  SUNDAY = 'zondag',
+}

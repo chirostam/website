@@ -58,8 +58,12 @@ export default async function HomePage() {
                     <Card
                       key={`post-${index}`}
                       title={post.title ?? 'Titel'}
-                      description={formatDate(new Date(post.date) ?? new Date())}
-                      href={`/berichten/${post.slug}`}
+                      description={
+                        post.date
+                          ? `${formatDate(new Date(post.date))} (Chirojaar ${post.academicYear})`
+                          : 'Datum'
+                      }
+                      href={`/berichten/${post.academicYear}/${post.slug}`}
                       image={{ src: image.url, alt: image.alt }}
                     />
                   )
@@ -69,9 +73,7 @@ export default async function HomePage() {
 
             {posts.length > 0 && (
               <Column align={Align.CENTER}>
-                <Link href="/berichten">
-                  Lees hier alle berichten
-                </Link>
+                <Link href="/berichten">Lees hier alle berichten</Link>
               </Column>
             )}
           </Column>
@@ -120,7 +122,7 @@ export default async function HomePage() {
                         <br />
                         <Link
                           href={linkToHref(link[0]) ?? '#'}
-                          target={["internal", "post"].includes(link[0].type) ? '_self' : '_blank'}
+                          target={['internal', 'post'].includes(link[0].type) ? '_self' : '_blank'}
                         >
                           {link[0].title ?? 'Link'}
                         </Link>

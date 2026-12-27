@@ -1,6 +1,13 @@
 import { revalidateTag } from 'next/cache'
 import type { CollectionAfterChangeHook, CollectionAfterDeleteHook } from 'payload'
 
+const postTag = (academicYear: string, slug: string) =>
+  `post_${academicYear}_${slug}`
+
+function revalidatePost(academicYear: string, slug: string) {
+  revalidateTag(postTag(academicYear, slug), "max")
+}
+
 export const RevalidatePostsAfterChange: CollectionAfterChangeHook = ({
   doc,
   previousDoc,
@@ -8,12 +15,15 @@ export const RevalidatePostsAfterChange: CollectionAfterChangeHook = ({
 }) => {
   if (context.disableRevalidate) return doc
 
-  payload.logger.info('Revalidating posts / post_' + doc.slug)
-  revalidateTag('posts', 'max')
-  revalidateTag(`post_${doc.slug}`, 'max')
+  payload.logger.info(`Revalidating posts / ${postTag(doc.academicYear, doc.slug)}`)
+  revalidateTag('posts', "max")
+  revalidatePost(doc.academicYear, doc.slug)
 
-  if (previousDoc?.slug && previousDoc.slug !== doc.slug)
-    revalidateTag(`post_${previousDoc.slug}`, 'max')
+  const moved =
+    previousDoc?.slug &&
+    (previousDoc.slug !== doc.slug || previousDoc.academicYear !== doc.academicYear)
+
+  if (moved) revalidatePost(previousDoc.academicYear, previousDoc.slug)
 
   return doc
 }
@@ -24,9 +34,9 @@ export const RevalidatePostsAfterDelete: CollectionAfterDeleteHook = ({
 }) => {
   if (context.disableRevalidate) return doc
 
-  payload.logger.info('Revalidating posts / post_' + doc.slug)
+  payload.logger.info(`Revalidating posts / ${postTag(doc.academicYear, doc.slug)}`)
   revalidateTag('posts', 'max')
-  revalidateTag(`post_${doc.slug}`, 'max')
+  revalidatePost(doc.academicYear, doc.slug)
 
   return doc
 }

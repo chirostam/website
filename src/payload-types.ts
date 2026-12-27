@@ -192,6 +192,7 @@ export interface Media {
 export interface Post {
   id: string;
   title: string;
+  academicYear: string;
   slug: string;
   date: string;
   image: string | Media;
@@ -509,6 +510,7 @@ export interface MediaSelect<T extends boolean = true> {
  */
 export interface PostsSelect<T extends boolean = true> {
   title?: T;
+  academicYear?: T;
   slug?: T;
   date?: T;
   image?: T;

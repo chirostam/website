@@ -1,4 +1,5 @@
 import { HOUR } from '@/lib/cache'
+import { Group } from '@/payload-types'
 import configPromise from '@payload-config'
 import { unstable_cache } from 'next/cache'
 import { getPayload } from 'payload'
@@ -45,4 +46,16 @@ export function getProgram(slug: string) {
     ['program', slug],
     { tags: [`program_${slug}`], revalidate: HOUR },
   )()
+}
+
+export async function getProgramForGroup(programSlug: string, groupSlug: string) {
+  const program = await getProgram(programSlug)
+  if (!program) return null
+
+  const { groups, ...rest } = program
+  const group = groups?.find(
+    ({ group }) => typeof group === 'object' && group?.slug === groupSlug,
+  )
+
+  return group ? { ...rest, group } : null
 }

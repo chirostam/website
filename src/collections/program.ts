@@ -11,7 +11,8 @@ import {
   OrderedListFeature,
   UnorderedListFeature,
 } from '@payloadcms/richtext-lexical'
-import type { CollectionConfig, Field } from 'payload'
+import type { ArrayFieldValidation, CollectionConfig, Field } from 'payload'
+import { array } from 'payload/shared'
 
 const currentYear = new Date().getFullYear()
 
@@ -27,11 +28,32 @@ type Period = { month?: string; year?: string }
 const periodKey = (p: Period) =>
   `${p.year ?? '0000'}-${String(Math.max(monthOrder.indexOf(p.month ?? ''), 0)).padStart(2, '0')}`
 
+const validatePeriods: ArrayFieldValidation = async (value, options) => {
+  const result = await array(value, options)
+  if (result !== true) return result
+
+  const { title } = options.data as { title?: string }
+  if (!title) return true
+
+  const { totalDocs } = await options.req.payload.count({
+    collection: 'programs',
+    where: {
+      and: [
+        { slug: { equals: slugify(title) } },
+        ...(options.id ? [{ id: { not_equals: options.id } }] : []),
+      ],
+    },
+    req: options.req,
+  })
+
+  return totalDocs === 0 || 'Er bestaat al een Stamblad voor deze periode(s).'
+}
+
 const ActivityFields: Field[] = [
   {
     name: 'title',
     label: 'Titel',
-    admin: { placeholder: "Title van de activiteit" },
+    admin: { placeholder: 'Title van de activiteit' },
     type: 'text',
     required: true,
     minLength: 2,
@@ -56,7 +78,7 @@ const ActivityFields: Field[] = [
   {
     name: 'description',
     label: 'Beschrijving',
-    admin: { placeholder: "Beschrijving van de activiteit" },
+    admin: { placeholder: 'Beschrijving van de activiteit' },
     type: 'textarea',
     minLength: 8,
     maxLength: 128,
@@ -112,9 +134,10 @@ export const ProgramCollection: CollectionConfig = {
       label: 'Slug',
       type: 'text',
       required: true,
+      unique: true,
       admin: {
         readOnly: true,
-        hidden: true
+        hidden: true,
       },
       hooks: {
         beforeChange: [
@@ -169,6 +192,7 @@ export const ProgramCollection: CollectionConfig = {
           ],
         },
       ],
+      validate: validatePeriods,
     },
     {
       name: 'important',

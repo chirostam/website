@@ -1,4 +1,4 @@
-import type { CollectionConfig } from 'payload'
+import type { CollectionConfig, TextFieldSingleValidation } from 'payload'
 import { Group } from '@/lib/groups'
 import { createEditor, linkFeature } from '@/fields/editor'
 import {
@@ -14,6 +14,31 @@ import { Role } from '@/lib/roles'
 import { RevalidatePostsAfterChange, RevalidatePostsAfterDelete } from '@/revalidate/posts'
 import { LinkFields } from '@/fields/link'
 import { getAcademicYear } from '@/lib/date'
+import { text } from 'payload/shared'
+
+const validateUniqueTitle: TextFieldSingleValidation = async (value, options) => {
+  const result = text(value, options)
+  if (result !== true) return result
+
+  const { data, id, req } = options
+  const date = (data as { date?: string })?.date
+
+  if (!value || !date || !req.payload) return true
+
+  const { totalDocs } = await req.payload.count({
+    collection: 'posts',
+    where: {
+      and: [
+        { academicYear: { equals: getAcademicYear(new Date(date)) } },
+        { slug: { equals: slugify(value) } },
+        ...(id ? [{ id: { not_equals: id } }] : []),
+      ],
+    },
+    req,
+  })
+
+  return totalDocs === 0 || 'Er bestaat al een bericht met deze titel in dit Chirojaar.'
+}
 
 export const PostsCollection: CollectionConfig = {
   slug: 'posts',
@@ -35,34 +60,42 @@ export const PostsCollection: CollectionConfig = {
     afterChange: [RevalidatePostsAfterChange],
     afterDelete: [RevalidatePostsAfterDelete],
   },
+  indexes: [{ fields: ['academicYear', 'slug'], unique: true }],
   fields: [
     {
       name: 'title',
       label: 'Titel',
-      admin: { placeholder: 'Title van het bericht' },
+      admin: { placeholder: 'Titel van het bericht' },
       type: 'text',
       required: true,
+      validate: validateUniqueTitle
+    },
+    {
+      name: 'academicYear',
+      label: 'Chirojaar',
+      type: 'text',
+      required: true,
+      index: true,
+      admin: { readOnly: true, hidden: true },
+      hooks: {
+        beforeValidate: [
+          ({ value, data, originalDoc }) => {
+            const date = data?.date ?? originalDoc?.date
+            return date ? getAcademicYear(new Date(date)) : value
+          },
+        ],
+      },
     },
     {
       name: 'slug',
-      label: 'Slug',
       type: 'text',
       required: true,
-      admin: {
-        readOnly: true,
-        hidden: true,
-      },
+      admin: { readOnly: true, hidden: true },
       hooks: {
-        beforeChange: [
-          ({ value, data }) => {
-            if (
-              !data?.title ||
-              typeof data?.title !== 'string' ||
-              !data?.date ||
-              typeof data?.date !== 'string'
-            )
-              return value
-            return slugify(`${data.title}-${getAcademicYear(new Date(data.date))}`)
+        beforeValidate: [
+          ({ value, data, originalDoc }) => {
+            const title = data?.title ?? originalDoc?.title
+            return title ? slugify(title) : value
           },
         ],
       },
