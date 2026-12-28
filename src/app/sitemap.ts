@@ -1,24 +1,48 @@
 export const dynamic = 'force-dynamic'
 import type { MetadataRoute } from 'next'
-import { INTERNAL_PAGES, PAGES, Page } from '@/lib/pages' // adjust path
+import { INTERNAL_PAGES, PAGES, Page } from '@/lib/pages'
 import { getGroups } from '@/repositories/groups'
-import { getLatestProgram, getPreviousProgram } from '@/repositories/program'
+import { getAvailableProgram, getRecentProgramSlugs } from '@/repositories/program'
 import { getPosts } from '@/repositories/posts'
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://chirostam.com'
 const POSTS_PATH = '/berichten'
 
+async function getProgramPages(): Promise<MetadataRoute.Sitemap> {
+  const slugs = await getRecentProgramSlugs()
+  const programs = await Promise.all(slugs.map((slug) => getAvailableProgram(slug)))
+
+  return programs.flatMap((available) => {
+    if (!available) return []
+
+    const { program } = available
+    const url = `${BASE_URL}${PAGES[Page.PROGRAM].value}/${program.slug}`
+    const groupUrls = (program.groups ?? []).flatMap(({ group }) =>
+      typeof group === 'object' && group ? [`${url}/${group.slug}`] : [],
+    )
+
+    return [url, ...groupUrls].map((pageUrl) => ({
+      url: pageUrl,
+      lastModified: new Date(program.updatedAt),
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    }))
+  })
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [groups, latestProgram, previousProgram, postsByYear] = await Promise.all([
+  const [groups, programPages, postsByYear] = await Promise.all([
     getGroups(),
-    getLatestProgram(),
-    getPreviousProgram(),
+    getProgramPages(),
     getPosts(),
   ])
 
   const posts = Object.values(postsByYear).flat()
 
-  const staticPages: MetadataRoute.Sitemap = INTERNAL_PAGES.map((page) => ({
+  // /stamblad only redirects, so it's left out
+  const staticPages: MetadataRoute.Sitemap = INTERNAL_PAGES.filter(
+    (page) => page !== PAGES[Page.PROGRAM],
+  ).map((page) => ({
     url: new URL(page.value, BASE_URL).toString(),
     lastModified: new Date(),
     changeFrequency: page === PAGES[Page.HOME] ? 'weekly' : 'monthly',
@@ -41,15 +65,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }))
 
-  const programPages: MetadataRoute.Sitemap = [latestProgram, previousProgram]
-    .filter((program) => program !== null)
-    .map((program) => ({
-      url: `${BASE_URL}${PAGES[Page.PROGRAM].value}/${program.slug}`,
-      lastModified: new Date(program.updatedAt),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    }))
-
   const postPages: MetadataRoute.Sitemap = posts.map((post) => ({
     url: `${BASE_URL}${POSTS_PATH}/${post.slug}`,
     lastModified: new Date(post.updatedAt),
@@ -57,11 +72,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.5,
   }))
 
-  return [
-    ...staticPages,
-    ...postsIndexPage,
-    ...groupPages,
-    ...programPages,
-    ...postPages,
-  ]
+  return [...staticPages, ...postsIndexPage, ...groupPages, ...programPages, ...postPages]
 }
