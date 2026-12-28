@@ -134,11 +134,17 @@ export const HomePageGlobal: GlobalConfig = {
                   label: 'Datum (start)',
                   type: 'date',
                   required: true,
+                  admin: {
+                    date: { pickerAppearance: 'dayOnly', displayFormat: 'dd/MM/yyyy' },
+                  },
                 },
                 {
                   name: 'endDate',
                   label: 'Datum (einde)',
                   type: 'date',
+                  admin: {
+                    date: { pickerAppearance: 'dayOnly', displayFormat: 'dd/MM/yyyy' },
+                  },
                 },
               ],
             },

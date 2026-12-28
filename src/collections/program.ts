@@ -67,15 +67,20 @@ const ActivityFields: Field[] = [
         label: 'Datum (start)',
         type: 'date',
         required: true,
+        admin: {
+          date: { pickerAppearance: 'dayOnly', displayFormat: 'dd/MM/yyyy' },
+        },
       },
       {
         name: 'endDate',
         label: 'Datum (einde)',
         type: 'date',
+        admin: {
+          date: { pickerAppearance: 'dayOnly', displayFormat: 'dd/MM/yyyy' },
+        },
       },
     ],
-  },
-  {
+  },  {
     name: 'description',
     label: 'Beschrijving',
     admin: { placeholder: 'Beschrijving van de activiteit' },

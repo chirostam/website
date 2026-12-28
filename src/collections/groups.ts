@@ -135,7 +135,10 @@ export const GroupsCollection: CollectionConfig = {
         {
           name: 'birthDate',
           label: 'Geboortedatum',
-          admin: { placeholder: 'Geboortedatum van de leiding' },
+          admin: {
+            placeholder: 'Geboortedatum van de leiding',
+            date: { pickerAppearance: 'dayOnly', displayFormat: 'dd/MM/yyyy' },
+          },
           type: 'date',
           required: true,
         },
@@ -166,6 +169,7 @@ export const GroupsCollection: CollectionConfig = {
           required: true,
           admin: {
             condition: (_, siblingData) => Boolean(siblingData?.isHeadSupervisor),
+            date: { pickerAppearance: 'dayOnly', displayFormat: 'dd/MM/yyyy' },
           },
         },
         {
