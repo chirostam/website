@@ -14,13 +14,13 @@ import Text from '@/components/text'
 import Title from '@/components/title'
 import { formatDate, formatDates } from '@/lib/format'
 import { getImage } from '@/repositories/images'
-import { getProgram } from '@/repositories/program'
+import { getAvailableProgram } from '@/repositories/program'
 import { getSiteSettings } from '@/repositories/site-settings'
 import { Metadata, ResolvingMetadata } from 'next'
 import { notFound } from 'next/navigation'
 import { cache } from 'react'
 
-const getProgramCached = cache(getProgram)
+const getProgramCached = cache(getAvailableProgram)
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -31,7 +31,7 @@ export async function generateMetadata(
   parent: ResolvingMetadata,
 ): Promise<Metadata> {
   const { slug } = await params
-  const program = await getProgramCached(slug)
+  const program = (await getProgramCached(slug))?.program
   const { title: parentTitle } = await parent
   const siteTitle = parentTitle?.absolute
 
@@ -42,8 +42,9 @@ export async function generateMetadata(
 
 export default async function ProgramPage({ params }: Props) {
   const { slug } = await params
-  const program = await getProgramCached(slug)
-  if (!program) notFound()
+  const available = await getProgramCached(slug)
+  if (!available) notFound()
+  const { program, isLatest, latest, previous } = available
 
   const settings = await getSiteSettings()
   const image = await getImage(settings.programImage)
@@ -58,12 +59,27 @@ export default async function ProgramPage({ params }: Props) {
 
   return (
     <Column gap={Gap.SMALL}>
-      <Link href="/stamblad">← Stambladen</Link>
-
       <Column gap={Gap.NONE}>
-        <Heading>Stamblad</Heading>
+        <Heading>{isLatest ? 'Nieuwste' : 'Vorige'} Stamblad</Heading>
         <Subtitle>{program.title ?? 'Titel'}</Subtitle>
       </Column>
+
+      {isLatest && previous && (
+        <Column gap={Gap.NONE}>
+          <Text>
+            Dit is het <strong className="font-bold">nieuwste Stamblad</strong>.{' '}
+            <Link href={`/stamblad/${previous.slug}`}>Klik hier</Link> om het vorige Stamblad (
+            {previous.slug}) te bekijken.
+          </Text>
+          <Text>Alleen de laatste twee Stambladen kunnen bekeken worden.</Text>
+        </Column>
+      )}
+      {!isLatest && (
+        <Text>
+          <Link href={`/stamblad/${latest.slug}`}>Klik hier</Link> om het nieuwste Stamblad (
+          {latest.slug}) te bekijken.
+        </Text>
+      )}
 
       <Image src={image.url} alt={image.alt} height={Height.LARGE} />
 
@@ -104,26 +120,34 @@ export default async function ProgramPage({ params }: Props) {
           )}
         </Column>
 
-        {groups.length <= 0 && <Text>Geen afdelingen gevonden...</Text>}
+        <Column gap={Gap.SMALL}>
+          <Column>
+            <Title>Afdelingen</Title>
+            <Subtitle>Het Stamblad voor {groups.length} { groups.length === 1 ? "afdeling" : "afdelingen"}</Subtitle>
+            <Text>Klik op een afdeling om het Stamblad voor de groep te bekijken.</Text>
+          </Column>
 
-        {groups.length > 0 && (
-          <Grid size={Size.LARGE} gap={Gap.LARGE}>
-            {groups.map(async (group, index) => {
-              if (typeof group === 'string') return null
-              const image = await getImage(group.image)
+          {groups.length <= 0 && <Text>Geen afdelingen gevonden...</Text>}
 
-              return (
-                <Card
-                  key={`group-${index}`}
-                  title={`Stamblad voor de ${group.title}`}
-                  description={`${group.minAge} tot ${group.maxAge} jaar`}
-                  href={`/stamblad/${program.slug}/${group.slug}`}
-                  image={{ src: image.url, alt: image.alt, height: Height.LARGE }}
-                />
-              )
-            })}
-          </Grid>
-        )}
+          {groups.length > 0 && (
+            <Grid size={Size.LARGE} gap={Gap.LARGE}>
+              {groups.map(async (group, index) => {
+                if (typeof group === 'string') return null
+                const image = await getImage(group.image)
+
+                return (
+                  <Card
+                    key={`group-${index}`}
+                    title={`Stamblad voor de ${group.title}`}
+                    description={`${group.minAge} tot ${group.maxAge} jaar`}
+                    href={`/stamblad/${program.slug}/${group.slug}`}
+                    image={{ src: image.url, alt: image.alt, height: Height.LARGE }}
+                  />
+                )
+              })}
+            </Grid>
+          )}
+        </Column>
       </Column>
     </Column>
   )

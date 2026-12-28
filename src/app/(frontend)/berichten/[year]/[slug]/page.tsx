@@ -15,7 +15,6 @@ import Grid from '@/components/layout/grid/grid'
 import { Size } from '@/components/layout/grid/size'
 import Card from '@/components/card'
 import { linkToHref } from '@/fields/link'
-import { getAcademicYear } from '@/lib/date'
 import Subtitle from '@/components/sub-title'
 
 const getPostCached = cache(getPost)

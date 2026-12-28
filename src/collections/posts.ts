@@ -68,7 +68,7 @@ export const PostsCollection: CollectionConfig = {
       admin: { placeholder: 'Titel van het bericht' },
       type: 'text',
       required: true,
-      validate: validateUniqueTitle
+      validate: validateUniqueTitle,
     },
     {
       name: 'academicYear',
@@ -103,7 +103,10 @@ export const PostsCollection: CollectionConfig = {
     {
       name: 'date',
       label: 'Datum',
-      admin: { placeholder: 'Datum van het bericht' },
+      admin: {
+        placeholder: 'Datum van het bericht',
+        date: { pickerAppearance: 'dayOnly', displayFormat: 'dd/MM/yyyy' },
+      },
       type: 'date',
       required: true,
     },

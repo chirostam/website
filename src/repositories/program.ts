@@ -1,10 +1,9 @@
 import { HOUR } from '@/lib/cache'
-import { Group } from '@/payload-types'
 import configPromise from '@payload-config'
 import { unstable_cache } from 'next/cache'
 import { getPayload } from 'payload'
 
-const findRecentPrograms = unstable_cache(
+const getRecentProgramSlugs = unstable_cache(
   async () => {
     const payload = await getPayload({ config: configPromise })
 
@@ -12,24 +11,22 @@ const findRecentPrograms = unstable_cache(
       collection: 'programs',
       sort: '-sortKey',
       limit: 2,
-      depth: 1,
+      depth: 0,
+      pagination: false,
+      select: { slug: true },
     })
 
-    return docs
+    return docs.map((doc) => doc.slug)
   },
-  ['programs'],
+  ['recent-program-slugs'],
   { tags: ['programs'], revalidate: HOUR },
 )
 
-export async function getLatestProgram() {
-  return (await findRecentPrograms())[0] ?? null
+export async function getLatestProgramSlug() {
+  return (await getRecentProgramSlugs())[0] ?? null
 }
 
-export async function getPreviousProgram() {
-  return (await findRecentPrograms())[1] ?? null
-}
-
-export function getProgram(slug: string) {
+function getProgram(slug: string) {
   return unstable_cache(
     async () => {
       const payload = await getPayload({ config: configPromise })
@@ -48,11 +45,21 @@ export function getProgram(slug: string) {
   )()
 }
 
-export async function getProgramForGroup(programSlug: string, groupSlug: string) {
-  const program = await getProgram(programSlug)
+export async function getAvailableProgram(slug: string) {
+  const [latestSlug, previousSlug] = await getRecentProgramSlugs()
+  if (slug !== latestSlug && slug !== previousSlug) return null
+
+  const program = await getProgram(slug)
   if (!program) return null
 
-  const { groups, ...rest } = program
+  return { program, isLatest: slug === latestSlug, latest: { title: "", slug: latestSlug}, previous: {title: "", slug: previousSlug} }
+}
+
+export async function getProgramForGroup(programSlug: string, groupSlug: string) {
+  const available = await getAvailableProgram(programSlug)
+  if (!available) return null
+
+  const { groups, ...rest } = available.program
   const group = groups?.find(
     ({ group }) => typeof group === 'object' && group?.slug === groupSlug,
   )

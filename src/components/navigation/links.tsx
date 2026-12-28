@@ -17,18 +17,26 @@ function isActivePage(currentPath: string, path: string) {
   return pathMatches(currentPath, path)
 }
 
-export default function NavigationLinks() {
+interface Props {
+  latestProgramSlug: string | null
+}
+
+export default function NavigationLinks({ latestProgramSlug }: Props) {
   const pathname = usePathname()
 
   return (
     <ul className="flex flex-row items-center flex-wrap">
       {NAVIGATION_PAGES.map((page, index) => {
         const isActive = isActivePage(pathname, page.value)
+        const href =
+          page.value === PAGES[Page.PROGRAM].value && latestProgramSlug
+            ? `${page.value}/${latestProgramSlug}`
+            : page.value
 
         return (
           <li key={`navigation-link-${index}`}>
             <Link
-              href={page.value}
+              href={href}
               className={`font-bold px-1.5 py-0.5 transition-colors duration-75 rounded-md cursor-pointer select-none decoration-2 decoration-dotted ${
                 isActive ? 'text-red-700 underline' : 'text-slate-600 hover:underline'
               }`}
