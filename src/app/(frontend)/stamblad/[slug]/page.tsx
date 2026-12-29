@@ -122,7 +122,6 @@ export default async function ProgramPage({ params }: Props) {
                           : '_blank',
                       }
                     : null,
-                  image: date.image ? await getImage(date.image) : null,
                 })),
               )}
             />
