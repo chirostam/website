@@ -2,15 +2,17 @@ export const dynamic = 'force-dynamic'
 import type { MetadataRoute } from 'next'
 import { INTERNAL_PAGES, PAGES, Page } from '@/lib/pages'
 import { getGroups } from '@/repositories/groups'
-import { getAvailableProgram, getRecentProgramSlugs } from '@/repositories/program'
+import { getAvailableProgram, getRecentPrograms } from '@/repositories/program'
 import { getPosts } from '@/repositories/posts'
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://chirostam.com'
 const POSTS_PATH = '/berichten'
 
 async function getProgramPages(): Promise<MetadataRoute.Sitemap> {
-  const slugs = await getRecentProgramSlugs()
-  const programs = await Promise.all(slugs.map((slug) => getAvailableProgram(slug)))
+  const recent = await getRecentPrograms()
+  const programs = await Promise.all(
+    recent.flatMap((item) => (item?.slug ? [getAvailableProgram(item.slug)] : [])),
+  )
 
   return programs.flatMap((available) => {
     if (!available) return []
