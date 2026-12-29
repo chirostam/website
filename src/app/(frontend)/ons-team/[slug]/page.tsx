@@ -10,7 +10,7 @@ import { formatAge } from '@/lib/format'
 import { slugify } from '@/lib/slugify'
 import { getGroup } from '@/repositories/groups'
 import { getImage } from '@/repositories/images'
-import { Metadata, ResolvingMetadata } from 'next'
+import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { cache } from 'react'
 
@@ -20,18 +20,12 @@ interface Props {
   params: Promise<{ slug: string }>
 }
 
-export async function generateMetadata(
-  { params }: Props,
-  parent: ResolvingMetadata,
-): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const group = await getGroupCached(slug)
-  const { title: parentTitle } = await parent
-  const siteTitle = parentTitle?.absolute
 
-  if (!group) return { title: `${siteTitle} - Afdeling niet gevonden` }
-  const title = `${siteTitle} - Ons Team - ${group.title}`
-  return { title }
+  if (!group) return { title: 'Ons Team - Afdeling niet gevonden' }
+  return { title: `Ons Team - ${group.title}` }
 }
 
 export default async function GroupPage({ params }: Props) {

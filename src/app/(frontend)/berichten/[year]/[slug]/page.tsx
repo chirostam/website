@@ -1,20 +1,20 @@
-import { getPost } from '@/repositories/posts'
-import { notFound } from 'next/navigation'
-import Column from '@/components/layout/flex/column'
-import Link from '@/components/link'
+import Card from '@/components/card'
 import Heading from '@/components/heading'
-import { formatDate } from '@/lib/format'
+import { Image } from '@/components/image/image'
+import Column from '@/components/layout/flex/column'
 import { Gap } from '@/components/layout/gap'
-import { RichText } from '@/components/rich-text'
-import { getImage } from '@/repositories/images'
-import { Metadata, ResolvingMetadata } from 'next'
-import { cache } from 'react'
 import Grid from '@/components/layout/grid/grid'
 import { Size } from '@/components/layout/grid/size'
-import Card from '@/components/card'
-import { linkToHref } from '@/fields/link'
+import Link from '@/components/link'
+import { RichText } from '@/components/rich-text'
 import Subtitle from '@/components/sub-title'
-import { Image } from '@/components/image/image'
+import { linkToHref } from '@/fields/link'
+import { formatDate } from '@/lib/format'
+import { getImage } from '@/repositories/images'
+import { getPost } from '@/repositories/posts'
+import { Metadata } from 'next'
+import { notFound } from 'next/navigation'
+import { cache } from 'react'
 
 const getPostCached = cache(getPost)
 
@@ -22,17 +22,12 @@ interface Props {
   params: Promise<{ year: string; slug: string }>
 }
 
-export async function generateMetadata(
-  { params }: Props,
-  parent: ResolvingMetadata,
-): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { year, slug } = await params
   const post = await getPostCached(year, slug)
-  const { title: parentTitle } = await parent
-  const siteTitle = parentTitle?.absolute
 
-  if (!post) return { title: `${siteTitle} - Bericht niet gevonden` }
-  const title = `${siteTitle} - Berichten - ${post.title}`
+  if (!post) return { title: 'Berichten - Bericht niet gevonden' }
+  const title = `Berichten - ${post.title}`
   return { title }
 }
 

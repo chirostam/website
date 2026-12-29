@@ -16,7 +16,7 @@ import { linkToHref } from '@/fields/link'
 import { getImage } from '@/repositories/images'
 import { getAvailableProgram } from '@/repositories/program'
 import { getSiteSettings } from '@/repositories/site-settings'
-import { Metadata, ResolvingMetadata } from 'next'
+import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { cache } from 'react'
 
@@ -26,18 +26,11 @@ interface Props {
   params: Promise<{ slug: string }>
 }
 
-export async function generateMetadata(
-  { params }: Props,
-  parent: ResolvingMetadata,
-): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const program = (await getProgramCached(slug))?.program
-  const { title: parentTitle } = await parent
-  const siteTitle = parentTitle?.absolute
-
-  if (!program) return { title: `${siteTitle} - Stamblad niet gevonden` }
-  const title = `${siteTitle} - Stamblad - ${program.title}`
-  return { title }
+  if (!program) return { title: `Stamblad niet gevonden` }
+  return { title: `Stamblad (${program.title}` }
 }
 
 export default async function ProgramPage({ params }: Props) {

@@ -13,12 +13,13 @@ import { Page } from '@/lib/pages'
 import { OurTeamPage as OurTeamPageType } from '@/payload-types'
 import { RichText } from '@/components/rich-text'
 import { Height } from '@/components/layout/dimensions'
-export const metadata: Metadata = { title: 'Inschrijven' }
+
+export const metadata: Metadata = { title: 'Ons Team' }
 
 export default async function OurTeamPage() {
   const groups = await getGroups()
   const page = (await getPage(Page.OUR_TEAM)) as OurTeamPageType
-  const image = await getImage(page.supervisors.image);
+  const image = await getImage(page.supervisors.image)
 
   return (
     <>
@@ -51,7 +52,10 @@ export default async function OurTeamPage() {
         )}
       </Column>
 
-      <Element title="De Leidingsploeg" image={{src: image.url, alt: image.alt, width: image.width, height: image.height}}>
+      <Element
+        title="De Leidingsploeg"
+        image={{ src: image.url, alt: image.alt, width: image.width, height: image.height }}
+      >
         <RichText data={page.supervisors.info} />
       </Element>
 

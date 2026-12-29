@@ -7,6 +7,7 @@ import { Role } from '@/lib/roles'
 import { slugify } from '@/lib/slugify'
 import { RevalidateProgramsAfterChange, RevalidateProgramsAfterDelete } from '@/revalidate/program'
 import {
+  BoldFeature,
   FixedToolbarFeature,
   ItalicFeature,
   OrderedListFeature,
@@ -240,6 +241,7 @@ export const ProgramCollection: CollectionConfig = {
           type: 'richText',
           editor: createEditor([
             ItalicFeature(),
+            BoldFeature(),
             linkFeature,
             OrderedListFeature(),
             UnorderedListFeature(),
@@ -282,6 +284,7 @@ export const ProgramCollection: CollectionConfig = {
           type: 'richText',
           editor: createEditor([
             ItalicFeature(),
+            BoldFeature(),
             linkFeature,
             OrderedListFeature(),
             UnorderedListFeature(),
