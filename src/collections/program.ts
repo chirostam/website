@@ -88,6 +88,17 @@ const ActivityFields: Field[] = [
     minLength: 8,
     maxLength: 128,
   },
+  {
+    name: 'image',
+    label: 'Afbeelding',
+    type: 'upload',
+    relationTo: 'media',
+    filterOptions: () => {
+      return {
+        mimeType: { contains: 'image' },
+      }
+    },
+  },
 ]
 
 export const ProgramCollection: CollectionConfig = {

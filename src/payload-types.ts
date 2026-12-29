@@ -303,6 +303,7 @@ export interface Program {
           startDate: string;
           endDate?: string | null;
           description?: string | null;
+          image?: (string | null) | Media;
           id?: string | null;
         }[]
       | null;
@@ -329,6 +330,7 @@ export interface Program {
       startDate: string;
       endDate?: string | null;
       description?: string | null;
+      image?: (string | null) | Media;
       id?: string | null;
     }[];
     id?: string | null;
@@ -558,6 +560,7 @@ export interface ProgramsSelect<T extends boolean = true> {
               startDate?: T;
               endDate?: T;
               description?: T;
+              image?: T;
               id?: T;
             };
       };
@@ -573,6 +576,7 @@ export interface ProgramsSelect<T extends boolean = true> {
               startDate?: T;
               endDate?: T;
               description?: T;
+              image?: T;
               id?: T;
             };
         id?: T;

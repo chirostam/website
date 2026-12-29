@@ -3,7 +3,7 @@ import configPromise from '@payload-config'
 import { unstable_cache } from 'next/cache'
 import { getPayload } from 'payload'
 
-export const getRecentProgramSlugs = unstable_cache(
+export const getRecentPrograms = unstable_cache(
   async () => {
     const payload = await getPayload({ config: configPromise })
 
@@ -13,17 +13,19 @@ export const getRecentProgramSlugs = unstable_cache(
       limit: 2,
       depth: 0,
       pagination: false,
-      select: { slug: true },
+      select: { slug: true, title: true },
     })
 
-    return docs.map((doc) => doc.slug)
+    const programs = docs.map(({ slug, title }) => ({ slug, title }))
+
+    return [programs.at(0) ?? null, programs.at(1) ?? null] as const
   },
-  ['recent-program-slugs'],
+  ['recent-programs-v2'],
   { tags: ['programs'], revalidate: HOUR },
 )
 
 export async function getLatestProgramSlug() {
-  return (await getRecentProgramSlugs())[0] ?? null
+  return (await getRecentPrograms())[0]?.slug ?? null
 }
 
 function getProgram(slug: string) {
@@ -46,13 +48,13 @@ function getProgram(slug: string) {
 }
 
 export async function getAvailableProgram(slug: string) {
-  const [latestSlug, previousSlug] = await getRecentProgramSlugs()
-  if (slug !== latestSlug && slug !== previousSlug) return null
+  const [latest, previous] = await getRecentPrograms()
+  if (slug !== latest?.slug && slug !== previous?.slug) return null
 
   const program = await getProgram(slug)
   if (!program) return null
 
-  return { program, isLatest: slug === latestSlug, latest: { title: "", slug: latestSlug}, previous: {title: "", slug: previousSlug} }
+  return { program, isLatest: slug === latest?.slug, latest, previous }
 }
 
 export async function getProgramForGroup(programSlug: string, groupSlug: string) {
