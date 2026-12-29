@@ -1,5 +1,6 @@
 import Hero from '@/app/(frontend)/(home)/hero'
 import Quote from '@/app/(frontend)/(home)/quote'
+import Card from '@/components/card'
 import Element from '@/components/element/element'
 import Heading from '@/components/heading'
 import { Align } from '@/components/layout/flex/align'
@@ -8,17 +9,17 @@ import { Gap } from '@/components/layout/gap'
 import Grid from '@/components/layout/grid/grid'
 import { Size } from '@/components/layout/grid/size'
 import Link from '@/components/link'
+import { RichText } from '@/components/rich-text'
+import Subtitle from '@/components/sub-title'
 import Text from '@/components/text'
+import Timeline from '@/components/timeline'
 import { linkToHref } from '@/fields/link'
-import { formatDate, formatDates } from '@/lib/format'
+import { formatDate } from '@/lib/format'
 import { Page } from '@/lib/pages'
 import { HomePage as HomePageType } from '@/payload-types'
 import { getImage } from '@/repositories/images'
 import { getPage } from '@/repositories/pages'
 import { getLatestPosts } from '@/repositories/posts'
-import { RichText } from '@/components/rich-text'
-import Card from '@/components/card'
-import Subtitle from '@/components/sub-title'
 
 export default async function HomePage() {
   const page = (await getPage(Page.HOME)) as HomePageType
@@ -101,38 +102,25 @@ export default async function HomePage() {
           </Text>
         </Column>
 
-        <ul className="border-s-2 border-slate-200 flex flex-col gap-8">
-          {page.activities &&
-            page.activities.length > 0 &&
-            page.activities.map(({ id, info, link }) => (
-              <li className="ml-4" key={`activity-${id}`}>
-                <Column gap={Gap.NONE}>
-                  <p className="text-sm font-bold text-slate-500">
-                    {formatDates(
-                      info.endDate
-                        ? [new Date(info.startDate), new Date(info.endDate)]
-                        : [new Date(info.startDate)],
-                    ) ?? 'Datum'}
-                  </p>
-                  <h3 className="text-xl font-bold text-slate-700">{info.title}</h3>
-                  <Text>
-                    {info.description ?? 'Beschrijving'}
-                    {link && link[0] && (
-                      <>
-                        <br />
-                        <Link
-                          href={linkToHref(link[0]) ?? '#'}
-                          target={['internal', 'post'].includes(link[0].type) ? '_self' : '_blank'}
-                        >
-                          {link[0].title ?? 'Link'}
-                        </Link>
-                      </>
-                    )}
-                  </Text>
-                </Column>
-              </li>
-            ))}
-        </ul>
+        {page.activities && page.activities.length > 0 && (
+          <Timeline
+            showTime={false}
+            items={(page.activities ?? []).map(({ id, info, link }) => ({
+              id: id!,
+              title: info.title,
+              startDate: info.startDate,
+              endDate: info.endDate,
+              description: info.description ?? 'Beschrijving',
+              link: link?.[0]
+                ? {
+                    title: link[0].title ?? 'Link',
+                    href: linkToHref(link[0]) ?? '#',
+                    target: ['internal', 'post'].includes(link[0].type) ? '_self' : '_blank',
+                  }
+                : null,
+            }))}
+          />
+        )}
       </Column>
 
       <Quote />

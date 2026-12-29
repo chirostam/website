@@ -1,5 +1,6 @@
 import { HasRole } from '@/access/has-roles'
 import { createEditor, linkFeature } from '@/fields/editor'
+import { LinkFields } from '@/fields/link'
 import { Month } from '@/lib/date'
 import { Group } from '@/lib/groups'
 import { Role } from '@/lib/roles'
@@ -49,7 +50,7 @@ const validatePeriods: ArrayFieldValidation = async (value, options) => {
   return totalDocs === 0 || 'Er bestaat al een Stamblad voor deze periode(s).'
 }
 
-const ActivityFields: Field[] = [
+const BaseActivityFields: Field[] = [
   {
     name: 'title',
     label: 'Titel',
@@ -80,7 +81,8 @@ const ActivityFields: Field[] = [
         },
       },
     ],
-  },  {
+  },
+  {
     name: 'description',
     label: 'Beschrijving',
     admin: { placeholder: 'Beschrijving van de activiteit' },
@@ -88,18 +90,35 @@ const ActivityFields: Field[] = [
     minLength: 8,
     maxLength: 128,
   },
-  {
-    name: 'image',
-    label: 'Afbeelding',
-    type: 'upload',
-    relationTo: 'media',
-    filterOptions: () => {
-      return {
-        mimeType: { contains: 'image' },
-      }
-    },
-  },
 ]
+
+const LinkField: Field = {
+  name: 'link',
+  label: 'Link',
+  labels: { singular: 'Link', plural: 'Links' },
+  admin: {
+    description: 'Link naar het formulier of een relevante pagina',
+  },
+  type: 'array',
+  maxRows: 1,
+  fields: LinkFields,
+}
+
+const ImageField: Field = {
+  name: 'image',
+  label: 'Afbeelding',
+  type: 'upload',
+  relationTo: 'media',
+  filterOptions: () => {
+    return {
+      mimeType: { contains: 'image' },
+    }
+  },
+}
+
+const ActivityFields: Field[] = [...BaseActivityFields, ImageField]
+
+const ImportantDateFields: Field[] = [...BaseActivityFields, LinkField]
 
 export const ProgramCollection: CollectionConfig = {
   slug: 'programs',
@@ -236,7 +255,7 @@ export const ProgramCollection: CollectionConfig = {
           },
           type: 'array',
           maxRows: 8,
-          fields: ActivityFields,
+          fields: ImportantDateFields,
         },
       ],
     },

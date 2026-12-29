@@ -1,13 +1,10 @@
 import Heading from '@/components/heading'
-import Image from '@/components/image'
-import { Width } from '@/components/layout/dimensions'
 import Column from '@/components/layout/flex/column'
 import { Gap } from '@/components/layout/gap'
 import Link from '@/components/link'
 import { RichText } from '@/components/rich-text'
 import Subtitle from '@/components/sub-title'
-import Text from '@/components/text'
-import { formatDate, formatDates } from '@/lib/format'
+import Timeline from '@/components/timeline'
 import { getImage } from '@/repositories/images'
 import { getProgramForGroup } from '@/repositories/program'
 import { Metadata, ResolvingMetadata } from 'next'
@@ -55,34 +52,19 @@ export default async function ProgramForGroupPage({ params }: Props) {
 
       {program.group.description && <RichText data={program.group.description} />}
 
-      {program.group.activities && program.group.activities.length > 0 && (
-        <ul className="border-s-2 border-slate-200 flex flex-col gap-8">
-          {activities.map(async (activity) => {
-            const image = activity.image ? await getImage(activity.image) : null
-
-            return (
-              <li className="ml-4" key={`activity-${activity.id}`}>
-                <Column gap={Gap.SMALL}>
-                  <Column gap={Gap.NONE}>
-                    <p className="text-sm font-bold text-slate-500">
-                      {formatDates(
-                        activity.endDate
-                          ? [new Date(activity.startDate), new Date(activity.endDate)]
-                          : [new Date(activity.startDate)],
-                        (d) => formatDate(d, true),
-                      ) ?? 'Datum'}
-                    </p>
-
-                    <h3 className="text-xl font-bold text-slate-700">{activity.title}</h3>
-                    {activity.description && <Text>{activity.description}</Text>}
-                  </Column>
-
-                  {image && <Image src={image.url} alt={image.alt} width={Width.EXTRA_LARGE} />}
-                </Column>
-              </li>
-            )
-          })}
-        </ul>
+      {activities.length > 0 && (
+        <Timeline
+          items={await Promise.all(
+            activities.map(async (activity) => ({
+              id: activity.id!,
+              title: activity.title,
+              startDate: activity.startDate,
+              endDate: activity.endDate,
+              description: activity.description,
+              image: activity.image ? await getImage(activity.image) : null,
+            })),
+          )}
+        />
       )}
     </Column>
   )
