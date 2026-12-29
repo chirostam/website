@@ -10,4 +10,5 @@ export enum Height {
   MEDIUM = 'h-42',
   LARGE = 'h-64',
   EXTRA_LARGE = 'h-96',
+  MAX = 'h-full aspect-video'
 }

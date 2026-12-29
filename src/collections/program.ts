@@ -289,6 +289,18 @@ export const ProgramCollection: CollectionConfig = {
           ]),
         },
         {
+          name: 'programType',
+          label: 'Soort Stamblad',
+          type: 'radio',
+          defaultValue: 'activities',
+          required: true,
+          options: [
+            { label: 'Activiteiten', value: 'activities' },
+            { label: 'Afbeelding', value: 'image' },
+          ],
+          admin: { layout: 'horizontal' },
+        },
+        {
           name: 'activities',
           label: 'Activiteiten',
           labels: { plural: 'Activiteiten', singular: 'Activiteit' },
@@ -297,6 +309,22 @@ export const ProgramCollection: CollectionConfig = {
           maxRows: 16,
           required: true,
           fields: ActivityFields,
+          admin: {
+            condition: (_, siblingData) => siblingData?.programType !== 'image',
+          },
+        },
+        {
+          name: 'image',
+          label: 'Afbeelding',
+          type: 'upload',
+          relationTo: 'media',
+          filterOptions: {
+            mimeType: { contains: 'image' },
+          },
+          required: true,
+          admin: {
+            condition: (_, siblingData) => siblingData?.programType === 'image',
+          },
         },
       ],
     },

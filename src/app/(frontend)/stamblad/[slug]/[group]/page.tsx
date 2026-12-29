@@ -10,6 +10,7 @@ import { getProgramForGroup } from '@/repositories/program'
 import { Metadata, ResolvingMetadata } from 'next'
 import { notFound } from 'next/navigation'
 import { cache } from 'react'
+import { Image } from '@/components/image/image'
 
 const getProgramCached = cache(getProgramForGroup)
 
@@ -37,9 +38,15 @@ export default async function ProgramForGroupPage({ params }: Props) {
   const program = await getProgramCached(slug, group)
   if (!program || typeof program.group.group === 'string') notFound()
 
-  const activities = [...(program.group.activities ?? [])].sort(
-    (a, b) => new Date(a.startDate).getTime() - new Date(b.startDate).getTime(),
-  )
+  const isImage = program.group.programType === 'image'
+
+  const image = isImage && program.group.image ? await getImage(program.group.image) : null
+
+  const activities = isImage
+    ? []
+    : [...(program.group.activities ?? [])].sort(
+        (a, b) => new Date(a.startDate).getTime() - new Date(b.startDate).getTime(),
+      )
 
   return (
     <Column gap={Gap.SMALL}>
@@ -52,19 +59,28 @@ export default async function ProgramForGroupPage({ params }: Props) {
 
       {program.group.description && <RichText data={program.group.description} />}
 
-      {activities.length > 0 && (
-        <Timeline
-          items={await Promise.all(
-            activities.map(async (activity) => ({
-              id: activity.id!,
-              title: activity.title,
-              startDate: activity.startDate,
-              endDate: activity.endDate,
-              description: activity.description,
-              image: activity.image ? await getImage(activity.image) : null,
-            })),
-          )}
+      {isImage && image ? (
+        <Image
+          src={image.url}
+          alt={image.alt}
+          width={image.width!}
+          height={image.height!}
         />
+      ) : (
+        activities.length > 0 && (
+          <Timeline
+            items={await Promise.all(
+              activities.map(async (activity) => ({
+                id: activity.id!,
+                title: activity.title,
+                startDate: activity.startDate,
+                endDate: activity.endDate,
+                description: activity.description,
+                image: activity.image ? await getImage(activity.image) : null,
+              })),
+            )}
+          />
+        )
       )}
     </Column>
   )

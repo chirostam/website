@@ -1,10 +1,9 @@
-import Image from '@/components/image'
-import { Width } from '@/components/layout/dimensions'
 import Column from '@/components/layout/flex/column'
 import { Gap } from '@/components/layout/gap'
 import Link from '@/components/link'
 import Text from '@/components/text'
 import { formatDate, formatDates } from '@/lib/format'
+import { Image } from '@/components/image/image'
 
 interface Props {
   items: {
@@ -14,7 +13,7 @@ interface Props {
     endDate?: string | Date | null
     description?: string | null
     link?: { title: string; href: string; target?: '_self' | '_blank' } | null
-    image?: { url: string; alt: string } | null
+    image?: { url: string; alt: string; width: number; height: number } | null
   }[]
   showTime?: boolean
 }
@@ -55,7 +54,9 @@ export default function Timeline({ items, showTime = true }: Props) {
               )}
             </Column>
 
-            {image && <Image src={image.url} alt={image.alt} width={Width.EXTRA_LARGE} />}
+            {image && (
+              <Image src={image.url} alt={image.alt} width={image.width} height={image.height} />
+            )}
           </Column>
         </li>
       ))}

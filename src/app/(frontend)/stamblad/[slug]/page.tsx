@@ -1,6 +1,6 @@
 import Card from '@/components/card'
 import Heading from '@/components/heading'
-import Image from '@/components/image'
+import { Image } from '@/components/image/image'
 import { Height } from '@/components/layout/dimensions'
 import Column from '@/components/layout/flex/column'
 import { Gap } from '@/components/layout/gap'
@@ -91,7 +91,7 @@ export default async function ProgramPage({ params }: Props) {
         </Text>
       )}
 
-      <Image src={image.url} alt={image.alt} height={Height.LARGE} />
+      <Image src={image.url} alt={image.alt} width={image.width} height={image.height} />
 
       <Column gap={Gap.MEDIUM}>
         <Column gap={Gap.SMALL}>

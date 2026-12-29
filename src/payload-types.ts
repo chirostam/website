@@ -359,14 +359,18 @@ export interface Program {
       };
       [k: string]: unknown;
     } | null;
-    activities: {
-      title: string;
-      startDate: string;
-      endDate?: string | null;
-      description?: string | null;
-      image?: (string | null) | Media;
-      id?: string | null;
-    }[];
+    programType: 'activities' | 'image';
+    activities?:
+      | {
+          title: string;
+          startDate: string;
+          endDate?: string | null;
+          description?: string | null;
+          image?: (string | null) | Media;
+          id?: string | null;
+        }[]
+      | null;
+    image?: (string | null) | Media;
     id?: string | null;
   }[];
   updatedAt: string;
@@ -615,6 +619,7 @@ export interface ProgramsSelect<T extends boolean = true> {
     | {
         group?: T;
         description?: T;
+        programType?: T;
         activities?:
           | T
           | {
@@ -625,6 +630,7 @@ export interface ProgramsSelect<T extends boolean = true> {
               image?: T;
               id?: T;
             };
+        image?: T;
         id?: T;
       };
   updatedAt?: T;

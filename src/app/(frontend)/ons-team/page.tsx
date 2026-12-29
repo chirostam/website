@@ -51,7 +51,7 @@ export default async function OurTeamPage() {
         )}
       </Column>
 
-      <Element title="De Leidingsploeg" image={{src: image.url, alt: image.alt, size: Height.EXTRA_LARGE}}>
+      <Element title="De Leidingsploeg" image={{src: image.url, alt: image.alt, width: image.width, height: image.height}}>
         <RichText data={page.supervisors.info} />
       </Element>
 

@@ -6,9 +6,7 @@ import Heading from '@/components/heading'
 import { formatDate } from '@/lib/format'
 import { Gap } from '@/components/layout/gap'
 import { RichText } from '@/components/rich-text'
-import Image from '@/components/image'
 import { getImage } from '@/repositories/images'
-import { Height } from '@/components/layout/dimensions'
 import { Metadata, ResolvingMetadata } from 'next'
 import { cache } from 'react'
 import Grid from '@/components/layout/grid/grid'
@@ -16,6 +14,7 @@ import { Size } from '@/components/layout/grid/size'
 import Card from '@/components/card'
 import { linkToHref } from '@/fields/link'
 import Subtitle from '@/components/sub-title'
+import { Image } from '@/components/image/image'
 
 const getPostCached = cache(getPost)
 
@@ -77,7 +76,7 @@ export default async function PostPage({ params }: Props) {
           })}
         </Grid>
       ) : (
-        <Image src={image.url} alt={image.alt} height={Height.EXTRA_LARGE} />
+        <Image src={image.url} alt={image.alt} width={image.width} height={image.height} />
       )}
     </Column>
   )
