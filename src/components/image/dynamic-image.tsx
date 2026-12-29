@@ -7,18 +7,18 @@ interface Props {
   width?: Width
   height?: Height
   hover?: boolean
-  eagerLoading?: boolean;
+  eagerLoading?: boolean
 }
 
-export default function Image({
+export function DynamicImage({
   src,
   alt,
   width,
   height = Height.MEDIUM,
   hover = false,
-  eagerLoading = false
+  eagerLoading = false,
 }: Props) {
-  const outer = `relative group rounded-md border-2 border-slate-200 overflow-hidden ${width ?? "w-full"} ${height}`
+  const outer = `relative group rounded-md border-2 border-slate-200 overflow-hidden ${width ?? 'w-full'} ${height}`
   const inner = `w-full h-full object-cover object-center transform-gpu transition-transform duration-300 ease-out`
   const zoom = 'group-hover:scale-[1.05]'
 
@@ -27,7 +27,7 @@ export default function Image({
       <NextImage
         src={src}
         alt={alt}
-        loading={eagerLoading ? "eager" : "lazy"}
+        loading={eagerLoading ? 'eager' : 'lazy'}
         fill
         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         decoding="async"

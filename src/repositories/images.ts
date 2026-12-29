@@ -5,11 +5,15 @@ import type { Media } from '@/payload-types'
 export type ResolvedImage = {
   url: string
   alt: string
+  width: number
+  height: number
 }
 
 const PLACEHOLDER: ResolvedImage = {
   url: 'https://placehold.co/1280x720.png',
   alt: 'Placeholder Image',
+  width: 1280,
+  height: 720,
 }
 
 export async function getImage(
@@ -32,5 +36,7 @@ function toResolvedImage(media: Media): ResolvedImage {
   return {
     url: media.url,
     alt: media.alt ?? PLACEHOLDER.alt,
+    width: media.width ?? PLACEHOLDER.width,
+    height: media.height ?? PLACEHOLDER.height,
   }
 }

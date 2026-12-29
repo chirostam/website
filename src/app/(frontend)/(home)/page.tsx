@@ -31,7 +31,7 @@ export default async function HomePage() {
       <Hero
         title={page.hero.title ?? 'Titel'}
         subtitle={page.hero.description ?? 'Beschrijving'}
-        image={{ src: image.url, alt: image.alt }}
+        image={{ src: image.url, alt: image.alt, width: image.width, height: image.height }}
         links={
           page.hero.links?.map((link) => {
             return {

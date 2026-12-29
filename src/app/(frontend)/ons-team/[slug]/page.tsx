@@ -10,7 +10,7 @@ import { formatAge } from '@/lib/format'
 import { slugify } from '@/lib/slugify'
 import { getGroup } from '@/repositories/groups'
 import { getImage } from '@/repositories/images'
-import { Metadata, ResolvingMetadata } from 'next'
+import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { cache } from 'react'
 
@@ -20,18 +20,12 @@ interface Props {
   params: Promise<{ slug: string }>
 }
 
-export async function generateMetadata(
-  { params }: Props,
-  parent: ResolvingMetadata,
-): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const group = await getGroupCached(slug)
-  const { title: parentTitle } = await parent
-  const siteTitle = parentTitle?.absolute
 
-  if (!group) return { title: `${siteTitle} - Afdeling niet gevonden` }
-  const title = `${siteTitle} - Ons Team - ${group.title}`
-  return { title }
+  if (!group) return { title: 'Ons Team - Afdeling niet gevonden' }
+  return { title: `Ons Team - ${group.title}` }
 }
 
 export default async function GroupPage({ params }: Props) {
@@ -56,15 +50,26 @@ export default async function GroupPage({ params }: Props) {
       {group.supervisors && group.supervisors.length > 0 && (
         <Column gap={Gap.EXTRA_LARGE}>
           {group.supervisors.map(async (supervisor, index) => {
-            const image = await getImage(supervisor.image);
-            const yearsSupervisor = supervisor.history && supervisor.history.length > 0 ? supervisor.history.length + 1 : 0;
-            const yearsHeadSupervisor = supervisor.headSupervisorSince ? formatAge(new Date(supervisor.headSupervisorSince)) + 1 : 0;
+            const image = await getImage(supervisor.image)
+            const yearsSupervisor =
+              supervisor.history && supervisor.history.length > 0
+                ? supervisor.history.length + 1
+                : 0
+            const yearsHeadSupervisor = supervisor.headSupervisorSince
+              ? formatAge(new Date(supervisor.headSupervisorSince)) + 1
+              : 0
 
             return (
               <MinimalElement
                 key={`supervisor-${index}`}
                 title={supervisor.name ?? 'Naam'}
-                image={{ src: image.url, alt: image.alt, side: index % 2 ? Side.LEFT : Side.RIGHT }}
+                image={{
+                  src: image.url,
+                  alt: image.alt,
+                  width: image.width,
+                  height: image.height,
+                  side: index % 2 ? Side.LEFT : Side.RIGHT,
+                }}
               >
                 <h3 className="text-sm font-bold text-slate-500">
                   <span>
@@ -72,8 +77,14 @@ export default async function GroupPage({ params }: Props) {
                       ? `${yearsSupervisor}de`
                       : '1ste'}{' '}
                     jaar leiding
-                  </span><br/>
-                  {supervisor.isHeadSupervisor && <span>{yearsHeadSupervisor }{yearsHeadSupervisor === 1 ? "ste" : "de"} jaar groepsleiding</span>}
+                  </span>
+                  <br />
+                  {supervisor.isHeadSupervisor && (
+                    <span>
+                      {yearsHeadSupervisor}
+                      {yearsHeadSupervisor === 1 ? 'ste' : 'de'} jaar groepsleiding
+                    </span>
+                  )}
                 </h3>
                 <List>
                   <Item>
@@ -84,7 +95,10 @@ export default async function GroupPage({ params }: Props) {
                   </Item>
                   {supervisor.isHeadSupervisor && (
                     <Item>
-                      <strong className="font-bold">Telefoonnummer:</strong> <Link href={`tel:${supervisor.phone}`}>{supervisor.phone ?? 'Telefoonnummer'}</Link>
+                      <strong className="font-bold">Telefoonnummer:</strong>{' '}
+                      <Link href={`tel:${supervisor.phone}`}>
+                        {supervisor.phone ?? 'Telefoonnummer'}
+                      </Link>
                     </Item>
                   )}
                   <Item>

@@ -1,10 +1,9 @@
 import Column from '@/components/layout/flex/column'
 import React from 'react'
-import Image from '@/components/image'
-import { Height } from '@/components/layout/dimensions'
 import { Gap } from '@/components/layout/gap'
 import { slugify } from '@/lib/slugify'
 import Title from '@/components/title'
+import { Image } from '@/components/image/image'
 
 export enum Side {
   LEFT,
@@ -16,6 +15,8 @@ interface Props {
   image?: {
     src: string
     alt: string
+    width: number
+    height: number
     side: Side
   }
   children: React.ReactNode
@@ -33,7 +34,7 @@ export default function MinimalElement({ title, image, children }: Props) {
       >
         {image && (
           <div className="md:w-1/2">
-            <Image src={image.src} alt={image.alt} height={Height.EXTRA_LARGE} />
+            <Image src={image.src} alt={image.alt} width={image.width} height={image.height} />
           </div>
         )}
         <div className={image ? 'md:w-1/2' : 'w-full'}>

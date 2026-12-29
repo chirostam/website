@@ -2,7 +2,7 @@ import { SerializedEditorState, SerializedLexicalNode } from '@payloadcms/richte
 import type { JSXConvertersFunction } from '@payloadcms/richtext-lexical/react'
 import { RichText as PayloadRichText } from '@payloadcms/richtext-lexical/react'
 import Text from '@/components/text'
-import Link from './link'
+import Link from '@/components/link'
 
 interface Props {
   data: SerializedEditorState<SerializedLexicalNode>

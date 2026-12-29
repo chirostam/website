@@ -1,6 +1,6 @@
 import Card from '@/components/card'
 import Heading from '@/components/heading'
-import Image from '@/components/image'
+import { Image } from '@/components/image/image'
 import { Height } from '@/components/layout/dimensions'
 import Column from '@/components/layout/flex/column'
 import { Gap } from '@/components/layout/gap'
@@ -16,7 +16,7 @@ import { linkToHref } from '@/fields/link'
 import { getImage } from '@/repositories/images'
 import { getAvailableProgram } from '@/repositories/program'
 import { getSiteSettings } from '@/repositories/site-settings'
-import { Metadata, ResolvingMetadata } from 'next'
+import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { cache } from 'react'
 
@@ -26,18 +26,11 @@ interface Props {
   params: Promise<{ slug: string }>
 }
 
-export async function generateMetadata(
-  { params }: Props,
-  parent: ResolvingMetadata,
-): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const program = (await getProgramCached(slug))?.program
-  const { title: parentTitle } = await parent
-  const siteTitle = parentTitle?.absolute
-
-  if (!program) return { title: `${siteTitle} - Stamblad niet gevonden` }
-  const title = `${siteTitle} - Stamblad - ${program.title}`
-  return { title }
+  if (!program) return { title: `Stamblad niet gevonden` }
+  return { title: `Stamblad (${program.title}` }
 }
 
 export default async function ProgramPage({ params }: Props) {
@@ -91,7 +84,7 @@ export default async function ProgramPage({ params }: Props) {
         </Text>
       )}
 
-      <Image src={image.url} alt={image.alt} height={Height.LARGE} />
+      <Image src={image.url} alt={image.alt} width={image.width} height={image.height} />
 
       <Column gap={Gap.MEDIUM}>
         <Column gap={Gap.SMALL}>

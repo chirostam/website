@@ -1,4 +1,5 @@
 import { HasRole } from '@/access/has-roles'
+import { CanEditProgram } from '@/access/in-academic-year'
 import { createEditor, linkFeature } from '@/fields/editor'
 import { LinkFields } from '@/fields/link'
 import { Month } from '@/lib/date'
@@ -7,6 +8,7 @@ import { Role } from '@/lib/roles'
 import { slugify } from '@/lib/slugify'
 import { RevalidateProgramsAfterChange, RevalidateProgramsAfterDelete } from '@/revalidate/program'
 import {
+  BoldFeature,
   FixedToolbarFeature,
   ItalicFeature,
   OrderedListFeature,
@@ -135,8 +137,8 @@ export const ProgramCollection: CollectionConfig = {
   access: {
     read: () => true,
     create: HasRole(Role.ADMIN, Role.WEBSITE, Role.PROGRAM),
-    update: HasRole(Role.ADMIN, Role.WEBSITE, Role.PROGRAM),
-    delete: HasRole(Role.ADMIN, Role.WEBSITE, Role.PROGRAM),
+    update: CanEditProgram,
+    delete: CanEditProgram,
   },
   hooks: {
     beforeValidate: [
@@ -240,6 +242,7 @@ export const ProgramCollection: CollectionConfig = {
           type: 'richText',
           editor: createEditor([
             ItalicFeature(),
+            BoldFeature(),
             linkFeature,
             OrderedListFeature(),
             UnorderedListFeature(),
@@ -282,11 +285,24 @@ export const ProgramCollection: CollectionConfig = {
           type: 'richText',
           editor: createEditor([
             ItalicFeature(),
+            BoldFeature(),
             linkFeature,
             OrderedListFeature(),
             UnorderedListFeature(),
             FixedToolbarFeature(),
           ]),
+        },
+        {
+          name: 'programType',
+          label: 'Soort Stamblad',
+          type: 'radio',
+          defaultValue: 'activities',
+          required: true,
+          options: [
+            { label: 'Activiteiten', value: 'activities' },
+            { label: 'Afbeelding', value: 'image' },
+          ],
+          admin: { layout: 'horizontal' },
         },
         {
           name: 'activities',
@@ -297,6 +313,22 @@ export const ProgramCollection: CollectionConfig = {
           maxRows: 16,
           required: true,
           fields: ActivityFields,
+          admin: {
+            condition: (_, siblingData) => siblingData?.programType !== 'image',
+          },
+        },
+        {
+          name: 'image',
+          label: 'Afbeelding',
+          type: 'upload',
+          relationTo: 'media',
+          filterOptions: {
+            mimeType: { contains: 'image' },
+          },
+          required: true,
+          admin: {
+            condition: (_, siblingData) => siblingData?.programType === 'image',
+          },
         },
       ],
     },

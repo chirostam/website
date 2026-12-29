@@ -1,10 +1,9 @@
 import Column from '@/components/layout/flex/column'
 import { Justify } from '@/components/layout/flex/justify'
 import { Gap } from '@/components/layout/gap'
-import { Height } from '@/components/layout/dimensions'
-import Image from '@/components/image'
 import Button, { Style } from '@/components/button'
 import Row from '@/components/layout/flex/row'
+import { Image } from '@/components/image/image'
 
 interface Props {
   title: string
@@ -12,6 +11,8 @@ interface Props {
   image: {
     src: string
     alt: string
+    width: number
+    height: number
   }
   links: {
     title: string
@@ -41,7 +42,13 @@ export default function Hero({ title, subtitle, image, links }: Props) {
         </Row>
       </Column>
 
-      <Image src={image.src} alt={image.alt} height={Height.LARGE} eagerLoading={true} />
+      <Image
+        src={image.src}
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
+        eagerLoading={true}
+      />
     </section>
   )
 }
