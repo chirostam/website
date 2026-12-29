@@ -7,12 +7,12 @@ import { Gap } from '@/components/layout/gap'
 import Grid from '@/components/layout/grid/grid'
 import { Size } from '@/components/layout/grid/size'
 import Link from '@/components/link'
-import { Item, List } from '@/components/list'
 import { RichText } from '@/components/rich-text'
 import Subtitle from '@/components/sub-title'
 import Text from '@/components/text'
+import Timeline from '@/components/timeline'
 import Title from '@/components/title'
-import { formatDate, formatDates } from '@/lib/format'
+import { linkToHref } from '@/fields/link'
 import { getImage } from '@/repositories/images'
 import { getAvailableProgram } from '@/repositories/program'
 import { getSiteSettings } from '@/repositories/site-settings'
@@ -76,18 +76,18 @@ export default async function ProgramPage({ params }: Props) {
               <>
                 {' '}
                 <Link href={`/stamblad/${previous.slug}`}>Klik hier</Link> om het vorige Stamblad (
-                {previous.slug}) te bekijken.
+                {previous.title}) te bekijken. Alleen de laatste twee Stambladen kunnen bekeken
+                worden.
               </>
             )}
           </Text>
-
-          {previous && <Text>Alleen de laatste twee Stambladen kunnen bekeken worden.</Text>}
         </Column>
       )}
+
       {!isLatest && latest && (
         <Text>
           <Link href={`/stamblad/${latest.slug}`}>Klik hier</Link> om het nieuwste Stamblad (
-          {latest.slug}) te bekijken.
+          {latest.title}) te bekijken.
         </Text>
       )}
 
@@ -104,29 +104,28 @@ export default async function ProgramPage({ params }: Props) {
             </Column>
           )}
 
-          {hasImportantDates && (
-            <List>
-              {importantDates.map((importantDate, index) => {
-                const date = formatDates(
-                  importantDate.endDate
-                    ? [new Date(importantDate.startDate), new Date(importantDate.endDate)]
-                    : [new Date(importantDate.startDate)],
-                  (d) => formatDate(d, true),
-                )
-                return (
-                  <Item key={`important-date-${index}`}>
-                    <strong className="font-bold">{date ?? 'Datum'}:</strong>{' '}
-                    {importantDate.title ?? 'Titel'}
-                    {importantDate.description && (
-                      <>
-                        <br />
-                        <p className="italic">{importantDate.description ?? 'Beschrijving'}</p>
-                      </>
-                    )}
-                  </Item>
-                )
-              })}
-            </List>
+          {hasImportantDates && importantDates.length > 0 && (
+            <Timeline
+              items={await Promise.all(
+                importantDates.map(async (date) => ({
+                  id: date.id!,
+                  title: date.title,
+                  startDate: date.startDate,
+                  endDate: date.endDate,
+                  description: date.description,
+                  link: date.link?.[0]
+                    ? {
+                        title: date.link[0].title ?? 'Link',
+                        href: linkToHref(date.link[0]) ?? '#',
+                        target: ['internal', 'post'].includes(date.link[0].type)
+                          ? '_self'
+                          : '_blank',
+                      }
+                    : null,
+                  image: date.image ? await getImage(date.image) : null,
+                })),
+              )}
+            />
           )}
         </Column>
 
