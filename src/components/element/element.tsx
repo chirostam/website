@@ -24,7 +24,7 @@ export default function Element({ title, image, children }: Props) {
           <Heading>{title}</Heading>
           <Column gap={Gap.SMALL}>{children}</Column>
         </Column>
-        {image && <Image src={image.src} alt={image.alt} width={image.width ?? 1280} height={image.height ?? 720} />}
+        {image && <Image src={image.src} alt={image.alt} width={image.width ?? 1280} height={image.height ?? 720} maxHeight={720} />}
       </Column>
     </div>
   )

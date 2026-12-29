@@ -26,7 +26,7 @@ export default function Timeline({ items, showTime = true }: Props) {
   )
 
   return (
-    <ul className="border-s-2 border-slate-200 flex flex-col gap-8">
+    <ul className="border-s-2 border-slate-200 flex flex-col gap-4">
       {sorted.map(({ id, title, startDate, endDate, description, link, image }) => (
         <li className="ml-4" key={id}>
           <Column gap={Gap.SMALL}>
