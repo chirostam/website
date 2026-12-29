@@ -64,17 +64,27 @@ export default async function ProgramPage({ params }: Props) {
         <Subtitle>{program.title ?? 'Titel'}</Subtitle>
       </Column>
 
-      {isLatest && previous && (
+      {isLatest && (
         <Column gap={Gap.NONE}>
           <Text>
-            Dit is het <strong className="font-bold">nieuwste Stamblad</strong>.{' '}
-            <Link href={`/stamblad/${previous.slug}`}>Klik hier</Link> om het vorige Stamblad (
-            {previous.slug}) te bekijken.
+            Dit is het{' '}
+            <strong className="font-bold">
+              {previous ? 'nieuwste' : 'nieuwste (en enige)'} Stamblad
+            </strong>
+            .
+            {previous && (
+              <>
+                {' '}
+                <Link href={`/stamblad/${previous.slug}`}>Klik hier</Link> om het vorige Stamblad (
+                {previous.slug}) te bekijken.
+              </>
+            )}
           </Text>
-          <Text>Alleen de laatste twee Stambladen kunnen bekeken worden.</Text>
+
+          {previous && <Text>Alleen de laatste twee Stambladen kunnen bekeken worden.</Text>}
         </Column>
       )}
-      {!isLatest && (
+      {!isLatest && latest && (
         <Text>
           <Link href={`/stamblad/${latest.slug}`}>Klik hier</Link> om het nieuwste Stamblad (
           {latest.slug}) te bekijken.
@@ -123,7 +133,9 @@ export default async function ProgramPage({ params }: Props) {
         <Column gap={Gap.SMALL}>
           <Column>
             <Title>Afdelingen</Title>
-            <Subtitle>Het Stamblad voor {groups.length} { groups.length === 1 ? "afdeling" : "afdelingen"}</Subtitle>
+            <Subtitle>
+              Het Stamblad voor {groups.length} {groups.length === 1 ? 'afdeling' : 'afdelingen'}
+            </Subtitle>
             <Text>Klik op een afdeling om het Stamblad voor de groep te bekijken.</Text>
           </Column>
 

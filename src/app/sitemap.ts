@@ -39,7 +39,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const posts = Object.values(postsByYear).flat()
 
-  // /stamblad only redirects, so it's left out
   const staticPages: MetadataRoute.Sitemap = INTERNAL_PAGES.filter(
     (page) => page !== PAGES[Page.PROGRAM],
   ).map((page) => ({
