@@ -1,4 +1,5 @@
 import { HasRole } from '@/access/has-roles'
+import { CanEditProgram } from '@/access/in-academic-year'
 import { createEditor, linkFeature } from '@/fields/editor'
 import { LinkFields } from '@/fields/link'
 import { Month } from '@/lib/date'
@@ -136,8 +137,8 @@ export const ProgramCollection: CollectionConfig = {
   access: {
     read: () => true,
     create: HasRole(Role.ADMIN, Role.WEBSITE, Role.PROGRAM),
-    update: HasRole(Role.ADMIN, Role.WEBSITE, Role.PROGRAM),
-    delete: HasRole(Role.ADMIN, Role.WEBSITE, Role.PROGRAM),
+    update: CanEditProgram,
+    delete: CanEditProgram,
   },
   hooks: {
     beforeValidate: [
